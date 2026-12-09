@@ -1,69 +1,75 @@
-import { SymbolView } from 'expo-symbols';
+import { SymbolView, type SymbolViewProps } from 'expo-symbols';
 import { Link, Tabs } from 'expo-router';
-import { Platform, Pressable } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 
-import Colors from '@/constants/Colors';
-import { useColorScheme } from '@/components/useColorScheme';
 import { useClientOnlyValue } from '@/components/useClientOnlyValue';
+import { colors } from '@/constants/theme';
+import { useCart } from '@/lib/cart';
+
+type IconName = SymbolViewProps['name'];
+
+function icon(name: IconName) {
+  return ({ color }: { color: import('react-native').ColorValue }) => (
+    <SymbolView name={name} tintColor={color as string} size={26} />
+  );
+}
+
+function CartButton() {
+  const { count } = useCart();
+  return (
+    <Link href="/cart" asChild>
+      <Pressable style={{ marginRight: 16, flexDirection: 'row', alignItems: 'center' }}>
+        <SymbolView name={{ ios: 'cart', android: 'shopping_cart', web: 'shopping_cart' }} tintColor={colors.ink} size={24} />
+        {count > 0 && (
+          <View
+            style={{
+              backgroundColor: colors.accent,
+              borderRadius: 10,
+              minWidth: 20,
+              height: 20,
+              alignItems: 'center',
+              justifyContent: 'center',
+              marginLeft: -6,
+              marginTop: -14,
+            }}>
+            <Text style={{ color: '#fff', fontSize: 11, fontWeight: '700' }}>{count}</Text>
+          </View>
+        )}
+      </Pressable>
+    </Link>
+  );
+}
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme].tint,
-        // Disable the static render of the header on web
-        // to prevent a hydration error in React Navigation v6.
+        tabBarActiveTintColor: colors.accent,
+        tabBarStyle: { backgroundColor: colors.card },
+        headerStyle: { backgroundColor: colors.bg },
+        headerTitleStyle: { color: colors.ink, fontWeight: '800' },
         headerShown: useClientOnlyValue(false, true),
+        headerRight: () => <CartButton />,
       }}>
       <Tabs.Screen
         name="index"
-        options={{
-          title: 'Tab One',
-          tabBarIcon: ({ color }) => (
-            <SymbolView
-              name={{
-                ios: 'chevron.left.forwardslash.chevron.right',
-                android: 'code',
-                web: 'code',
-              }}
-              tintColor={color}
-              size={28}
-            />
-          ),
-          headerRight: () => (
-            <Link href="/modal" asChild>
-              <Pressable style={{ marginRight: 15 }}>
-                {({ pressed }) => (
-                  <SymbolView
-                    name={{ ios: 'info.circle', android: 'info', web: 'info' }}
-                    size={25}
-                    tintColor={Colors[colorScheme].text}
-                    style={{ opacity: pressed ? 0.5 : 1 }}
-                  />
-                )}
-              </Pressable>
-            </Link>
-          ),
-        }}
+        options={{ title: 'Home', headerTitle: 'Inkspire', tabBarIcon: icon({ ios: 'house', android: 'home', web: 'home' }) }}
       />
       <Tabs.Screen
-        name="two"
-        options={{
-          title: 'Tab Two',
-          tabBarIcon: ({ color }) => (
-            <SymbolView
-              name={{
-                ios: 'chevron.left.forwardslash.chevron.right',
-                android: 'code',
-                web: 'code',
-              }}
-              tintColor={color}
-              size={28}
-            />
-          ),
-        }}
+        name="shop"
+        options={{ title: 'Shop', tabBarIcon: icon({ ios: 'bag', android: 'shopping_bag', web: 'shopping_bag' }) }}
+      />
+      <Tabs.Screen
+        name="read"
+        options={{ title: 'Read', tabBarIcon: icon({ ios: 'book', android: 'menu_book', web: 'menu_book' }) }}
+      />
+      <Tabs.Screen
+        name="submit"
+        options={{ title: 'Submit', tabBarIcon: icon({ ios: 'square.and.pencil', android: 'edit', web: 'edit' }) }}
+      />
+      <Tabs.Screen
+        name="me"
+        options={{ title: 'Me', tabBarIcon: icon({ ios: 'person', android: 'person', web: 'person' }) }}
       />
     </Tabs>
   );
