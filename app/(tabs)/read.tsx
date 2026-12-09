@@ -4,6 +4,7 @@ import { Placeholder } from '@/components/ProductCard';
 import { Badge, Body, Card, Empty, ErrorText, Loading, Row, Screen } from '@/components/ui';
 import { useAuth } from '@/lib/auth';
 import { ownedIssueIds } from '@/lib/issues';
+import { isMockIssue, issueCover } from '@/lib/mockIssue';
 import { rm, shortDate } from '@/lib/money';
 import { supabase } from '@/lib/supabase';
 import type { Issue } from '@/lib/types';
@@ -23,19 +24,18 @@ export default function Read() {
   return (
     <Screen>
       <Body muted style={{ marginBottom: 16 }}>
-        Read SIRAT online. Every issue has a free preview; buy an issue to read it all inside the app. Prefer paper? The
-        hardcopy is in the Shop.
+        Read SIRAT online. Prefer paper? The hardcopy is in the Shop.
       </Body>
       <ErrorText text={error} />
       {data?.issues.length === 0 && <Empty text="No online issues yet." />}
       {data?.issues.map((i) => {
-        const owned = data.owned.has(i.id);
+        const owned = data.owned.has(i.id) || isMockIssue(i.id);
         const notYet = i.digital_release_date && new Date(i.digital_release_date) > new Date();
         return (
           <Card key={i.id} onPress={() => router.push(`/issue/${i.id}`)} style={{ flexDirection: 'row', gap: 14 }}>
             <View style={{ width: 84 }}>
-              {i.cover_url ? (
-                <Image source={{ uri: i.cover_url }} style={{ width: 84, aspectRatio: 0.7, borderRadius: 6 }} />
+              {issueCover(i) ? (
+                <Image source={issueCover(i)!} style={{ width: 84, aspectRatio: 0.7, borderRadius: 6 }} />
               ) : (
                 <Placeholder label={`#${i.issue_number}`} ratio={0.7} />
               )}
@@ -45,7 +45,7 @@ export default function Read() {
               <Body style={{ fontWeight: '800', fontSize: 16 }}>{i.title}</Body>
               <Row>
                 {owned ? (
-                  <Badge label="In your library" tone="good" />
+                  <Badge label={isMockIssue(i.id) ? 'Free to read' : 'In your library'} tone="good" />
                 ) : notYet ? (
                   <Badge label={`Online from ${shortDate(i.digital_release_date)}`} tone="warn" />
                 ) : (

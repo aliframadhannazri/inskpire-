@@ -3,6 +3,7 @@ import { Image, View } from 'react-native';
 import { Placeholder, ProductCard } from '@/components/ProductCard';
 import { Badge, Body, Button, Card, ErrorText, Heading, Loading, Screen, Title } from '@/components/ui';
 import { colors } from '@/constants/theme';
+import { issueCover } from '@/lib/mockIssue';
 import { shortDate } from '@/lib/money';
 import { isConfigured, supabase } from '@/lib/supabase';
 import type { Issue, Product, Theme } from '@/lib/types';
@@ -45,8 +46,8 @@ export default function Home() {
           <Heading>Latest issue</Heading>
           <Card onPress={() => router.push(`/issue/${data.issue!.id}`)} style={{ flexDirection: 'row', gap: 14 }}>
             <View style={{ width: 96 }}>
-              {data.issue.cover_url ? (
-                <Image source={{ uri: data.issue.cover_url }} style={{ width: 96, aspectRatio: 0.7, borderRadius: 6 }} />
+              {issueCover(data.issue) ? (
+                <Image source={issueCover(data.issue)!} style={{ width: 96, aspectRatio: 0.7, borderRadius: 6 }} />
               ) : (
                 <Placeholder label={`#${data.issue.issue_number}`} ratio={0.7} />
               )}
