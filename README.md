@@ -30,8 +30,9 @@ npm install
 
 ### 3. Connect the app
 
-1. In Supabase go to **Project Settings → API**.
-2. Copy `.env.example` to a new file named `.env` and fill in the **Project URL** and the **anon public** key.
+Already done: `lib/supabase.ts` points at the Inkspire project (`zefgxxiqpqemvzzqbjrf`) with its **publishable** key.
+To use a different project, copy `.env.example` to `.env` and fill in that project's URL and publishable key.
+Never put the **secret** key (`sb_secret_...`) in the app or the repo.
 
 ### 4. Run it
 
