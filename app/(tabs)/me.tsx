@@ -46,7 +46,6 @@ export default function Me() {
       <Body muted>{session.user.email}</Body>
 
       <Heading>Shortcuts</Heading>
-      <Button title="My orders" variant="secondary" onPress={() => router.push('/orders')} />
       <Button title="My online issues" variant="secondary" onPress={() => router.push('/read')} />
       <Button title="My stories" variant="secondary" onPress={() => router.push('/submit')} />
       {profile?.is_admin && <Button title="Admin area" onPress={() => router.push('/admin')} />}

@@ -1,24 +1,18 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { useState } from 'react';
 import { Image, ScrollView, View } from 'react-native';
 import { Placeholder } from '@/components/ProductCard';
-import { RequireSignIn } from '@/components/RequireSignIn';
 import { Badge, Body, Button, Card, ErrorText, Heading, Loading, Screen, Title } from '@/components/ui';
 import { useAuth } from '@/lib/auth';
 import { loadPageUrls, ownedIssueIds } from '@/lib/issues';
-import { rm, shortDate } from '@/lib/money';
-import { pay } from '@/lib/payments';
-import { errorMessage, supabase } from '@/lib/supabase';
+import { shortDate } from '@/lib/money';
+import { supabase } from '@/lib/supabase';
 import type { Issue } from '@/lib/types';
 import { must, useQuery } from '@/lib/useQuery';
 
 export default function IssuePage() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { session } = useAuth();
-  const [busy, setBusy] = useState(false);
-  const [msg, setMsg] = useState<string | null>(null);
-
-  const { data, loading, error, reload } = useQuery(async () => {
+  const { data, loading, error } = useQuery(async () => {
     const issue = must<Issue>(await supabase.from('issues').select('*').eq('id', id).single());
     const owned = (await ownedIssueIds(session?.user.id)).has(id);
     const preview = owned ? [] : (await loadPageUrls(id)).slice(0, issue.preview_pages);
@@ -29,21 +23,6 @@ export default function IssuePage() {
   if (!data) return <Screen><ErrorText text={error ?? 'Issue not found'} /></Screen>;
   const { issue, owned, preview } = data;
   const notYet = issue.digital_release_date && new Date(issue.digital_release_date) > new Date();
-
-  async function buy() {
-    setBusy(true);
-    setMsg(null);
-    try {
-      const { data: purchaseId, error } = await supabase.rpc('start_issue_purchase', { p_issue: id });
-      if (error) throw error;
-      await pay('issue', purchaseId as string);
-      await reload();
-    } catch (e) {
-      setMsg(errorMessage(e));
-    } finally {
-      setBusy(false);
-    }
-  }
 
   return (
     <Screen>
@@ -74,17 +53,12 @@ export default function IssuePage() {
             </Body>
             <Button title="Get the hardcopy" variant="secondary" onPress={() => router.push('/shop')} />
           </Card>
-        ) : !session ? (
-          <RequireSignIn message="Sign in to buy the online edition." />
         ) : (
-          <>
-            <Button title={`Buy online edition · ${rm(issue.digital_price_cents)}`} onPress={buy} loading={busy} />
-            <Body muted style={{ fontSize: 12, textAlign: 'center' }}>
-              Read inside the app on any device you sign in to. Want paper too? Look for the bundle in the Shop.
-            </Body>
-          </>
+          <Card>
+            <Body>The full online edition is coming soon. Enjoy the free preview below, or see the hardcopy in the Shop.</Body>
+            <Button title="See the hardcopy" variant="secondary" onPress={() => router.push('/shop')} />
+          </Card>
         )}
-        <ErrorText text={msg} />
       </View>
 
       {!owned && preview.length > 0 && (

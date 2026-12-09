@@ -2,14 +2,16 @@ import { Image, Text, View } from 'react-native';
 import { router } from 'expo-router';
 import { colors } from '@/constants/theme';
 import { rm } from '@/lib/money';
+import { productImage } from '@/lib/productImages';
 import type { Product } from '@/lib/types';
 import { Badge, Body, Card } from './ui';
 
 export function ProductCard({ p, width }: { p: Product; width?: number | `${number}%` }) {
+  const img = productImage(p);
   return (
     <Card style={{ width: width ?? '48%', padding: 0, overflow: 'hidden' }} onPress={() => router.push(`/product/${p.id}`)}>
-      {p.image_url ? (
-        <Image source={{ uri: p.image_url }} style={{ width: '100%', aspectRatio: 1 }} />
+      {img ? (
+        <Image source={img} style={{ width: '100%', aspectRatio: 1 }} />
       ) : (
         <Placeholder label={p.kind === 'hardcopy' ? 'SIRAT' : 'MERCH'} />
       )}
