@@ -55,7 +55,10 @@ where id = (select id from auth.users where email = 'you@example.com');
 
 3. Restart the app. **Me → Admin area** now appears.
 
-### 6. Turn on payments
+### 6. Turn on payments (skipped in the draft)
+
+> **Draft version:** payments are switched off in the app for now. The shop and magazine only show items, with no cart or checkout. The steps below are kept for later. The code removed for the draft can be brought back from git history.
+
 
 Payments run in two small server functions in `supabase/functions/`. Install the Supabase CLI (`npm i -g supabase`), then:
 
