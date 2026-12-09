@@ -4,6 +4,7 @@ import { Placeholder } from '@/components/ProductCard';
 import { Badge, Body, Card, ErrorText, Heading, Loading, Row, Screen, Title } from '@/components/ui';
 import { colors } from '@/constants/theme';
 import { rm } from '@/lib/money';
+import { productImage } from '@/lib/productImages';
 import { supabase } from '@/lib/supabase';
 import type { Product } from '@/lib/types';
 import { must, useQuery } from '@/lib/useQuery';
@@ -20,12 +21,13 @@ export default function ProductPage() {
   if (!p) return <Screen><ErrorText text={error ?? 'Product not found'} /></Screen>;
 
   const soldOut = p.stock <= 0;
+  const img = productImage(p);
 
   return (
     <Screen>
       <Stack.Screen options={{ title: p.kind === 'hardcopy' ? 'Magazine' : 'Merch' }} />
-      {p.image_url ? (
-        <Image source={{ uri: p.image_url }} style={{ width: '100%', aspectRatio: 1, borderRadius: 12 }} />
+      {img ? (
+        <Image source={img} style={{ width: '100%', aspectRatio: 1, borderRadius: 12 }} />
       ) : (
         <Placeholder label={p.kind === 'hardcopy' ? 'SIRAT' : 'MERCH'} />
       )}
