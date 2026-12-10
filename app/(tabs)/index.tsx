@@ -2,11 +2,13 @@ import { router } from 'expo-router';
 import { Image, Pressable, ScrollView, Text, useWindowDimensions, View } from 'react-native';
 import { PodcastCover, StoryCard } from '@/components/editorial';
 import { ProductCard } from '@/components/ProductCard';
+import { ShortsStrip } from '@/components/shorts';
 import { Body, Button, Column, ErrorText, Kicker, Loading, Rule, Screen, SectionHeader, Title } from '@/components/ui';
 import { colors, fonts, space } from '@/constants/theme';
 import { issueCover, MOCK_ISSUE_ID } from '@/lib/mockIssue';
 import { shortDate } from '@/lib/money';
 import { latestEpisode, SHOW } from '@/lib/podcast';
+import { SERIES } from '@/lib/shorts';
 import { storiesFor } from '@/lib/stories';
 import { isConfigured, supabase } from '@/lib/supabase';
 import { themeHeadline, type Issue, type Product, type Theme } from '@/lib/types';
@@ -93,6 +95,10 @@ export default function Home() {
             <StoryCard key={s.id} s={s} style={wide ? { flex: 1 } : undefined} />
           ))}
         </View>
+
+        {/* ── Shorts ───────────────────────────────────── */}
+        <SectionHeader kicker={SERIES.name} title="Watch in 20 seconds" action="All shorts" onAction={() => router.push('/shorts')} />
+        <ShortsStrip width={wide ? 190 : 150} />
 
         {/* ── Podcast spotlight ────────────────────────── */}
         <SectionHeader kicker="New episode" title="On the podcast" action="Podcast" onAction={() => router.push('/podcast')} />
