@@ -1,9 +1,14 @@
 import { router, useLocalSearchParams } from 'expo-router';
+import { useMemo } from 'react';
 import { Text, View } from 'react-native';
 import { categoryColor, StoryCard } from '@/components/editorial';
+import { AskStory, RateStory, RatingLine, StoryQuiz, VoicePlayer } from '@/components/reading';
 import { Button, Empty, Kicker, PlaceholderNote, Rule, Screen, Tag } from '@/components/ui';
 import { colors, fonts, space } from '@/constants/theme';
-import { readingMinutes, storiesFor, storyById } from '@/lib/stories';
+import { useNarrator } from '@/lib/narrator';
+import { useRatings } from '@/lib/ratings';
+import { extrasFor } from '@/lib/storyExtras';
+import { readingMinutes, storiesFor, storyById, type Story } from '@/lib/stories';
 
 /** Text article reader: magazine-style layout with a lead paragraph and pull quote. */
 export default function Article() {
@@ -15,6 +20,16 @@ export default function Article() {
         <Empty text="Story not found." />
       </Screen>
     );
+  return <ArticleBody key={s.id} s={s} />;
+}
+
+function ArticleBody({ s }: { s: Story }) {
+  // What the voice reads: headline + intro, the saying, then the body paragraphs.
+  const spoken = useMemo(() => [`${s.title}. ${s.dek}`, `The pantang larang: ${s.saying}`, ...s.paragraphs], [s]);
+  const narrator = useNarrator(spoken);
+  const reading = narrator.currentPara - 2; // index into s.paragraphs, or negative
+  const extras = extrasFor(s.id);
+  const { summaries, mine } = useRatings();
 
   const [lead, ...rest] = s.paragraphs;
   const mid = Math.ceil(rest.length / 2);
@@ -26,6 +41,9 @@ export default function Article() {
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: space.md, marginBottom: space.lg }}>
         <Tag label={s.category} color={categoryColor(s.category)} solid />
         <Text style={{ fontFamily: fonts.sansMedium, fontSize: 12, color: colors.muted }}>{readingMinutes(s)} min read</Text>
+        <View style={{ marginLeft: 'auto' }}>
+          <RatingLine s={summaries[s.id]} />
+        </View>
       </View>
       <Text style={{ fontFamily: fonts.display, fontSize: 38, lineHeight: 44, color: colors.ink }}>{s.title}</Text>
       <Text style={{ fontFamily: fonts.displayItalic, fontSize: 19, lineHeight: 28, color: colors.muted, marginTop: space.md }}>{s.dek}</Text>
@@ -36,17 +54,20 @@ export default function Article() {
       </View>
       {s.placeholder && <PlaceholderNote text="Placeholder article. Replace the text in lib/stories.ts." />}
 
+      <VoicePlayer narrator={narrator} />
+      <AskStory prompts={extras.prompts} paragraphs={s.paragraphs} />
+
       <View style={{ backgroundColor: colors.plum, padding: space.xl, marginTop: space.xl }}>
         <Kicker color={colors.gold}>The pantang larang</Kicker>
         <Text style={{ fontFamily: fonts.displayItalic, fontSize: 22, lineHeight: 30, color: colors.parchment }}>“{s.saying}”</Text>
       </View>
 
-      <Text style={{ fontFamily: fonts.sans, fontSize: 18, lineHeight: 30, color: colors.ink, marginTop: space.xl }}>
+      <Text style={[{ fontFamily: fonts.sans, fontSize: 18, lineHeight: 30, color: colors.ink, marginTop: space.xl }, reading === 0 && hl]}>
         <Text style={{ fontFamily: fonts.display, fontSize: 44, lineHeight: 30, color: colors.plum }}>{lead.charAt(0)}</Text>
         {lead.slice(1)}
       </Text>
       {rest.slice(0, mid).map((p, i) => (
-        <Para key={`a${i}`} text={p} />
+        <Para key={`a${i}`} text={p} on={reading === i + 1} />
       ))}
       {s.pullQuote && (
         <View style={{ borderTopWidth: 2, borderBottomWidth: 2, borderColor: colors.gold, paddingVertical: space.xl, marginVertical: space.xl }}>
@@ -56,8 +77,11 @@ export default function Article() {
         </View>
       )}
       {rest.slice(mid).map((p, i) => (
-        <Para key={`b${i}`} text={p} />
+        <Para key={`b${i}`} text={p} on={reading === mid + i + 1} />
       ))}
+
+      <StoryQuiz storyId={s.id} questions={extras.quiz} />
+      <RateStory key={mine[s.id] ? 'rated' : 'new'} storyId={s.id} summary={summaries[s.id]} mine={mine[s.id]} />
 
       <Rule ornament />
       <View style={{ alignItems: 'center' }}>
@@ -77,6 +101,11 @@ export default function Article() {
   );
 }
 
-function Para({ text }: { text: string }) {
-  return <Text style={{ fontFamily: fonts.sans, fontSize: 17, lineHeight: 29, color: colors.ink, marginTop: space.lg }}>{text}</Text>;
+/** Soft gold wash on the paragraph the voice is reading. */
+const hl = { backgroundColor: colors.goldSoft };
+
+function Para({ text, on }: { text: string; on?: boolean }) {
+  return (
+    <Text style={[{ fontFamily: fonts.sans, fontSize: 17, lineHeight: 29, color: colors.ink, marginTop: space.lg }, on && hl]}>{text}</Text>
+  );
 }

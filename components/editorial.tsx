@@ -4,6 +4,7 @@ import { Image, Linking, Platform, Pressable, Text, View, ViewStyle } from 'reac
 import { colors, fonts, space } from '@/constants/theme';
 import { SHOW, toSeconds, youtubeId, type Episode } from '@/lib/podcast';
 import { readingMinutes, type Story } from '@/lib/stories';
+import { RatingLine } from './reading';
 import { Kicker, Tag } from './ui';
 
 const CATEGORY_COLOR: Record<string, string> = {
@@ -15,7 +16,18 @@ const CATEGORY_COLOR: Record<string, string> = {
 export const categoryColor = (c: string) => CATEGORY_COLOR[c] ?? colors.plum;
 
 /** Story teaser: category tag, serif headline, dek, read time. */
-export function StoryCard({ s, style, compact }: { s: Story; style?: ViewStyle; compact?: boolean }) {
+export function StoryCard({
+  s,
+  style,
+  compact,
+  rating,
+}: {
+  s: Story;
+  style?: ViewStyle;
+  compact?: boolean;
+  /** Reader rating to show under the teaser (Read tab). */
+  rating?: { avg: number; votes: number } | null;
+}) {
   return (
     <Pressable
       onPress={() => router.push(`/article/${s.id}`)}
@@ -40,6 +52,11 @@ export function StoryCard({ s, style, compact }: { s: Story; style?: ViewStyle; 
         <Text numberOfLines={3} style={{ fontFamily: fonts.sans, fontSize: 14, lineHeight: 21, color: colors.muted, marginTop: 6 }}>
           {s.dek}
         </Text>
+      )}
+      {rating !== undefined && (
+        <View style={{ marginTop: space.sm }}>
+          <RatingLine s={rating ?? undefined} />
+        </View>
       )}
     </Pressable>
   );
