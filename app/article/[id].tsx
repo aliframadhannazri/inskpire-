@@ -2,6 +2,8 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useMemo } from 'react';
 import { Text, View } from 'react-native';
 import { categoryColor, StoryCard } from '@/components/editorial';
+import { ReelPlayer } from '@/components/ReelPlayer';
+import { SHORTS } from '@/lib/shorts';
 import { AskStory, RateStory, RatingLine, StoryQuiz, VoicePlayer } from '@/components/reading';
 import { Button, Empty, Kicker, PlaceholderNote, Rule, Screen, Tag } from '@/components/ui';
 import { colors, fonts, space } from '@/constants/theme';
@@ -24,6 +26,7 @@ export default function Article() {
 }
 
 function ArticleBody({ s }: { s: Story }) {
+  const reel = SHORTS.find((sh) => sh.storyId === s.id);
   // What the voice reads: headline + intro, the saying, then the body paragraphs.
   const spoken = useMemo(() => [`${s.title}. ${s.dek}`, `The pantang larang: ${s.saying}`, ...s.paragraphs], [s]);
   const narrator = useNarrator(spoken);
@@ -54,6 +57,7 @@ function ArticleBody({ s }: { s: Story }) {
       </View>
       {s.placeholder && <PlaceholderNote text="Placeholder article. Replace the text in lib/stories.ts." />}
 
+      {reel && <ReelPlayer source={reel.video} title={reel.title} />}
       <VoicePlayer narrator={narrator} />
       <AskStory prompts={extras.prompts} paragraphs={s.paragraphs} />
 

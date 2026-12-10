@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { Image, Pressable, Text, useWindowDimensions, View } from 'react-native';
 import { StoryCard } from '@/components/editorial';
+import { ShortsStrip } from '@/components/shorts';
 import { Stars } from '@/components/reading';
 import { Placeholder } from '@/components/ProductCard';
 import { Badge, Button, Chip, Empty, ErrorText, Kicker, Loading, Row, Screen, SectionHeader } from '@/components/ui';
@@ -12,6 +13,7 @@ import { isMockIssue, issueCover } from '@/lib/mockIssue';
 import { rm, shortDate } from '@/lib/money';
 import { issueSummary, useRatings } from '@/lib/ratings';
 import { CATEGORIES, readingMinutes, storiesFor, type Category } from '@/lib/stories';
+import { SHORTS } from '@/lib/shorts';
 import { supabase } from '@/lib/supabase';
 import type { Issue } from '@/lib/types';
 import { must, useQuery } from '@/lib/useQuery';
@@ -102,6 +104,14 @@ export default function Read() {
           <StoryCard key={s.id} s={s} rating={summaries[s.id] ?? null} style={{ width: wide ? '47%' : '100%' }} />
         ))}
       </View>
+
+      {/* ── Reels ───────────────────────────────────── */}
+      {SHORTS.some((sh) => stories.some((s) => s.id === sh.storyId)) && (
+        <>
+          <SectionHeader kicker="Tonton · Wayang Kulit" title="Mistik ke logik? Shorts" action="Shorts" onAction={() => router.push('/shorts')} />
+          <ShortsStrip items={SHORTS.filter((sh) => stories.some((s) => s.id === sh.storyId))} width={wide ? 180 : 140} />
+        </>
+      )}
 
       {/* ── Archive ─────────────────────────────────── */}
       {archive.length > 0 && (
