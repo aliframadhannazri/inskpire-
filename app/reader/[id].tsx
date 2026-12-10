@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { FlatList, Image, ScrollView, Text, useWindowDimensions, View } from 'react-native';
 import { Empty, ErrorText, Loading } from '@/components/ui';
 import { useAuth } from '@/lib/auth';
-import { loadPageUrls } from '@/lib/issues';
+import { loadPages } from '@/lib/issues';
 import { useQuery } from '@/lib/useQuery';
 
 /**
@@ -16,7 +16,7 @@ export default function Reader() {
   const { session } = useAuth();
   const { width, height } = useWindowDimensions();
   const [page, setPage] = useState(1);
-  const { data, loading, error } = useQuery(() => loadPageUrls(id), [id]);
+  const { data, loading, error } = useQuery(() => loadPages(id), [id]);
 
   if (loading) return <Loading />;
   if (error) return <ErrorText text={error} />;
@@ -39,7 +39,8 @@ export default function Reader() {
             maximumZoomScale={3}
             minimumZoomScale={1}
             centerContent>
-            <Image source={{ uri: item.url }} style={{ width, height: height - 160 }} resizeMode="contain" />
+            <Image source={item.source} style={{ width, height: height - 160 }} resizeMode="contain" />
+            {!!mark && (
             <Text
               pointerEvents="none"
               style={{
@@ -51,6 +52,7 @@ export default function Reader() {
               }}>
               Licensed to {mark}
             </Text>
+            )}
           </ScrollView>
         )}
       />

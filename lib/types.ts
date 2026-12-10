@@ -107,3 +107,8 @@ export function statusTone(s: OrderStatus) {
   if (s === 'cancelled') return 'bad' as const;
   return 'good' as const;
 }
+
+/** 'Next issue theme: "A Turning Point"' → 'A Turning Point' (for big headlines). */
+export function themeHeadline(title: string) {
+  return title.replace(/^next issue theme:\s*/i, '').replace(/^["“](.*)["”]$/, '$1');
+}

@@ -1,23 +1,29 @@
 import { router } from 'expo-router';
-import { Image, View } from 'react-native';
-import { Placeholder, ProductCard } from '@/components/ProductCard';
-import { Badge, Body, Button, Card, ErrorText, Heading, Loading, Screen, Title } from '@/components/ui';
-import { colors } from '@/constants/theme';
+import { Image, Pressable, ScrollView, Text, useWindowDimensions, View } from 'react-native';
+import { PodcastCover, StoryCard } from '@/components/editorial';
+import { ProductCard } from '@/components/ProductCard';
+import { Body, Button, Column, ErrorText, Kicker, Loading, Rule, Screen, SectionHeader, Title } from '@/components/ui';
+import { colors, fonts, space } from '@/constants/theme';
+import { issueCover, MOCK_ISSUE_ID } from '@/lib/mockIssue';
 import { shortDate } from '@/lib/money';
+import { latestEpisode, SHOW } from '@/lib/podcast';
+import { storiesFor } from '@/lib/stories';
 import { isConfigured, supabase } from '@/lib/supabase';
-import type { Issue, Product, Theme } from '@/lib/types';
+import { themeHeadline, type Issue, type Product, type Theme } from '@/lib/types';
 import { must, useQuery } from '@/lib/useQuery';
 
 export default function Home() {
+  const { width } = useWindowDimensions();
+  const wide = width >= 760;
   const { data, loading, error } = useQuery(async () => {
     const [issues, products, themes] = await Promise.all([
       supabase.from('issues').select('*').eq('published', true).order('issue_number', { ascending: false }).limit(1),
-      supabase.from('products').select('*').eq('active', true).eq('featured', true).limit(4),
+      supabase.from('products').select('*').eq('active', true).order('created_at').limit(8),
       supabase.from('submission_themes').select('*').eq('active', true).order('created_at', { ascending: false }).limit(1),
     ]);
     return {
       issue: must<Issue[]>(issues)[0] ?? null,
-      featured: must<Product[]>(products),
+      products: must<Product[]>(products),
       theme: must<Theme[]>(themes)[0] ?? null,
     };
   });
@@ -34,57 +40,122 @@ export default function Home() {
     );
   if (loading) return <Loading />;
 
+  const issue = data?.issue;
+  const stories = storiesFor(issue?.id ?? MOCK_ISSUE_ID);
+  const ep = latestEpisode();
+  const merch = (data?.products ?? []).filter((p) => p.kind === 'merch');
+  const cover = issue ? issueCover(issue) : null;
+
   return (
-    <Screen>
-      <Title>SIRAT, in your pocket</Title>
-      <Body muted>The printed magazine stays at the heart of what we do. Here you can shop, read online and share your story.</Body>
-      <ErrorText text={error} />
-
-      {data?.issue && (
-        <>
-          <Heading>Latest issue</Heading>
-          <Card onPress={() => router.push(`/issue/${data.issue!.id}`)} style={{ flexDirection: 'row', gap: 14 }}>
-            <View style={{ width: 96 }}>
-              {data.issue.cover_url ? (
-                <Image source={{ uri: data.issue.cover_url }} style={{ width: 96, aspectRatio: 0.7, borderRadius: 6 }} />
-              ) : (
-                <Placeholder label={`#${data.issue.issue_number}`} ratio={0.7} />
-              )}
+    <Screen wide>
+      {/* ── Hero ─────────────────────────────────────────── */}
+      <View style={{ backgroundColor: colors.plum, paddingVertical: wide ? 56 : 36 }}>
+        <Column style={{ flexDirection: wide ? 'row' : 'column', gap: wide ? 48 : 28, alignItems: wide ? 'center' : 'stretch' }}>
+          <View style={{ flex: wide ? 1 : undefined }}>
+            <Kicker color={colors.gold}>Debut issue · SIRAT 01</Kicker>
+            <Text style={{ fontFamily: fonts.display, fontSize: wide ? 52 : 38, lineHeight: wide ? 58 : 44, color: colors.parchment }}>
+              Warisan, pantang larang & the stories we inherit.
+            </Text>
+            <Text
+              style={{
+                fontFamily: fonts.displayItalic,
+                fontSize: 17,
+                lineHeight: 26,
+                color: 'rgba(246,241,231,0.82)',
+                marginTop: space.lg,
+                maxWidth: 480,
+              }}>
+              INKSPIRE is an indie print magazine on Malaysian cultural heritage across Malay, Chinese and Indian
+              homes. SIRAT is our first issue.
+            </Text>
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.sm, marginTop: space.xl }}>
+              <Button title="Read SIRAT" variant="gold" onPress={() => router.push('/read')} />
+              <Button title="Listen to Episod 1" variant="light" onPress={() => router.push('/podcast')} />
             </View>
-            <View style={{ flex: 1 }}>
-              <Badge label={`Issue ${data.issue.issue_number}`} />
-              <Body style={{ fontWeight: '800', fontSize: 17, marginTop: 6 }}>{data.issue.title}</Body>
-              <Body muted numberOfLines={3}>
-                {data.issue.description}
-              </Body>
-            </View>
-          </Card>
-          <Button title="Get the hardcopy" onPress={() => router.push('/shop')} />
-        </>
-      )}
-
-      {!!data?.featured.length && (
-        <>
-          <Heading>Featured in the shop</Heading>
-          <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' }}>
-            {data.featured.map((p) => (
-              <ProductCard key={p.id} p={p} />
-            ))}
           </View>
-        </>
-      )}
+          {cover && (
+            <Pressable
+              onPress={() => issue && router.push(`/issue/${issue.id}`)}
+              style={{ alignSelf: 'center', borderWidth: 1, borderColor: colors.gold, padding: 8 }}>
+              <Image source={cover} style={{ width: wide ? 260 : 200, height: (wide ? 260 : 200) / 0.7 }} />
+            </Pressable>
+          )}
+        </Column>
+      </View>
 
-      {data?.theme && (
-        <>
-          <Heading>Share your story</Heading>
-          <Card style={{ backgroundColor: colors.accentSoft, borderColor: colors.accentSoft }}>
-            <Body style={{ fontWeight: '800', fontSize: 17 }}>{data.theme.title}</Body>
-            <Body style={{ marginVertical: 6 }}>{data.theme.description}</Body>
-            {data.theme.deadline && <Body muted>Deadline: {shortDate(data.theme.deadline)}</Body>}
-            <Button title="Submit your story" onPress={() => router.push('/submit')} style={{ marginTop: 10 }} />
-          </Card>
-        </>
-      )}
+      <Column>
+        <ErrorText text={error} />
+
+        {/* ── Featured stories ─────────────────────────── */}
+        <SectionHeader kicker="In SIRAT 01" title="Pantang larang, explained" action="All stories" onAction={() => router.push('/read')} />
+        <View style={{ flexDirection: wide ? 'row' : 'column', gap: wide ? space.xl : 0 }}>
+          {stories.slice(0, 3).map((s) => (
+            <StoryCard key={s.id} s={s} style={wide ? { flex: 1 } : undefined} />
+          ))}
+        </View>
+
+        {/* ── Podcast spotlight ────────────────────────── */}
+        <SectionHeader kicker="New episode" title="On the podcast" action="Podcast" onAction={() => router.push('/podcast')} />
+        <Pressable
+          onPress={() => router.push('/podcast')}
+          style={({ pressed }) => ({
+            backgroundColor: colors.ink,
+            padding: space.lg,
+            flexDirection: wide ? 'row' : 'column',
+            gap: space.xl,
+            opacity: pressed ? 0.9 : 1,
+          })}>
+          <View style={{ alignSelf: wide ? 'auto' : 'center' }}>
+            <PodcastCover ep={ep} size={wide ? 180 : 200} />
+          </View>
+          <View style={{ flex: wide ? 1 : undefined, justifyContent: 'center' }}>
+            <Kicker color={colors.gold}>{SHOW.name} · Episod {ep.number}</Kicker>
+            <Text style={{ fontFamily: fonts.display, fontSize: 30, lineHeight: 36, color: colors.parchment }}>{ep.title}</Text>
+            <Text numberOfLines={3} style={{ fontFamily: fonts.sans, fontSize: 14, lineHeight: 22, color: 'rgba(246,241,231,0.75)', marginTop: space.sm }}>
+              {ep.description}
+            </Text>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: space.md, marginTop: space.lg }}>
+              <View style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: colors.gold, alignItems: 'center', justifyContent: 'center' }}>
+                <Text style={{ color: colors.ink, fontSize: 14, marginLeft: 3 }}>▶</Text>
+              </View>
+              <Text style={{ fontFamily: fonts.sansSemi, fontSize: 12, letterSpacing: 1.4, color: colors.parchment, textTransform: 'uppercase' }}>
+                Watch & listen
+              </Text>
+            </View>
+          </View>
+        </Pressable>
+
+        {/* ── Merch strip ──────────────────────────────── */}
+        {merch.length > 0 && (
+          <>
+            <SectionHeader kicker="The Inkspire Studio" title="Made for readers" action="Shop" onAction={() => router.push('/shop')} />
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: space.lg }}>
+              {merch.map((p, i) => (
+                <ProductCard key={p.id} p={p} index={i} width={wide ? 200 : 160} />
+              ))}
+            </ScrollView>
+          </>
+        )}
+
+        {/* ── Submissions call-out ─────────────────────── */}
+        <Rule ornament />
+        <View style={{ alignItems: 'center', paddingHorizontal: space.lg }}>
+          <Kicker>Reader submissions · SIRAT 02</Kicker>
+          <Text style={{ fontFamily: fonts.display, fontSize: 30, lineHeight: 36, color: colors.ink, textAlign: 'center' }}>
+            {data?.theme?.title ? themeHeadline(data!.theme!.title) : 'Share your story'}
+          </Text>
+          <Text style={{ fontFamily: fonts.displayItalic, fontSize: 16, lineHeight: 24, color: colors.muted, textAlign: 'center', marginTop: space.sm, maxWidth: 520 }}>
+            {data?.theme?.description ?? 'Tell us about a pantang larang that shaped your family.'}
+          </Text>
+          {data?.theme?.deadline && (
+            <Body muted style={{ marginTop: space.sm, fontSize: 13 }}>
+              Deadline: {shortDate(data.theme.deadline)}
+            </Body>
+          )}
+          <Button title="Submit your story" onPress={() => router.push('/submit')} style={{ marginTop: space.lg }} />
+        </View>
+      </Column>
     </Screen>
   );
 }
+

@@ -4,7 +4,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
 import 'react-native-reanimated';
 
-import { colors } from '@/constants/theme';
+import { colors, fonts } from '@/constants/theme';
 import { AuthProvider } from '@/lib/auth';
 
 export { ErrorBoundary } from 'expo-router';
@@ -19,7 +19,17 @@ const theme = {
 };
 
 export default function RootLayout() {
-  const [loaded, error] = useFonts({ SpaceMono: require('../assets/fonts/SpaceMono-Regular.ttf') });
+  const [loaded, error] = useFonts({
+    SpaceMono: require('../assets/fonts/SpaceMono-Regular.ttf'),
+    PlayfairDisplay_400Regular: require('../assets/fonts/PlayfairDisplay_400Regular.ttf'),
+    PlayfairDisplay_400Regular_Italic: require('../assets/fonts/PlayfairDisplay_400Regular_Italic.ttf'),
+    PlayfairDisplay_600SemiBold: require('../assets/fonts/PlayfairDisplay_600SemiBold.ttf'),
+    PlayfairDisplay_700Bold: require('../assets/fonts/PlayfairDisplay_700Bold.ttf'),
+    Inter_400Regular: require('../assets/fonts/Inter_400Regular.ttf'),
+    Inter_500Medium: require('../assets/fonts/Inter_500Medium.ttf'),
+    Inter_600SemiBold: require('../assets/fonts/Inter_600SemiBold.ttf'),
+    Inter_700Bold: require('../assets/fonts/Inter_700Bold.ttf'),
+  });
 
   useEffect(() => {
     if (error) throw error;
@@ -32,12 +42,20 @@ export default function RootLayout() {
   return (
     <AuthProvider>
       <ThemeProvider value={theme}>
-          <Stack screenOptions={{ headerTintColor: colors.accent, headerTitleStyle: { color: colors.ink } }}>
+          <Stack
+            screenOptions={{
+              headerTintColor: colors.plum,
+              headerTitleStyle: { color: colors.ink, fontFamily: fonts.displaySemi },
+              headerStyle: { backgroundColor: colors.bg },
+              headerShadowVisible: false,
+              contentStyle: { backgroundColor: colors.bg },
+            }}>
             <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
             <Stack.Screen name="sign-in" options={{ title: 'Sign in', presentation: 'modal' }} />
             <Stack.Screen name="product/[id]" options={{ title: '' }} />
             <Stack.Screen name="issue/[id]" options={{ title: '' }} />
-            <Stack.Screen name="reader/[id]" options={{ title: 'Reading', headerStyle: { backgroundColor: '#111' }, headerTintColor: '#fff', headerTitleStyle: { color: '#fff' } }} />
+            <Stack.Screen name="article/[id]" options={{ title: '' }} />
+            <Stack.Screen name="reader/[id]" options={{ title: 'Reading', headerStyle: { backgroundColor: colors.plumDeep }, headerTintColor: colors.parchment, headerTitleStyle: { color: colors.parchment, fontFamily: fonts.displaySemi } }} />
             <Stack.Screen name="submissions/[id]" options={{ title: 'My story' }} />
             <Stack.Screen name="guidelines" options={{ title: 'Submission guidelines' }} />
             <Stack.Screen name="admin/index" options={{ title: 'Admin' }} />

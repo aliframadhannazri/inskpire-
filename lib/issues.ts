@@ -1,3 +1,5 @@
+import type { ImageSourcePropType } from 'react-native';
+import { isMockIssue, MOCK_PAGES } from './mockIssue';
 import { supabase } from './supabase';
 
 /** Signed links for the pages this reader may open (preview or all if owned). */
@@ -16,6 +18,14 @@ export async function loadPageUrls(issueId: string): Promise<{ page: number; url
   return pages
     .map((p, i) => ({ page: p.page_number, url: signed?.[i]?.signedUrl ?? '' }))
     .filter((p) => p.url);
+}
+
+/** Pages to show in the app: uploaded pages, or the bundled mock for Issue 1 (draft). */
+export async function loadPages(issueId: string): Promise<{ page: number; source: ImageSourcePropType }[]> {
+  const uploaded = await loadPageUrls(issueId);
+  if (uploaded.length) return uploaded.map((p) => ({ page: p.page, source: { uri: p.url } }));
+  if (isMockIssue(issueId)) return MOCK_PAGES.map((source, i) => ({ page: i + 1, source }));
+  return [];
 }
 
 export async function ownedIssueIds(userId: string | undefined): Promise<Set<string>> {
