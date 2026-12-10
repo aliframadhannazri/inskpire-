@@ -1,34 +1,50 @@
-import { Image, Text, View } from 'react-native';
+import { Image, Pressable, Text, View } from 'react-native';
 import { router } from 'expo-router';
-import { colors } from '@/constants/theme';
+import { colors, fonts, space } from '@/constants/theme';
 import { rm } from '@/lib/money';
 import { productImage } from '@/lib/productImages';
 import type { Product } from '@/lib/types';
-import { Badge, Body, Card } from './ui';
+import { Badge } from './ui';
 
-export function ProductCard({ p, width }: { p: Product; width?: number | `${number}%` }) {
+/** Lookbook card: tall photo, issue-style number, serif name, price. */
+export function ProductCard({ p, width, index }: { p: Product; width: number; index?: number }) {
   const img = productImage(p);
+  const imgH = Math.round((width - 2) * 1.25);
   return (
-    <Card style={{ width: width ?? '48%', padding: 0, overflow: 'hidden' }} onPress={() => router.push(`/product/${p.id}`)}>
-      {img ? (
-        <Image source={img} style={{ width: '100%', aspectRatio: 1 }} />
-      ) : (
-        <Placeholder label={p.kind === 'hardcopy' ? 'SIRAT' : 'MERCH'} />
-      )}
-      <Body style={{ fontWeight: '700', paddingHorizontal: 12, paddingTop: 10 }}>{p.name}</Body>
-      <Body style={{ color: colors.accent, fontWeight: '700', paddingHorizontal: 12, paddingBottom: 6 }}>{rm(p.price_cents)}</Body>
-      <View style={{ paddingHorizontal: 12, paddingBottom: 12 }}>
-        {p.stock <= 0 ? <Badge label="Sold out" tone="bad" /> : p.includes_digital ? <Badge label="+ Online" tone="good" /> : null}
+    <Pressable
+      onPress={() => router.push(`/product/${p.id}`)}
+      style={({ pressed }) => ({ width, marginBottom: space.xl, opacity: pressed ? 0.85 : 1 })}>
+      <View style={{ backgroundColor: colors.card, borderWidth: 1, borderColor: colors.line }}>
+        {img ? (
+          <Image source={img} style={{ width: width - 2, height: imgH }} resizeMode="cover" />
+        ) : (
+          <Placeholder label={p.kind === 'hardcopy' ? 'SIRAT' : 'MERCH'} ratio={4 / 5} />
+        )}
+        {p.stock <= 0 && (
+          <View style={{ position: 'absolute', top: 8, left: 8 }}>
+            <Badge label="Sold out" tone="bad" />
+          </View>
+        )}
       </View>
-    </Card>
+      <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: space.sm }}>
+        <Text style={{ fontFamily: fonts.sansSemi, fontSize: 10, letterSpacing: 1.6, color: colors.gold }}>
+          {index !== undefined ? `NO. ${String(index + 1).padStart(2, '0')}` : p.kind === 'hardcopy' ? 'MAGAZINE' : 'MERCH'}
+        </Text>
+        <Text style={{ fontFamily: fonts.sansMedium, fontSize: 13, color: colors.ink }}>{rm(p.price_cents)}</Text>
+      </View>
+      <Text style={{ fontFamily: fonts.displaySemi, fontSize: 17, lineHeight: 22, color: colors.ink, marginTop: 4 }}>{p.name}</Text>
+      {p.includes_digital && (
+        <Text style={{ fontFamily: fonts.sans, fontSize: 12, color: colors.muted, marginTop: 2 }}>Includes online edition</Text>
+      )}
+    </Pressable>
   );
 }
 
 export function Placeholder({ label, ratio = 1 }: { label: string; ratio?: number }) {
   return (
     <View
-      style={{ width: '100%', aspectRatio: ratio, backgroundColor: colors.accentSoft, alignItems: 'center', justifyContent: 'center' }}>
-      <Text style={{ color: colors.accent, fontWeight: '800', fontSize: 20, letterSpacing: 3 }}>{label}</Text>
+      style={{ width: '100%', aspectRatio: ratio, backgroundColor: colors.plum, alignItems: 'center', justifyContent: 'center' }}>
+      <Text style={{ color: colors.gold, fontFamily: fonts.display, fontSize: 22, letterSpacing: 4 }}>{label}</Text>
     </View>
   );
 }

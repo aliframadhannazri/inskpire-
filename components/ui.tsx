@@ -3,30 +3,70 @@ import {
   ActivityIndicator,
   Pressable,
   ScrollView,
+  StyleProp,
   StyleSheet,
   Text,
   TextInput,
   TextInputProps,
+  TextStyle,
   View,
   ViewStyle,
 } from 'react-native';
-import { colors, radius, space } from '@/constants/theme';
+import { colors, fonts, maxWidth, radius, space } from '@/constants/theme';
 
-export function Screen({ children, scroll = true, style }: { children: ReactNode; scroll?: boolean; style?: ViewStyle }) {
-  if (!scroll) return <View style={[styles.screen, styles.pad, style]}>{children}</View>;
+/** Custom fonts carry their own weight, so map a requested fontWeight to the matching Inter file. */
+function sans(style?: StyleProp<TextStyle>): TextStyle {
+  const s = StyleSheet.flatten(style) ?? {};
+  const w = String(s.fontWeight ?? '400');
+  if (s.fontFamily) return s;
+  const fontFamily =
+    w === 'bold' || Number(w) >= 700 ? fonts.sansBold : w === '600' ? fonts.sansSemi : w === '500' ? fonts.sansMedium : fonts.sans;
+  const { fontWeight, ...rest } = s;
+  return { ...rest, fontFamily };
+}
+
+export function Screen({
+  children,
+  scroll = true,
+  style,
+  wide,
+}: {
+  children: ReactNode;
+  scroll?: boolean;
+  style?: ViewStyle;
+  /** Full-bleed content (no side padding); children handle their own padding. */
+  wide?: boolean;
+}) {
+  const inner = [!wide && styles.column, !wide && styles.pad, style];
+  if (!scroll) return <View style={[styles.screen, ...inner]}>{children}</View>;
   return (
-    <ScrollView style={styles.screen} contentContainerStyle={[styles.pad, { paddingBottom: 48 }, style]}>
+    <ScrollView style={styles.screen} contentContainerStyle={[...inner, { paddingBottom: 64 }]}>
       {children}
     </ScrollView>
   );
 }
 
-export function Title({ children }: { children: ReactNode }) {
-  return <Text style={styles.title}>{children}</Text>;
+/** Centred reading column, for full-bleed screens. */
+export function Column({ children, style }: { children: ReactNode; style?: StyleProp<ViewStyle> }) {
+  return <View style={[styles.column, { paddingHorizontal: space.xl }, style]}>{children}</View>;
 }
 
-export function Heading({ children }: { children: ReactNode }) {
-  return <Text style={styles.heading}>{children}</Text>;
+/** Small uppercase, letter-spaced label that sits above headlines. */
+export function Kicker({ children, color, style }: { children: ReactNode; color?: string; style?: StyleProp<TextStyle> }) {
+  return <Text style={[styles.kicker, color ? { color } : null, style]}>{children}</Text>;
+}
+
+/** Big editorial serif headline. */
+export function Display({ children, style, italic }: { children: ReactNode; style?: StyleProp<TextStyle>; italic?: boolean }) {
+  return <Text style={[styles.display, italic && { fontFamily: fonts.displayItalic }, style]}>{children}</Text>;
+}
+
+export function Title({ children, style }: { children: ReactNode; style?: StyleProp<TextStyle> }) {
+  return <Text style={[styles.title, style]}>{children}</Text>;
+}
+
+export function Heading({ children, style }: { children: ReactNode; style?: StyleProp<TextStyle> }) {
+  return <Text style={[styles.heading, style]}>{children}</Text>;
 }
 
 export function Body({
@@ -37,17 +77,65 @@ export function Body({
 }: {
   children: ReactNode;
   muted?: boolean;
-  style?: object;
+  style?: StyleProp<TextStyle>;
   numberOfLines?: number;
 }) {
   return (
-    <Text numberOfLines={numberOfLines} style={[styles.body, muted && { color: colors.muted }, style]}>
+    <Text numberOfLines={numberOfLines} style={sans([styles.body, muted && { color: colors.muted }, style])}>
       {children}
     </Text>
   );
 }
 
-export function Card({ children, style, onPress }: { children: ReactNode; style?: ViewStyle; onPress?: () => void }) {
+/** Thin rule, optionally with a gold ✦ ornament in the middle. */
+export function Rule({ ornament, style, color = colors.line }: { ornament?: boolean; style?: ViewStyle; color?: string }) {
+  if (!ornament) return <View style={[{ height: StyleSheet.hairlineWidth * 2, backgroundColor: color, marginVertical: space.lg }, style]} />;
+  return (
+    <View style={[{ flexDirection: 'row', alignItems: 'center', gap: space.md, marginVertical: space.xl }, style]}>
+      <View style={{ flex: 1, height: 1, backgroundColor: colors.gold, opacity: 0.6 }} />
+      <Text style={{ color: colors.gold, fontSize: 14 }}>✦</Text>
+      <View style={{ flex: 1, height: 1, backgroundColor: colors.gold, opacity: 0.6 }} />
+    </View>
+  );
+}
+
+/** Section opener: kicker, serif title, hairline, and an optional "see all" link on the right. */
+export function SectionHeader({
+  kicker,
+  title,
+  action,
+  onAction,
+  dark,
+}: {
+  kicker?: string;
+  title: string;
+  action?: string;
+  onAction?: () => void;
+  dark?: boolean;
+}) {
+  return (
+    <View style={{ marginTop: space.xxl, marginBottom: space.lg }}>
+      {kicker ? <Kicker color={colors.gold}>{kicker}</Kicker> : null}
+      <View style={{ flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', gap: space.md }}>
+        <Text style={[styles.sectionTitle, dark && { color: colors.parchment }]}>{title}</Text>
+        {action && onAction ? <LinkText label={action} onPress={onAction} light={dark} /> : null}
+      </View>
+      <View style={{ height: 1, backgroundColor: dark ? 'rgba(246,241,231,0.25)' : colors.ink, marginTop: space.sm }} />
+    </View>
+  );
+}
+
+export function LinkText({ label, onPress, light }: { label: string; onPress: () => void; light?: boolean }) {
+  return (
+    <Pressable onPress={onPress} hitSlop={8}>
+      {({ pressed }) => (
+        <Text style={[styles.link, light && { color: colors.gold }, pressed && { opacity: 0.6 }]}>{label} →</Text>
+      )}
+    </Pressable>
+  );
+}
+
+export function Card({ children, style, onPress }: { children: ReactNode; style?: StyleProp<ViewStyle>; onPress?: () => void }) {
   if (onPress)
     return (
       <Pressable onPress={onPress} style={({ pressed }) => [styles.card, style, pressed && { opacity: 0.85 }]}>
@@ -67,21 +155,27 @@ export function Button({
 }: {
   title: string;
   onPress: () => void;
-  variant?: 'primary' | 'secondary' | 'danger';
+  variant?: 'primary' | 'secondary' | 'danger' | 'gold' | 'light';
   disabled?: boolean;
   loading?: boolean;
-  style?: ViewStyle;
+  style?: StyleProp<ViewStyle>;
 }) {
-  const bg = variant === 'primary' ? colors.accent : variant === 'danger' ? colors.danger : 'transparent';
-  const fg = variant === 'secondary' ? colors.accent : '#fff';
+  const map = {
+    primary: [colors.plum, colors.plum, colors.parchment],
+    secondary: ['transparent', colors.ink, colors.ink],
+    danger: [colors.danger, colors.danger, '#fff'],
+    gold: [colors.gold, colors.gold, colors.plumDeep],
+    light: ['transparent', colors.parchment, colors.parchment],
+  } as const;
+  const [bg, border, fg] = map[variant];
   return (
     <Pressable
       onPress={onPress}
       disabled={disabled || loading}
       style={({ pressed }) => [
         styles.button,
-        { backgroundColor: bg, borderColor: variant === 'secondary' ? colors.accent : bg },
-        (disabled || loading) && { opacity: 0.5 },
+        { backgroundColor: bg, borderColor: border },
+        (disabled || loading) && { opacity: 0.45 },
         pressed && { opacity: 0.8 },
         style,
       ]}>
@@ -92,10 +186,10 @@ export function Button({
 
 export function Field({ label, hint, ...props }: TextInputProps & { label: string; hint?: string }) {
   return (
-    <View style={{ marginBottom: space.md }}>
+    <View style={{ marginBottom: space.lg }}>
       <Text style={styles.label}>{label}</Text>
       <TextInput
-        placeholderTextColor={colors.muted}
+        placeholderTextColor="#A39886"
         {...props}
         style={[styles.input, props.multiline && { minHeight: 120, textAlignVertical: 'top' }, props.style]}
       />
@@ -108,54 +202,92 @@ export function Chip({ label, selected, onPress }: { label: string; selected?: b
   return (
     <Pressable
       onPress={onPress}
-      style={[styles.chip, selected && { backgroundColor: colors.accent, borderColor: colors.accent }]}>
-      <Text style={{ color: selected ? '#fff' : colors.ink, fontWeight: '600' }}>{label}</Text>
+      style={[styles.chip, selected && { backgroundColor: colors.ink, borderColor: colors.ink }]}>
+      <Text style={[styles.chipText, { color: selected ? colors.parchment : colors.ink }]}>{label}</Text>
     </Pressable>
+  );
+}
+
+/** Category tag, e.g. "Malay heritage". Outline style, like a magazine section marker. */
+export function Tag({ label, color = colors.plum, solid }: { label: string; color?: string; solid?: boolean }) {
+  return (
+    <View
+      style={{
+        alignSelf: 'flex-start',
+        borderWidth: 1,
+        borderColor: color,
+        backgroundColor: solid ? color : 'transparent',
+        paddingHorizontal: 8,
+        paddingVertical: 3,
+      }}>
+      <Text style={[styles.tagText, { color: solid ? colors.parchment : color }]}>{label}</Text>
+    </View>
   );
 }
 
 export function Badge({ label, tone = 'neutral' }: { label: string; tone?: 'neutral' | 'good' | 'warn' | 'bad' }) {
   const map = {
     neutral: [colors.line, colors.ink],
-    good: ['#DDEFE3', colors.success],
-    warn: ['#F7EBD3', '#7A5A12'],
-    bad: ['#F6DCDA', colors.danger],
+    good: ['#E1ECE3', colors.success],
+    warn: [colors.goldSoft, '#6E521C'],
+    bad: ['#F4DEDB', colors.danger],
   } as const;
   const [bg, fg] = map[tone];
   return (
     <View style={[styles.badge, { backgroundColor: bg }]}>
-      <Text style={{ color: fg, fontSize: 12, fontWeight: '700' }}>{label}</Text>
+      <Text style={[styles.tagText, { color: fg }]}>{label}</Text>
     </View>
   );
 }
 
-export function Row({ children, style }: { children: ReactNode; style?: ViewStyle }) {
+export function Row({ children, style }: { children: ReactNode; style?: StyleProp<ViewStyle> }) {
   return <View style={[{ flexDirection: 'row', alignItems: 'center', gap: space.sm }, style]}>{children}</View>;
 }
 
 export function Loading() {
   return (
     <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', padding: 40, backgroundColor: colors.bg }}>
-      <ActivityIndicator color={colors.accent} />
+      <ActivityIndicator color={colors.plum} />
     </View>
   );
 }
 
 export function Empty({ text }: { text: string }) {
-  return <Text style={[styles.body, { color: colors.muted, textAlign: 'center', marginVertical: 24 }]}>{text}</Text>;
+  return <Text style={[styles.body, { fontFamily: fonts.displayItalic, color: colors.muted, textAlign: 'center', marginVertical: 24 }]}>{text}</Text>;
 }
 
 export function ErrorText({ text }: { text: string | null }) {
   if (!text) return null;
-  return <Text style={{ color: colors.danger, marginVertical: space.sm }}>{text}</Text>;
+  return <Text style={{ color: colors.danger, marginVertical: space.sm, fontFamily: fonts.sans }}>{text}</Text>;
+}
+
+/** Marks content that Alif still needs to replace. */
+export function PlaceholderNote({ text }: { text: string }) {
+  return (
+    <View style={{ borderLeftWidth: 2, borderLeftColor: colors.gold, paddingLeft: 10, paddingVertical: 4, marginVertical: space.sm }}>
+      <Text style={{ fontFamily: fonts.sansMedium, fontSize: 12, color: '#7A6234' }}>{text}</Text>
+    </View>
+  );
 }
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.bg },
-  pad: { padding: space.lg },
-  title: { fontSize: 26, fontWeight: '800', color: colors.ink, marginBottom: space.sm, fontFamily: 'serif' },
-  heading: { fontSize: 18, fontWeight: '700', color: colors.ink, marginTop: space.lg, marginBottom: space.sm },
-  body: { fontSize: 15, lineHeight: 22, color: colors.ink },
+  column: { width: '100%', maxWidth, alignSelf: 'center' },
+  pad: { paddingHorizontal: space.xl, paddingTop: space.xl },
+  kicker: {
+    fontFamily: fonts.sansSemi,
+    fontSize: 11,
+    letterSpacing: 2.4,
+    textTransform: 'uppercase',
+    color: colors.plum,
+    marginBottom: space.sm,
+  },
+  display: { fontFamily: fonts.display, fontSize: 40, lineHeight: 46, color: colors.ink },
+  title: { fontFamily: fonts.display, fontSize: 30, lineHeight: 36, color: colors.ink, marginBottom: space.sm },
+  heading: { fontFamily: fonts.displaySemi, fontSize: 20, lineHeight: 26, color: colors.ink, marginTop: space.xl, marginBottom: space.sm },
+  sectionTitle: { fontFamily: fonts.display, fontSize: 24, lineHeight: 30, color: colors.ink, flexShrink: 1 },
+  body: { fontSize: 15, lineHeight: 24, color: colors.ink },
+  link: { fontFamily: fonts.sansSemi, fontSize: 12, letterSpacing: 1.2, textTransform: 'uppercase', color: colors.plum },
   card: {
     backgroundColor: colors.card,
     borderRadius: radius,
@@ -166,31 +298,33 @@ const styles = StyleSheet.create({
   },
   button: {
     paddingVertical: 14,
-    paddingHorizontal: space.lg,
-    borderRadius: radius,
+    paddingHorizontal: space.xl,
+    borderRadius: 2,
     alignItems: 'center',
-    borderWidth: 1.5,
+    borderWidth: 1,
     marginVertical: space.xs,
   },
-  buttonText: { fontSize: 16, fontWeight: '700' },
-  label: { fontSize: 13, fontWeight: '700', color: colors.muted, marginBottom: space.xs, textTransform: 'uppercase' },
-  hint: { fontSize: 12, color: colors.muted, marginTop: space.xs },
+  buttonText: { fontFamily: fonts.sansSemi, fontSize: 13, letterSpacing: 1.6, textTransform: 'uppercase' },
+  label: { fontFamily: fonts.sansSemi, fontSize: 11, letterSpacing: 1.8, color: colors.muted, marginBottom: 6, textTransform: 'uppercase' },
+  hint: { fontFamily: fonts.sans, fontSize: 12, color: colors.muted, marginTop: space.xs },
   input: {
     backgroundColor: colors.card,
     borderWidth: 1,
     borderColor: colors.line,
-    borderRadius: radius,
+    borderRadius: 2,
     padding: space.md,
     fontSize: 16,
+    fontFamily: fonts.sans,
     color: colors.ink,
   },
   chip: {
-    paddingVertical: 8,
+    paddingVertical: 7,
     paddingHorizontal: 14,
     borderRadius: 999,
     borderWidth: 1,
-    borderColor: colors.line,
-    backgroundColor: colors.card,
+    borderColor: colors.ink,
   },
-  badge: { paddingHorizontal: 10, paddingVertical: 4, borderRadius: 999, alignSelf: 'flex-start' },
+  chipText: { fontFamily: fonts.sansMedium, fontSize: 13 },
+  tagText: { fontFamily: fonts.sansSemi, fontSize: 10, letterSpacing: 1.4, textTransform: 'uppercase' },
+  badge: { paddingHorizontal: 8, paddingVertical: 3, alignSelf: 'flex-start' },
 });

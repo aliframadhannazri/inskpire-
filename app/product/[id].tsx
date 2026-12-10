@@ -1,8 +1,8 @@
 import { Stack, useLocalSearchParams } from 'expo-router';
-import { Image, Text } from 'react-native';
+import { Image, Text, useWindowDimensions } from 'react-native';
 import { Placeholder } from '@/components/ProductCard';
 import { Badge, Body, Card, ErrorText, Heading, Loading, Row, Screen, Title } from '@/components/ui';
-import { colors } from '@/constants/theme';
+import { colors, fonts, maxWidth, space } from '@/constants/theme';
 import { rm } from '@/lib/money';
 import { productImage } from '@/lib/productImages';
 import { supabase } from '@/lib/supabase';
@@ -12,6 +12,8 @@ import { must, useQuery } from '@/lib/useQuery';
 // Draft version: the shop only shows items. Online ordering and payment are not part of this draft.
 export default function ProductPage() {
   const { id } = useLocalSearchParams<{ id: string }>();
+  const { width } = useWindowDimensions();
+  const side = Math.min(width, maxWidth, 560) - space.xl * 2;
   const { data: p, loading, error } = useQuery(
     async () => must<Product>(await supabase.from('products').select('*').eq('id', id).single()),
     [id],
@@ -24,15 +26,15 @@ export default function ProductPage() {
   const img = productImage(p);
 
   return (
-    <Screen>
+    <Screen style={{ maxWidth: 608 }}>
       <Stack.Screen options={{ title: p.kind === 'hardcopy' ? 'Magazine' : 'Merch' }} />
       {img ? (
-        <Image source={img} style={{ width: '100%', aspectRatio: 1, borderRadius: 12 }} />
+        <Image source={img} style={{ width: side, height: side, marginBottom: space.lg }} />
       ) : (
         <Placeholder label={p.kind === 'hardcopy' ? 'SIRAT' : 'MERCH'} />
       )}
       <Title>{p.name}</Title>
-      <Text style={{ fontSize: 22, fontWeight: '800', color: colors.accent, marginBottom: 8 }}>{rm(p.price_cents)}</Text>
+      <Text style={{ fontSize: 20, fontFamily: fonts.sansMedium, color: colors.plum, marginBottom: 8 }}>{rm(p.price_cents)}</Text>
       <Row style={{ marginBottom: 8 }}>
         {soldOut ? <Badge label="Sold out" tone="bad" /> : <Badge label="Available" tone="good" />}
         {p.includes_digital && <Badge label="Includes online edition" tone="good" />}

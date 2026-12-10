@@ -31,7 +31,7 @@ export default function IssuePage() {
       <View style={{ alignItems: 'center', marginBottom: 12 }}>
         <View style={{ width: 180 }}>
           {issueCover(issue) ? (
-            <Image source={issueCover(issue)!} style={{ width: 180, aspectRatio: 0.7, borderRadius: 8 }} />
+            <Image source={issueCover(issue)!} style={{ width: 180, height: 257 }} />
           ) : (
             <Placeholder label={`#${issue.issue_number}`} ratio={0.7} />
           )}
@@ -71,7 +71,7 @@ export default function IssuePage() {
               <Image
                 key={p.page}
                 source={p.source}
-                style={{ width: 200, aspectRatio: 0.7, marginRight: 10, borderRadius: 6, backgroundColor: '#ddd' }}
+                style={{ width: 200, height: 286, marginRight: 10, backgroundColor: '#ddd' }}
                 resizeMode="cover"
               />
             ))}
