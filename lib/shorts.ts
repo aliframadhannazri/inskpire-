@@ -1,11 +1,10 @@
-import type { ImageSourcePropType } from 'react-native';
 import { storyById } from './stories';
 
 // SHORTS: short vertical videos (9:16 reels), shown in the Shorts tab and on Home.
 //
 // ✏️  HOW TO ADD OR CHANGE A SHORT
 //   1. Put the video file (.mp4, vertical 9:16) in assets/reels/.
-//   2. Optional: put a still picture of it (.jpg) in assets/shorts/ for the thumbnail.
+//   2. Optional: put a still picture of it (.jpg) next to it in assets/reels/ for the thumbnail.
 //      Without one, a plain plum card with the title is shown.
 //   3. Copy one { ... } block below, give it a new id, and point `video` (and `poster`)
 //      at your files with require('../assets/...').
@@ -21,7 +20,7 @@ export type Short = {
   label: string;
   caption: string;
   video: number;
-  poster?: ImageSourcePropType;
+  poster?: number;
   /** Length shown on the thumbnail, e.g. '0:19'. */
   duration?: string;
   storyId?: string;
@@ -41,7 +40,7 @@ export const SHORTS: Short[] = [
     label: 'Warisan Melayu',
     caption: 'Why were we told a boil would grow if we sat on a pillow? Watch, then read the full story.',
     video: require('../assets/reels/reel-01-pillow-malay.mp4'),
-    poster: require('../assets/shorts/reel-01-pillow-malay.jpg'),
+    poster: require('../assets/reels/reel-01-pillow-malay.jpg'),
     duration: '0:19',
     storyId: 'jangan-duduk-atas-bantal',
     links: { tiktok: '', instagram: '', youtube: '' }, // PLACEHOLDER: paste the links once posted
@@ -53,7 +52,7 @@ export const SHORTS: Short[] = [
     label: 'Warisan Cina',
     caption: 'Sweep on the first day of the new year and the luck goes out the door. Or does it?',
     video: require('../assets/reels/reel-02-sweeping-chinese.mp4'),
-    poster: require('../assets/shorts/reel-02-sweeping-chinese.jpg'),
+    poster: require('../assets/reels/reel-02-sweeping-chinese.jpg'),
     duration: '0:20',
     storyId: 'sweeping-away-luck',
     links: { tiktok: '', instagram: '', youtube: '' }, // PLACEHOLDER
@@ -65,7 +64,7 @@ export const SHORTS: Short[] = [
     label: 'Warisan India',
     caption: 'Why grandmother hid the scissors after sunset, in 20 seconds of shadow play.',
     video: require('../assets/reels/reel-03-nails-indian.mp4'),
-    poster: require('../assets/shorts/reel-03-nails-indian.jpg'),
+    poster: require('../assets/reels/reel-03-nails-indian.jpg'),
     duration: '0:21',
     storyId: 'scissors-after-sunset',
     links: { tiktok: '', instagram: '', youtube: '' }, // PLACEHOLDER
@@ -77,7 +76,7 @@ export const SHORTS: Short[] = [
     label: 'Cerita Rakyat',
     caption: 'Whistle at night and something might answer. The folklore behind the warning.',
     video: require('../assets/reels/reel-04-whistle-folklore.mp4'),
-    poster: require('../assets/shorts/reel-04-whistle-folklore.jpg'),
+    poster: require('../assets/reels/reel-04-whistle-folklore.jpg'),
     duration: '0:21',
     storyId: 'jangan-bersiul-waktu-malam',
     links: { tiktok: '', instagram: '', youtube: '' }, // PLACEHOLDER

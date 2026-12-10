@@ -57,7 +57,7 @@ function ArticleBody({ s }: { s: Story }) {
       </View>
       {s.placeholder && <PlaceholderNote text="Placeholder article. Replace the text in lib/stories.ts." />}
 
-      {reel && <ReelPlayer source={reel.video} title={reel.title} />}
+      {reel?.poster != null && <ReelPlayer reel={{ video: reel.video, poster: reel.poster }} title={reel.title} />}
       <VoicePlayer narrator={narrator} />
       <AskStory prompts={extras.prompts} paragraphs={s.paragraphs} />
 
