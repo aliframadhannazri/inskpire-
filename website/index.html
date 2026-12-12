@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inkspire · SIRAT Magazine</title>
+  <meta name="description" content="Inkspire presents SIRAT: a student magazine of real stories, warisan budaya and the people behind them.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    /* "Warisan Editorial" palette: same hex codes as the app (constants/theme.ts) and the print magazine. */
+    :root {
+      --plum: #3A1025; --plum-deep: #2A0B1A; --parchment: #F6F1E7; --card: #FBF8F1;
+      --gold: #C6A15B; --gold-soft: #F1E6CF; --ink: #1C1917; --muted: #6B6158; --line: #E2D7C3;
+      --serif: 'Playfair Display', Georgia, serif; --sans: 'Inter', system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; }
+    body { background: var(--parchment); color: var(--ink); font: 400 17px/1.6 var(--sans); }
+    a { color: inherit; }
+    img { max-width: 100%; display: block; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    .kicker { font: 600 12px/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 700; line-height: 1.15; }
+    h2 { font-size: clamp(28px, 4vw, 40px); margin: 10px 0 16px; }
+    p.lead { color: var(--muted); max-width: 60ch; }
+    .btn { display: inline-block; padding: 12px 22px; border: 1px solid var(--gold); text-decoration: none;
+           font: 600 14px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; }
+    .btn.solid { background: var(--gold); color: var(--plum-deep); }
+
+    header.nav { background: var(--plum-deep); color: var(--parchment); }
+    header.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    header.nav .brand { font: 700 22px/1 var(--serif); letter-spacing: .04em; text-decoration: none; }
+    header.nav .brand span { color: var(--gold); }
+    header.nav nav a { margin-left: 22px; font-size: 14px; text-decoration: none; opacity: .85; }
+    header.nav nav a:hover { opacity: 1; color: var(--gold); }
+
+    .hero { background: var(--plum); color: var(--parchment); padding: 72px 0 80px; }
+    .hero .wrap { display: grid; grid-template-columns: 1.2fr .8fr; gap: 48px; align-items: center; }
+    .hero h1 { font-size: clamp(40px, 6vw, 72px); margin: 14px 0 18px; }
+    .hero h1 em { color: var(--gold); font-weight: 400; }
+    .hero p { color: #E9DCCB; max-width: 48ch; margin-bottom: 28px; }
+    .hero .btn { color: var(--parchment); margin-right: 10px; }
+    .hero .btn.solid { color: var(--plum-deep); }
+    .hero img { box-shadow: 0 24px 60px rgba(0,0,0,.45); border: 1px solid var(--gold); }
+
+    section { padding: 80px 0; border-bottom: 1px solid var(--line); }
+    .grid { display: grid; gap: 24px; }
+    .grid.four { grid-template-columns: repeat(4, 1fr); }
+    .grid.three { grid-template-columns: repeat(3, 1fr); }
+    .card { background: var(--card); border: 1px solid var(--line); padding: 24px; }
+    .card h3 { font-size: 22px; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 15px; }
+    .product img { aspect-ratio: 1; object-fit: cover; margin-bottom: 14px; }
+    .product h3 { font-size: 18px; }
+
+    .podcast { background: var(--plum-deep); color: var(--parchment); border: 0; }
+    .podcast p.lead { color: #D9C9B5; }
+    .podcast ol { list-style: none; padding: 0; margin-top: 24px; columns: 2; column-gap: 40px; }
+    .podcast li { padding: 8px 0; border-bottom: 1px solid rgba(198,161,91,.25); break-inside: avoid; font-size: 15px; }
+    .podcast li b { color: var(--gold); font-weight: 600; margin-right: 10px; font-variant-numeric: tabular-nums; }
+
+    .game { background: var(--gold-soft); }
+    .soon { display: inline-block; margin-top: 18px; padding: 6px 12px; border: 1px dashed var(--plum); color: var(--plum);
+            font: 600 12px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; }
+
+    footer { background: var(--plum-deep); color: #CDBBA5; padding: 40px 0; font-size: 14px; }
+    footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+    @media (max-width: 800px) {
+      .hero .wrap, .grid.three { grid-template-columns: 1fr; }
+      .grid.four { grid-template-columns: repeat(2, 1fr); }
+      header.nav nav { display: none; }
+      .podcast ol { columns: 1; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="#">INK<span>SPIRE</span></a>
+      <nav>
+        <a href="#magazine">Magazine</a><a href="#shop">Shop</a><a href="#podcast">Podcast</a>
+        <a href="#submit">Submit</a><a href="#game">Game</a><a href="#app">App</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <div class="kicker">Inkspire presents</div>
+        <h1>SIRAT <em>Magazine</em></h1>
+        <p>Real stories, warisan budaya and the people behind them. Read the print edition, follow the podcast and share your own story for the next issue.</p>
+        <a class="btn solid" href="#shop">Get Issue 1</a>
+        <a class="btn" href="#submit">Share your story</a>
+      </div>
+      <img src="assets/sirat-issue1-cover.jpg" alt="Cover of SIRAT Issue 1">
+    </div>
+  </div>
+
+  <section id="magazine">
+    <div class="wrap">
+      <div class="kicker">The magazine</div>
+      <h2>SIRAT Issue 1: Beginnings</h2>
+      <p class="lead">Our first issue: stories of new starts, campus life and the people behind them. Pick up the printed magazine, or read the online edition in the Inkspire app.</p>
+    </div>
+  </section>
+
+  <section id="shop">
+    <div class="wrap">
+      <div class="kicker">Shop</div>
+      <h2>Magazine and merchandise</h2>
+      <!-- PLACEHOLDER prices: keep in step with Admin → Products in the app. -->
+      <div class="grid four" style="margin-top:28px">
+        <div class="card product"><img src="assets/journal.jpg" alt="SIRAT Journaling Book"><h3>SIRAT Journaling Book</h3><p>RM30.00</p></div>
+        <div class="card product"><img src="assets/candle.jpg" alt="Inkspire Scented Candle"><h3>Inkspire Scented Candle</h3><p>RM25.00</p></div>
+        <div class="card product"><img src="assets/pen.jpg" alt="Inkspire Premium Pen"><h3>Inkspire Premium Pen</h3><p>RM45.00</p></div>
+        <div class="card product"><img src="assets/pin.jpg" alt="SIRAT Moth Enamel Pin"><h3>SIRAT Moth Enamel Pin</h3><p>RM12.00</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="podcast" class="podcast">
+    <div class="wrap">
+      <div class="kicker">INKSPIRE PRESENTS · Episode 1</div>
+      <h2>Mistik atau Logik?</h2>
+      <p class="lead">The Inkspire team unpacks the pantang larang we grew up hearing, from Malay, Chinese and Indian homes. Superstition, or old wisdom in disguise?</p>
+      <!-- PLACEHOLDER timestamps: same list as lib/podcast.ts in the app. -->
+      <ol>
+        <li><b>00:00</b>Welcome to INKSPIRE PRESENTS</li>
+        <li><b>02:30</b>What counts as pantang larang?</li>
+        <li><b>08:00</b>Jangan duduk atas bantal</li>
+        <li><b>15:00</b>No sweeping on Chinese New Year</li>
+        <li><b>22:00</b>Nails, scissors and sunset in Indian homes</li>
+        <li><b>30:00</b>Whistling at night: mistik atau logik?</li>
+        <li><b>38:00</b>Your stories, and what we keep</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="submit">
+    <div class="wrap">
+      <div class="kicker">Submit</div>
+      <h2>Next theme: “A Turning Point”</h2>
+      <p class="lead">Tell us about a moment, person or decision that changed your path. Credit yourself by name, pen name or anonymously. Every story is read by the SIRAT editorial team.</p>
+      <div class="grid three" style="margin-top:28px">
+        <div class="card"><h3>Write</h3><p>A personal story or reflection, 300 to 1,000 words, in your own words.</p></div>
+        <div class="card"><h3>Send</h3><p>Submit it in the Inkspire app and follow its review status there.</p></div>
+        <div class="card"><h3>Get published</h3><p>Selected stories appear in the next issue of SIRAT.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="game" class="game">
+    <div class="wrap">
+      <div class="kicker">Play</div>
+      <h2>The SIRAT game</h2>
+      <p class="lead">A game set in the world of SIRAT is on its way. Watch this space.</p>
+      <span class="soon">Coming soon</span>
+    </div>
+  </section>
+
+  <section id="app">
+    <div class="wrap">
+      <div class="kicker">The app</div>
+      <h2>Inkspire in your pocket</h2>
+      <p class="lead">Shop the magazine and merch, read the online edition, listen to the podcast and submit your story, all in one app for Android, iPhone and the web.</p>
+      <span class="soon">Download links coming soon</span>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Inkspire · SIRAT Magazine</span>
+      <span>PROVATS ’26</span>
+    </div>
+  </footer>
+</body>
+</html>
