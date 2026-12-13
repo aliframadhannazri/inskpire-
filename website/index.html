@@ -95,9 +95,9 @@ nav .links a{text-decoration:none;opacity:.85}nav .links a:hover{opacity:1;color
 .rlist button{border:1.5px solid var(--gold);background:var(--gold);color:var(--ink);border-radius:999px;font:600 13px Inter;padding:6px 12px;cursor:pointer}
 .rlist small{color:#cdb99a;font-size:12px;white-space:nowrap}
 @media(max-width:760px){.reels{grid-template-columns:1fr}.phone{max-width:320px;margin:0 auto}}
-.shop{perspective:900px}
+.shop{perspective:900px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
 .item{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .25s ease;transform-style:preserve-3d}
-.item img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.item img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
 .item div{padding:16px 18px 20px}.item h3{font:600 17px Inter,sans-serif}.item p{margin:4px 0 0;color:var(--soft);font-size:14px}
 .pod{display:grid;gap:clamp(28px,5vw,64px);grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start}
 .cover{aspect-ratio:1;border-radius:18px;background:radial-gradient(circle at 50% 42%,#6b2547,var(--plum) 62%);display:grid;place-items:center;text-align:center;padding:28px;border:1px solid #c6a15b55}
@@ -297,10 +297,11 @@ const STORIES=[
 const GROUPS={m:['Malay heritage','Warisan Melayu'],c:['Chinese heritage','Warisan Cina'],i:['Indian heritage','Warisan India'],j:['Jendela Loka · world','Jendela Loka · dunia']};
 const THEMES=[['Manners','Adab dan Tingkah Laku'],['Family','Keluarga dan Perhubungan'],['Belief & culture','Kepercayaan dan Budaya'],['Health & safety','Kesihatan dan Keselamatan'],['World folklore','Cerita dunia']];
 const MERCH=[
- {i:'candle',t:['Amber candle','Lilin Amber'],d:['Warm amber scent for slow reading nights','Haruman amber yang hangat untuk malam membaca']},
- {i:'journal',t:['SIRAT journaling book','Buku jurnal SIRAT'],d:['Write down the sayings in your family','Catat pantang larang dalam keluarga anda']},
- {i:'pen',t:['Premium pen','Pen premium'],d:['A weighted pen in Inkspire gold','Pen berat dalam warna emas Inkspire']},
- {i:'pin',t:['Moth enamel pin','Pin enamel rama-rama'],d:['The SIRAT moth, in gold enamel','Rama-rama SIRAT dalam enamel emas']}];
+ {i:'m-hoodie',t:['SIRAT zip hoodie','Hoodie zip SIRAT'],d:['Maroon zip-up, INKSPIRE crest on the chest and the SIRAT moth on the back','Hoodie zip maroon, lambang INKSPIRE di dada dan rama-rama SIRAT di belakang']},
+ {i:'m-mirror',t:['Moth hand mirror','Cermin tangan rama-rama'],d:['Antique brass, crowned with the SIRAT moth','Tembaga antik, dihiasi rama-rama SIRAT']},
+ {i:'m-journal',t:['SIRAT journaling book','Buku jurnal SIRAT'],d:['Write down the sayings in your family','Catat pantang larang dalam keluarga anda']},
+ {i:'m-candle',t:['Amber candle','Lilin Amber'],d:['Warm amber scent for slow reading nights','Haruman amber yang hangat untuk malam membaca']},
+ {i:'m-pen',t:['Premium pen in coffin case','Pen premium dalam kotak keranda'],d:['Maroon and gold, resting in a coffin-shaped case','Maroon dan emas, dalam kotak berbentuk keranda']}];
 const CHAP=[['00:00','Welcome to INKSPIRE PRESENTS','Selamat datang ke INKSPIRE PRESENTS'],['02:30','What counts as pantang larang?','Apa itu pantang larang?'],['08:00','Jangan duduk atas bantal: Malay household rules','Jangan duduk atas bantal: peraturan rumah orang Melayu'],['15:00','No sweeping on Chinese New Year','Larangan menyapu pada Tahun Baru Cina'],['22:00','Nails, scissors and sunset in Indian homes','Kuku, gunting dan senja dalam rumah orang India'],['30:00','Whistling at night: mistik atau logik?','Bersiul waktu malam: mistik atau logik?'],['38:00','Your stories, and what we keep','Kisah anda, dan apa yang patut kita kekalkan']];
 const CAP=[['Cover','Kulit depan'],['Contents','Kandungan'],['Feature','Rencana'],['Feature','Rencana'],['Essay','Esei'],['Photo story','Kisah foto'],['Reader voices','Suara pembaca'],['Back cover','Kulit belakang']];
 const MS={k0:'Studio cenderamata · konsep 3D',k1:'Belek dari setiap sudut',k2:'Lima barangan daripada koleksi cenderamata baharu Inkspire, dibina dalam 3D. Seret untuk memusingkan setiap satu dan lihat dari semua sisi.',k3:'Model 3D cenderamata yang boleh dipusing',k4:'Pusing ke kiri',k5:'Seret untuk memusing',k6:'Pusing ke kanan',k7:'Pilih barangan',k8:'Lakaran konsep berdasarkan reka bentuk cenderamata Inkspire. Harga akan diumumkan.',n1:'Isu 01',n2:'Cerita',n3:'Kedai',n4:'Hantar kisah',n5:'Dapatkan naskhah',
