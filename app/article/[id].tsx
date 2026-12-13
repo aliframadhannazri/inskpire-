@@ -36,6 +36,8 @@ function ArticleBody({ s }: { s: Story }) {
 
   const [lead, ...rest] = s.paragraphs;
   const mid = Math.ceil(rest.length / 2);
+  // Keep an opening quote mark with the drop cap letter.
+  const capLen = /^[“"‘']/.test(lead) ? 2 : 1;
   const siblings = storiesFor(s.issueId).filter((x) => x.id !== s.id);
   const next = siblings[0];
 
@@ -62,13 +64,15 @@ function ArticleBody({ s }: { s: Story }) {
       <AskStory prompts={extras.prompts} paragraphs={s.paragraphs} />
 
       <View style={{ backgroundColor: colors.plum, padding: space.xl, marginTop: space.xl }}>
-        <Kicker color={colors.gold}>The pantang larang</Kicker>
-        <Text style={{ fontFamily: fonts.displayItalic, fontSize: 22, lineHeight: 30, color: colors.parchment }}>“{s.saying}”</Text>
+        <Kicker color={colors.gold}>{s.category === 'Jendela Loka' ? 'Around the world' : 'The pantang larang'}</Kicker>
+        <Text style={{ fontFamily: fonts.displayItalic, fontSize: 22, lineHeight: 30, color: colors.parchment }}>
+          {s.category === 'Jendela Loka' ? s.saying : `“${s.saying}”`}
+        </Text>
       </View>
 
       <Text style={[{ fontFamily: fonts.sans, fontSize: 18, lineHeight: 30, color: colors.ink, marginTop: space.xl }, reading === 0 && hl]}>
-        <Text style={{ fontFamily: fonts.display, fontSize: 44, lineHeight: 30, color: colors.plum }}>{lead.charAt(0)}</Text>
-        {lead.slice(1)}
+        <Text style={{ fontFamily: fonts.display, fontSize: 44, lineHeight: 30, color: colors.plum }}>{lead.slice(0, capLen)}</Text>
+        {lead.slice(capLen)}
       </Text>
       {rest.slice(0, mid).map((p, i) => (
         <Para key={`a${i}`} text={p} on={reading === i + 1} />
@@ -84,6 +88,11 @@ function ArticleBody({ s }: { s: Story }) {
         <Para key={`b${i}`} text={p} on={reading === mid + i + 1} />
       ))}
 
+      {s.excerpt && (
+        <Text style={{ fontFamily: fonts.sansMedium, fontSize: 14, color: colors.muted, marginTop: space.xl }}>
+          This is the opening of the article. The full piece is in the SIRAT print issue.
+        </Text>
+      )}
       <StoryQuiz storyId={s.id} questions={extras.quiz} />
       <RateStory key={mine[s.id] ? 'rated' : 'new'} storyId={s.id} summary={summaries[s.id]} mine={mine[s.id]} />
 

@@ -1,5 +1,19 @@
 # Inkspire
 
+One project for everything Inkspire / SIRAT (PROVATS '26):
+
+| Part | Folder | What it is |
+| --- | --- | --- |
+| **App** | repository root (`app/`, `lib/`, `components/`, `supabase/`) | Expo app for Android, iPhone and web, described below |
+| **Website** | [`website/`](website/README.md) | Public one-page site: magazine, shop, podcast, submit, game, app |
+| **Game** | [`game/`](game/README.md) | The SIRAT game (not started yet) |
+
+All three share the same brand: colours and fonts in `constants/theme.ts`.
+
+---
+
+## The app
+
 The companion app for the **Inkspire / SIRAT** magazine. The printed magazine stays the core product; the app adds:
 
 1. **Shop**: SIRAT hardcopies and merchandise (pins, apparel, brand items) with cart, checkout, delivery or campus pickup, and order tracking.
@@ -115,7 +129,9 @@ All of these are editable without touching code (Admin area or Supabase Table Ed
 ## Project layout
 
 ```
-app/(tabs)/        Home, Shop, Read, Submit, Me
+website/           public website (plain HTML)
+game/              the SIRAT game
+app/(tabs)/        Home, Shop, Read, Podcast, Submit, Me
 app/product, cart, orders/     shop flow
 app/issue, reader/             online edition
 app/submissions, guidelines    reader stories

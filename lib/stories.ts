@@ -1,15 +1,19 @@
 import { MOCK_ISSUE_ID } from './mockIssue';
 
-// Featured pantang larang stories for SIRAT Issue 1, shown in Home and Read.
+// The SIRAT pantang larang articles, shown in Home and Read.
 //
-// ✏️  PLACEHOLDER CONTENT. To put in the real articles, edit the entries below:
-//     change the title, dek (one-line intro), author and paragraphs. Reading time
-//     is worked out automatically from the length of the text.
-//     To add a story, copy one { ... } block and give it a new id.
+// ✏️  Source: the "ARTICLE MAGAZINE INKSPIRE" Drive folder (titles, writers and
+//     opening paragraphs are the writers' own words). Each entry holds the article's
+//     opening as an `excerpt`; the full piece is in the print issue.
+//     • To show a full article, paste all its paragraphs and remove `excerpt: true`.
+//     • `saying` is the pantang larang itself. For Jendela Loka it lists the countries.
+//     • `pages` is the article's length in the magazine (1 or 2); it sets the read time
+//       shown for excerpts.
+//     • To add a story, copy one { ... } block and give it a new id.
 
-export type Category = 'Malay heritage' | 'Chinese heritage' | 'Indian heritage' | 'Folklore';
+export type Category = 'Malay heritage' | 'Chinese heritage' | 'Indian heritage' | 'Jendela Loka';
 
-export const CATEGORIES: Category[] = ['Malay heritage', 'Chinese heritage', 'Indian heritage', 'Folklore'];
+export const CATEGORIES: Category[] = ['Malay heritage', 'Chinese heritage', 'Indian heritage', 'Jendela Loka'];
 
 export type Story = {
   id: string;
@@ -22,76 +26,440 @@ export type Story = {
   author: string;
   pullQuote?: string;
   paragraphs: string[];
+  /** Only the opening is in the app; the full article is in print. */
+  excerpt?: boolean;
+  /** Length in the printed magazine, in pages. */
+  pages?: number;
   placeholder?: boolean;
 };
 
 export const STORIES: Story[] = [
   {
-    id: 'jangan-duduk-atas-bantal',
+    id: "bersimpuh-atau-bersila",
     issueId: MOCK_ISSUE_ID,
-    category: 'Malay heritage',
-    saying: 'Jangan duduk di atas bantal, nanti tumbuh bisul.',
-    title: 'The Pillow You Must Not Sit On',
-    dek: 'A boil as punishment for sitting on a pillow? We asked our grandmothers what they really meant.',
-    author: 'SIRAT editorial team',
-    pullQuote: 'The warning was never about the boil. It was about respect for the place we lay our heads.',
-    placeholder: true,
+    category: "Malay heritage",
+    pages: 1,
+    saying: "Duduk elok-elok sikit! Depan orang tua tu!",
+    title: "Bersimpuh atau Bersila: Adat Melayu, Agama atau Sekadar Persepsi?",
+    dek: "Sejak bila cara duduk jadi ukuran sama ada seseorang itu tahu adab atau tidak?",
+    author: "Intan Syafiqah",
+    pullQuote: "Kaki mungkin menunjukkan cara kita duduk, tetapi akhlak menunjukkan siapa diri kita.",
+    excerpt: true,
     paragraphs: [
-      'Almost every Malay household has heard it: do not sit on a pillow, or a boil will grow. As children we took it literally, and checked our skin nervously the morning after breaking the rule.',
-      'Ask the older generation and a gentler meaning appears. The pillow is where the head rests, and the head is held in high regard. Sitting on it treats something honoured as something common. The boil was simply a warning sized for a child.',
-      'There is a practical side too. Pillows were often handmade, stuffed with kapok and hard to replace. A rule that kept them clean and in shape saved a family money and effort.',
-      'This is placeholder text for the draft app. The final feature will include interviews, photographs and the stories readers sent in for this issue.',
+      "“Eh, duduk elok-elok sikit! Depan orang tua tu!” Pernah kena tegur macam ni masa raya atau kenduri? Baru nak duduk selesa, tiba-tiba ada yang pandang semacam sebab kaki tak dilipat seperti yang diharapkan. Tapi sejak bila cara duduk jadi ukuran sama ada seseorang itu tahu adab atau tidak?",
     ],
   },
   {
-    id: 'sweeping-away-luck',
+    id: "jangan-bersiul-dalam-rumah",
     issueId: MOCK_ISSUE_ID,
-    category: 'Chinese heritage',
-    saying: 'Do not sweep the floor on the first day of Chinese New Year.',
-    title: 'Sweeping Away the Luck',
-    dek: 'Why the broom is hidden on the first morning of the Lunar New Year, and what families do instead.',
-    author: 'SIRAT editorial team',
-    pullQuote: 'Clean the house before the new year arrives, then let the good fortune settle in.',
-    placeholder: true,
+    category: "Malay heritage",
+    pages: 2,
+    saying: "Jangan bersiul dalam rumah, nanti ular masuk!",
+    title: "Jangan Bersiul dalam Rumah, Ular Mungkin Menanti",
+    dek: "Siulan yang biasa-biasa rupanya boleh jadi “jemputan” kepada ular. Betulkah?",
+    author: "Nurul Izzah",
+    pullQuote: "Ular muncul selepas seseorang bersiul bukan bukti siulan itu puncanya.",
+    excerpt: true,
     paragraphs: [
-      'In many Chinese Malaysian homes the house is scrubbed from top to bottom in the days before the new year. Then, on the first day, the broom is put away.',
-      'The belief is simple: good fortune arrives with the new year, and sweeping on that day would push it straight out of the door. Some families even sweep inwards, towards the centre of the room, if they must clean at all.',
-      'Behind the rule sits a lovely idea, that a household should pause, rest and welcome guests instead of working on the first day of the year.',
-      'This is placeholder text for the draft app. The final feature will include voices from families in Penang, Ipoh and Kuala Lumpur.',
+      "“Jangan bersiul dalam rumah, nanti ular masuk!” Pernah kena tegur macam ni? Baru nak bersiul ikut lagu kegemaran, tiba-tiba ibu atau nenek dah menjeling. Siulan yang pada kita biasa-biasa saja rupanya boleh jadi ‘jemputan’ kepada ular, menurut kepercayaan sesetengah keluarga Melayu. Tapi kenapa ular? Kenapa bukan kucing atau cicak yang datang?",
     ],
   },
   {
-    id: 'scissors-after-sunset',
+    id: "langkah-bendul",
     issueId: MOCK_ISSUE_ID,
-    category: 'Indian heritage',
-    saying: 'Do not cut your nails after sunset.',
-    title: 'Why Grandmother Hid the Scissors After Sunset',
-    dek: 'A rule shared by Indian and Malay households alike, and the lamp-lit reason behind it.',
-    author: 'SIRAT editorial team',
-    pullQuote: 'Before electricity, the dark made small tasks dangerous. The rule outlived the reason.',
-    placeholder: true,
+    category: "Malay heritage",
+    pages: 2,
+    saying: "Adik tak boleh kahwin dulu sebelum kakak.",
+    title: "Restu yang Terbelah: Membongkar Dilema Langkah Bendul Antara Tekanan Sosial dan Kebebasan Memilih",
+    dek: "Warisan budaya, atau tekanan sosial yang membataskan kebebasan seseorang?",
+    author: "Nurul Fathya Mumtaz",
+    pullQuote: "Restu seharusnya menjadi jambatan yang menghubungkan kasih sayang, bukannya tembok yang memisahkan kebahagiaan adik-beradik.",
+    excerpt: true,
     paragraphs: [
-      'In many Indian Malaysian homes, nail clippers vanish once the sun goes down. Cut your nails at night, the elders say, and you invite bad luck into the house.',
-      'Long before electric lights, evening work was done by the glow of an oil lamp. Sharp blades in poor light meant cut fingers, and stray clippings on the floor were hard to find and clean.',
-      'Interestingly, a similar rule appears in Malay households too. It is a reminder that many pantang larang cross community lines, shaped by the same climate, homes and daily life.',
-      'This is placeholder text for the draft app. The final feature will compare versions of this belief across communities.',
+      "“Adik sudah bertemu jodoh, tetapi kakak masih menunggu. Sampai bila kebahagiaan perlu ditangguhkan demi menjaga adat?”",
+      "Pada zahirnya, perkahwinan merupakan lambang komitmen dan peristiwa gembira yang dirayakan bersama. Namun, dalam sesetengah budaya keluarga Melayu, terdapat satu amalan yang dikenali sebagai Langkah Bendul yang menjadikan keadaan lebih rumit.",
     ],
   },
   {
-    id: 'jangan-bersiul-waktu-malam',
+    id: "sapu-malam-rezeki-lari",
     issueId: MOCK_ISSUE_ID,
-    category: 'Folklore',
-    saying: 'Jangan bersiul waktu malam.',
-    title: 'Who Answers When You Whistle at Night?',
-    dek: 'Mistik atau logik? The night-time whistle, the spirits it is said to call, and the quiet it protects.',
-    author: 'SIRAT editorial team',
-    pullQuote: 'Some rules are stories we tell so the night stays quiet enough to hear danger coming.',
-    placeholder: true,
+    category: "Malay heritage",
+    pages: 1,
+    saying: "Jangan sapu rumah malam-malam, nanti rezeki hilang!",
+    title: "Sapu Malam, Rezeki Lari?",
+    dek: "Sekadar pantang larang, atau ada kisah di sebaliknya?",
+    author: "Norazurin",
+    excerpt: true,
     paragraphs: [
-      'Whistle after dark in a kampung and someone will hush you quickly. The whistle, they say, calls things that are better left uncalled.',
-      'Folklore across the region links night-time whistling with spirits. Yet there is logic underneath: a quiet village at night can hear a stranger, an animal or a call for help.',
-      'This is the question at the heart of our first podcast episode, Mistik atau Logik? Listen in the Podcast tab.',
-      'This is placeholder text for the draft app.',
+      "“Sreeeek... sreeeek...” Bunyi penyapu memecah kesunyian malam. Tiba-tiba satu teguran kedengaran, “Jangan sapu rumah malam-malam, nanti rezeki hilang!”",
+      "Pantang larang ini tidak asing dalam masyarakat Melayu. Namun, benarkah menyapu malam boleh menghilangkan rezeki?",
+    ],
+  },
+  {
+    id: "dah-senja-masuk-rumah",
+    issueId: MOCK_ISSUE_ID,
+    category: "Malay heritage",
+    pages: 1,
+    saying: "Dah senja ni, masuk rumah!",
+    title: "Dah Senja, Masuk Rumah! Mitos Lama atau Nasihat Penuh Makna?",
+    dek: "Mengapa ibu bapa sering melarang anak-anak keluar ketika senja?",
+    author: "Nurul A’inaa Afifah",
+    excerpt: true,
+    paragraphs: [
+      "“Dah senja ni, masuk rumah!” Ungkapan ini pastinya dekat dengan zaman kanak-kanak kita. Namun, mengapa ibu bapa sering melarang anak-anak keluar ketika senja? Adakah ia sekadar mitos atau sebenarnya demi keselamatan?",
+    ],
+  },
+  {
+    id: "jangan-menyanyi-di-dapur",
+    issueId: MOCK_ISSUE_ID,
+    category: "Malay heritage",
+    pages: 2,
+    saying: "Jangan menyanyi di dapur, nanti berkahwin dengan lelaki tua.",
+    title: "Jangan Menyanyi di Dapur, Nanti Bersuami Tua!",
+    dek: "Mitos lama, atau nasihat yang tersembunyi?",
+    author: "Nur Syahirah",
+    excerpt: true,
+    paragraphs: [
+      "Pernahkah anda menyanyi di dapur sambil membantu ibu memasak, lalu ditegur, “Jangan menyanyi di dapur, nanti berkahwin dengan lelaki tua”? Ungkapan ini mungkin kedengaran lucu, tetapi tidak asing bagi mereka yang membesar dengan pantang larang tradisional.",
+      "Persoalannya, mengapa menyanyi di dapur dikaitkan dengan soal jodoh? Adakah ia sekadar mitos atau sebenarnya menyimpan nasihat orang lama?",
+    ],
+  },
+  {
+    id: "pantang-44-hari",
+    issueId: MOCK_ISSUE_ID,
+    category: "Malay heritage",
+    pages: 2,
+    saying: "Jangan makan sembarangan, nanti luka lambat sembuh!",
+    title: "Pantang 44 Hari: Salah Makan, Luka Lambat Sembuh?",
+    dek: "Telur, makanan laut, timun: perlukah semuanya dijauhkan selepas bersalin?",
+    author: "Wan Nur Aleeya",
+    pullQuote: "43 daripada 80 ibu Melayu mengelakkan kicap kerana bimbang luka lambat sembuh.",
+    excerpt: true,
+    paragraphs: [
+      "“Jangan makan sembarangan, nanti luka lambat sembuh!” Pernah dengar pesanan macam ni? Bagi ibu yang baru lepas bersalin, memilih lauk pun kadang-kadang boleh jadi pening kepala. Telur dikatakan buat luka gatal, makanan laut dianggap berbisa, timun pula disebut ‘sejuk’. Ada juga makanan yang dikhuatiri menyebabkan bentan. Tapi betulkah semua makanan ini perlu dijauhkan, atau ada khasiat yang sebenarnya membantu tubuh pulih?",
+    ],
+  },
+  {
+    id: "bila-seks-jadi-tabu",
+    issueId: MOCK_ISSUE_ID,
+    category: "Malay heritage",
+    pages: 1,
+    saying: "Benda macam tu tak elok ditanya.",
+    title: "Bila Seks Jadi Tabu, Siapa yang Mengajar Kita",
+    dek: "Bila anak-anak takut bertanya di rumah, mereka tetap akan mencari jawapan di tempat lain.",
+    author: "Noralbaina",
+    excerpt: true,
+    paragraphs: [
+      "Nak tanya tentang seks, tapi malu kalau mak ayah salah faham? Bagi sesetengah remaja, persoalan tentang tubuh badan dan perubahan diri bukan mudah dibawa berbual di rumah. Akhirnya, telefon jadi tempat bertanya. Tapi kalau jawapan di internet tak semuanya betul, siapa sebenarnya patut membimbing mereka?",
+    ],
+  },
+  {
+    id: "orang-tua-makan-dahulu",
+    issueId: MOCK_ISSUE_ID,
+    category: "Chinese heritage",
+    pages: 2,
+    saying: "Tunggu orang tua angkat penyepit dulu.",
+    title: "Mengapa Orang yang Lebih Tua Makan Dahulu dalam Hidangan Keluarga Cina?",
+    dek: "Satu peraturan meja makan yang kelihatan mudah tetapi jarang diabaikan.",
+    author: "Chen Jiawen",
+    pullQuote: "Penyepit boleh diambil dan diletakkan, tetapi rasa hormat dan kasih sayang antara ahli keluarga ialah bahagian paling bermakna dalam tradisi ini.",
+    excerpt: true,
+    paragraphs: [
+      "Dalam hidangan makan malam keluarga Cina, ada satu peraturan yang kelihatan mudah tetapi jarang diabaikan: selagi orang yang lebih tua belum menggerakkan penyepit mereka, golongan muda biasanya tidak boleh makan dahulu. Walaupun meja dipenuhi hidangan kegemaran mereka, anak muda sering menunggu dengan sabar sehingga orang yang lebih tua mengambil penyepit dan yang lain mula makan.",
+    ],
+  },
+  {
+    id: "angka-4",
+    issueId: MOCK_ISSUE_ID,
+    category: "Chinese heritage",
+    pages: 1,
+    saying: "Elakkan nombor 4.",
+    title: "Angka 4: Mengapa Sebuah Nombor Boleh Membawa Ketakutan?",
+    dek: "Butang tingkat empat yang tidak wujud, dan kisah di sebaliknya.",
+    author: "Meor Muhammad Wazien",
+    excerpt: true,
+    paragraphs: [
+      "Bayangkan anda menaiki lif sebuah pangsapuri mewah. Anda menekan butang tingkat empat, tetapi butang itu tidak wujud. Selepas tingkat tiga, terus tertera tingkat lima. Situasi ini bukan disebabkan kesilapan pembinaan, sebaliknya berkait dengan kepercayaan sesetengah masyarakat Cina yang menganggap angka 4 sebagai simbol kematian.",
+    ],
+  },
+  {
+    id: "tangisan-tahun-baharu-cina",
+    issueId: MOCK_ISSUE_ID,
+    category: "Chinese heritage",
+    pages: 2,
+    saying: "Jangan menangis pada hari pertama Tahun Baharu Cina.",
+    title: "Tangisan Si Kecil di Tahun Baharu Cina, Pembawa Nasib Malang?",
+    dek: "Mengapa tangisan yang begitu kecil dikaitkan dengan nasib sebuah keluarga?",
+    author: "Murni Fitriah",
+    excerpt: true,
+    paragraphs: [
+      "Bagi sesetengah keluarga Cina, tangisan seorang kanak-kanak pada hari pertama Tahun Baharu Cina bukan sekadar luahan emosi. Setitis air mata mampu mengubah nasib malang sepanjang tahun. Namun, mengapakah tangisan yang begitu kecil dikaitkan dengan nasib sebuah keluarga?",
+    ],
+  },
+  {
+    id: "kematian-bukan-pengakhiran",
+    issueId: MOCK_ISSUE_ID,
+    category: "Chinese heritage",
+    pages: 1,
+    saying: "Jangan bercakap tentang kematian.",
+    title: "Kematian Bukanlah Pengakhiran",
+    dek: "Pantang larang kematian dan adat berkabung dalam budaya Cina.",
+    author: "Nurirdina Sufilieya",
+    excerpt: true,
+    paragraphs: [
+      "Di sebalik colok, bunga putih dan tradisi turun-temurun, terdapat perbualan yang sukar sekali dilakukan oleh orang ramai iaitu kematian, kehilangan dan kepercayaan yang menghubungkan mereka yang masih hidup dengan yang telah meninggal dunia.",
+    ],
+  },
+  {
+    id: "hadiah-jam-tangan",
+    issueId: MOCK_ISSUE_ID,
+    category: "Chinese heritage",
+    pages: 2,
+    saying: "Jangan hadiahkan jam.",
+    title: "Hadiah atau Petanda Maut? Anatomi di Sebalik Pantang Larang Pemberian Jam Tangan",
+    dek: "Jam yang melambangkan hubungan antara masa, kehidupan dan kepercayaan terhadap kematian.",
+    author: "Nureen Balqis",
+    excerpt: true,
+    paragraphs: [
+      "Pemberian jam tangan dianggap kurang sesuai dalam sesetengah tradisi masyarakat Cina kerana dikaitkan dengan simbol kematian berdasarkan persamaan sebutan dalam bahasa Mandarin. Kepercayaan ini menunjukkan bagaimana bahasa dan budaya mempengaruhi pemilihan serta makna sesuatu hadiah.",
+    ],
+  },
+  {
+    id: "sebulan-tanpa-mandi",
+    issueId: MOCK_ISSUE_ID,
+    category: "Chinese heritage",
+    pages: 1,
+    saying: "Jangan mandi dahulu! Badan masih lemah. Nanti masuk angin!",
+    title: "Sebulan Tanpa Mandi? Rahsia Ibu Cina Selepas Bersalin",
+    dek: "Sejauh mana pantang larang ini melindungi kesihatan ibu?",
+    author: "Fazira Aleya",
+    excerpt: true,
+    paragraphs: [
+      "Di sebalik kelahiran seorang bayi, tersimpan tradisi lama yang meminta seorang ibu berehat selama sebulan, mengelakkan air sejuk dan ada kalanya dilarang mencuci rambut. Tetapi, sejauh mana pantang larang ini melindungi kesihatan ibu?",
+    ],
+  },
+  {
+    id: "cermin-menghadap-katil",
+    issueId: MOCK_ISSUE_ID,
+    category: "Chinese heritage",
+    pages: 2,
+    saying: "Jangan letak cermin menghadap katil.",
+    title: "Misteri Feng Shui di Sebalik Cermin yang Menghadap Katil",
+    dek: "Pantang larang yang diwarisi turun-temurun, dan apa kata sains.",
+    author: "Noor Nasrin",
+    excerpt: true,
+    paragraphs: [
+      "Pernahkah anda terjaga pada tengah malam lalu terkejut melihat bayangan sendiri di cermin? Situasi ini mungkin kelihatan biasa, tetapi bagi sesetengah masyarakat Cina, meletakkan cermin menghadap katil merupakan pantang larang yang diwarisi turun-temurun.",
+    ],
+  },
+  {
+    id: "lipat-daun-pisang",
+    issueId: MOCK_ISSUE_ID,
+    category: "Indian heritage",
+    pages: 1,
+    saying: "Lipat daun pisang ke arah diri selepas makan.",
+    title: "Lipat Daun Pisang, Jaga Adab",
+    dek: "Adakah cara yang betul untuk melipat daun pisang sebelum meninggalkan meja?",
+    author: "Deffin",
+    excerpt: true,
+    paragraphs: [
+      "Pernahkah anda selesai makan nasi daun pisang dan tertanya-tanya sama ada ada cara yang betul untuk melipat daun pisang sebelum meninggalkan meja? Bagi sesetengah orang, melipat daun mungkin kelihatan seperti tindakan mudah untuk membersihkan ruang makan.",
+    ],
+  },
+  {
+    id: "terpijak-kaki-sentuh-kepala",
+    issueId: MOCK_ISSUE_ID,
+    category: "Indian heritage",
+    pages: 2,
+    saying: "Terpijak kaki? Sentuh, kemudian bawa tangan ke mata.",
+    title: "Terpijak Kaki, Sentuh Kepala: Apa Makna di Sebalik Adab Ini?",
+    dek: "Sesuatu yang kecil bagi satu masyarakat boleh membawa makna besar bagi masyarakat lain.",
+    author: "Muhammad Daniel Hawazim",
+    excerpt: true,
+    paragraphs: [
+      "Pernah tak anda duduk bersama rakan anda yang berbangsa India dan tanpa sengaja anda terpijak kaki mereka? Perkara pertama yang mungkin anda lakukan ialah meminta maaf. Namun, pernahkah anda melihat seseorang daripada bangsa India sendiri yang menyentuh kaki sebelum membawa tangannya ke bahagian mata atau kepala apabila terpijak kaki seseorang?",
+    ],
+  },
+  {
+    id: "warisan-tradisi",
+    issueId: MOCK_ISSUE_ID,
+    category: "Indian heritage",
+    pages: 1,
+    saying: "Ikut pilihan keluarga.",
+    title: "Warisan Tradisi, Pengorbanan Generasi",
+    dek: "Apabila adat dan maruah keluarga menjadi keutamaan, adakah kebahagiaan individu masih mempunyai tempat?",
+    author: "Nur Ezatul Masida",
+    excerpt: true,
+    paragraphs: [
+      "Dalam masyarakat India, tradisi dan adat resam merupakan sebahagian daripada warisan yang membentuk identiti sesebuah keluarga. Daripada cara menyambut kelahiran, memilih pasangan hidup, melangsungkan perkahwinan sehinggalah kepada amalan selepas kematian, setiap peringkat kehidupan mempunyai nilai dan kepercayaan tersendiri.",
+    ],
+  },
+  {
+    id: "jathagam",
+    issueId: MOCK_ISSUE_ID,
+    category: "Indian heritage",
+    pages: 2,
+    saying: "Jathagam mesti serasi sebelum berkahwin.",
+    title: "Cinta Melawan Tradisi? Apabila Jathagam Menentukan Pilihan Hati",
+    dek: "Apa yang terjadi jika pasangan yang saling mencintai tidak mendapat restu kerana carta kelahiran?",
+    author: "Muhammad Alif Ramadan",
+    excerpt: true,
+    paragraphs: [
+      "Bayangkan dua orang yang telah lama menjalin hubungan dan saling memahami. Mereka mempunyai hasrat untuk hidup bersama, membina keluarga serta merancang masa depan sebagai pasangan suami isteri. Namun, apabila perkara tersebut dibawa kepada pengetahuan keluarga, timbul satu persoalan yang mungkin tidak pernah mereka fikirkan sebelum ini. Adakah Jathagam mereka mempunyai keserasian?",
+    ],
+  },
+  {
+    id: "benda-jatuh-petanda-buruk",
+    issueId: MOCK_ISSUE_ID,
+    category: "Indian heritage",
+    pages: 1,
+    saying: "Gambar jatuh, cermin pecah: petanda buruk.",
+    title: "Benda Jatuh, Petanda Buruk? Antara Kepercayaan dan Kenyataan dalam Masyarakat India",
+    dek: "Benarkah bingkai gambar yang terjatuh atau cermin yang pecah membawa alamat buruk?",
+    author: "Pravin Paul",
+    excerpt: true,
+    paragraphs: [
+      "Benarkah bingkai gambar yang terjatuh atau cermin yang pecah membawa alamat buruk? Bagi sesetengah keluarga India, kejadian kecil ini bukan sekadar kemalangan, tetapi mempunyai makna tersirat yang diwarisi sejak turun-temurun.",
+    ],
+  },
+  {
+    id: "gerhana-ibu-mengandung",
+    issueId: MOCK_ISSUE_ID,
+    category: "Indian heritage",
+    pages: 2,
+    saying: "Masa gerhana, ibu mengandung jangan keluar rumah.",
+    title: "Gerhana Datang, Ibu Mengandung Dikurung. Apa Sebenarnya di Sebalik Pantang Ini?",
+    dek: "Legenda Rahu dan Ketu, dan apa kata sains.",
+    author: "Sanjheev",
+    excerpt: true,
+    paragraphs: [
+      "Langsir ditarik rapat. Pintu dikunci. Sebilah pisau disorok jauh ke dalam laci. Di luar, langit petang beransur gelap menandakan bulan sedang menutupi matahari. Di dalam rumah, seorang wanita mengandung tujuh bulan hanya duduk diam sambil menggenggam manik doa dan menyebut nama dewa.",
+    ],
+  },
+  {
+    id: "mata-jahat",
+    issueId: MOCK_ISSUE_ID,
+    category: "Indian heritage",
+    pages: 1,
+    saying: "Calit titik hitam di dahi bayi.",
+    title: "Mata Jahat: Bila Pandangan Membawa Padah",
+    dek: "Pujian biasanya tanda penghargaan. Kepercayaan Kan Drishti melihatnya dari sudut berbeza.",
+    author: "Aisyah Humaira",
+    excerpt: true,
+    paragraphs: [
+      "Anda pasti pernah melihat titik hitam pada dahi orang berbangsa India termasuk bayi? Mungkin anda menganggap itu hanya sebahagian daripada budaya mereka sahaja namun sebenarnya ia mempunyai makna yang lebih mendalam daripada itu. Tanda tersebut sebenarnya bertujuan untuk melindungi seseorang daripada sesuatu yang tidak dapat dilihat dengan mata kasar.",
+    ],
+  },
+  {
+    id: "potong-kuku-waktu-malam",
+    issueId: MOCK_ISSUE_ID,
+    category: "Indian heritage",
+    pages: 1,
+    saying: "Jangan potong kuku waktu malam! Nanti bawa nasib malang!",
+    title: "Makna Tersembunyi di Sebalik Tradisi Tidak Memotong Kuku pada Waktu Malam",
+    dek: "Kadangkala, amaran lama menyembunyikan pengajaran praktikal daripada masa lalu.",
+    author: "Zi Ting Ting",
+    excerpt: true,
+    paragraphs: [
+      "Pernahkah ibu bapa anda melarang anda memotong kuku pada waktu malam? Mungkin anda hanya duduk selesa di rumah, bersedia memotong kuku sebelum tidur, apabila tiba-tiba seseorang menjerit, “Jangan potong kuku waktu malam! Nanti bawa nasib malang!” Bagi sesetengah keluarga India, ini bukan sekadar amaran yang pelik.",
+    ],
+  },
+  {
+    id: "pantang-ibu-lepas-bersalin",
+    issueId: MOCK_ISSUE_ID,
+    category: "Indian heritage",
+    pages: 2,
+    saying: "Jangan pijak lantai sejuk, jangan makan buah “sejuk”, jangan keluar rumah.",
+    title: "Soalan yang Tak Berani Ditanya: Di Sebalik Pantang Ibu Lepas Bersalin dalam Keluarga India",
+    dek: "Pantang yang diterangkan akan diwarisi; pantang yang hanya diperintah mungkin ditinggalkan.",
+    author: "Jeron Raj",
+    excerpt: true,
+    paragraphs: [
+      "Bayangkan seorang ibu pada hari ketiga selepas bersalin. Badannya letih, tubuhnya masih sakit, dan bayinya baru belajar menyusu. Tetapi yang paling kuat bergema dalam kepalanya ialah senarai larangan yang diulang setiap hari: jangan berjalan di atas lantai sejuk, jangan makan buah yang “sejuk”, jangan keluar rumah, dan hanya boleh mandi dengan air suam yang dicampur daun neem.",
+    ],
+  },
+  {
+    id: "jendela-nagoro",
+    issueId: MOCK_ISSUE_ID,
+    category: "Jendela Loka",
+    pages: 1,
+    saying: "Jepun · China",
+    title: "Nagoro: Kampung yang Lebih Banyak Patung daripada Manusia",
+    dek: "Juga: Tujia, air mata sebelum melangkah ke alam perkahwinan.",
+    author: "Aisyah",
+    excerpt: true,
+    paragraphs: [
+      "Bayangkan anda berjalan di sebuah perkampungan yang kelihatan seperti dihuni ramai penduduk. Ada yang sedang menunggu bas, berkebun dan duduk di dalam bilik darjah. Namun, apabila diperhatikan dengan lebih dekat, tiada seorang pun daripada mereka bergerak atau bersuara. Itulah keunikan Nagoro, sebuah perkampungan terpencil yang terletak di Lembah Iya, Pulau Shikoku, Jepun.",
+    ],
+  },
+  {
+    id: "jendela-famadihana",
+    issueId: MOCK_ISSUE_ID,
+    category: "Jendela Loka",
+    pages: 2,
+    saying: "Madagascar · Jepun",
+    title: "Madagascar: Menari Bersama Si Mati, Kisah di Sebalik Famadihana",
+    dek: "Juga: Jepun, mengapa kepala tidak boleh menghala ke utara?",
+    author: "Jeron",
+    excerpt: true,
+    paragraphs: [
+      "Bagi kebanyakan masyarakat, menyentuh jenazah yang sudah dikebumikan ialah perkara yang tidak terfikir untuk dilakukan. Tetapi di dataran tinggi tengah Madagascar, masyarakat Merina dan Betsileo melakukan sebaliknya melalui satu upacara yang dikenali sebagai famadihana, atau “pusingan tulang”.",
+    ],
+  },
+  {
+    id: "jendela-piring-bibir",
+    issueId: MOCK_ISSUE_ID,
+    category: "Jendela Loka",
+    pages: 1,
+    saying: "Ethiopia · China",
+    title: "Ethiopia: Demi Identiti dan Kecantikan, Kisah di Sebalik Piring Bibir",
+    dek: "Juga: Beauty in Chains, derita di sebalik kaki kecil wanita China.",
+    author: "Irdina",
+    excerpt: true,
+    paragraphs: [
+      "Di Ethiopia, khususnya dalam komuniti etnik Mursi di Lembah Omo, terdapat satu tradisi unik yang dikenali sebagai lip plate atau piring bibir. Amalan ini menjadi simbol identiti budaya dan kecantikan wanita Mursi.",
+    ],
+  },
+  {
+    id: "jendela-gerewol",
+    issueId: MOCK_ISSUE_ID,
+    category: "Jendela Loka",
+    pages: 1,
+    saying: "Niger · Indonesia",
+    title: "Niger: Lelaki Berhias, Wanita Memilih, Tradisi Gerewol",
+    dek: "Juga: Indonesia, ritual mistik sinden Jawa.",
+    author: "Aleeya",
+    excerpt: true,
+    paragraphs: [
+      "Bayangkan sebuah pertandingan kecantikan, tetapi pesertanya bukan wanita, sebaliknya lelaki! Inilah keunikan Festival Gerewol yang diamalkan oleh masyarakat Wodaabe di Niger, Afrika Barat.",
+    ],
+  },
+  {
+    id: "jendela-12-anggur",
+    issueId: MOCK_ISSUE_ID,
+    category: "Jendela Loka",
+    pages: 2,
+    saying: "Sepanyol · Turkiye",
+    title: "Rahsia 12 Biji Anggur di Tengah Malam",
+    dek: "Juga: Turkiye, mengapa mata biru sentiasa mengawasi?",
+    author: "Fazira",
+    excerpt: true,
+    paragraphs: [
+      "Di Sepanyol, detik menjelang tahun baharu bukan sekadar disambut bunga api dan sorakan, malah turut diserikan dengan satu tradisi unik yang dikenali sebagai Las Doce Uvas de la Suerte atau 12 biji anggur bertuah.",
+    ],
+  },
+  {
+    id: "jendela-jambatan-akar",
+    issueId: MOCK_ISSUE_ID,
+    category: "Jendela Loka",
+    pages: 2,
+    saying: "India · Brazil",
+    title: "India: Jambatan yang Tumbuh daripada Akar Pokok",
+    dek: "Juga: Brazil, semut peluru dan ujian keberanian.",
+    author: "Nasrin",
+    excerpt: true,
+    paragraphs: [
+      "Pernahkah terfikir bahawa akar pokok mampu menjadi sebuah jambatan yang boleh dilalui manusia? Di Meghalaya, India, masyarakat Khasi memiliki keunikan luar biasa yang dikenali sebagai Living Root Bridges.",
     ],
   },
 ];
@@ -99,6 +467,7 @@ export const STORIES: Story[] = [
 const WORDS_PER_MINUTE = 200;
 
 export function readingMinutes(s: Story) {
+  if (s.excerpt && s.pages) return s.pages * 2;
   const words = s.paragraphs.join(' ').split(/\s+/).filter(Boolean).length;
   return Math.max(1, Math.round(words / WORDS_PER_MINUTE));
 }
