@@ -27,8 +27,8 @@ Petua: jangan padam tanda `'` , `,` atau `` ` `` di sekeliling teks. Tip: keep t
 
 ## Lihat hasil / Preview
 
-Muat turun folder ini (Code > Download ZIP), buka `website/index.html` dengan Chrome. Perlu internet untuk 3D dan fon.
-Download the repo (Code > Download ZIP) and open `website/index.html` in Chrome. Needs internet for 3D and fonts.
+Muat turun folder ini (Code > Download ZIP), buka `concept-site/index.html` dengan Chrome. Perlu internet untuk 3D dan fon.
+Download the repo (Code > Download ZIP) and open `concept-site/index.html` in Chrome. Needs internet for 3D and fonts.
 
 ## Kemas kini pautan awam / Update the shared link
 
