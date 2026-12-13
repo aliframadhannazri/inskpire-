@@ -8,6 +8,7 @@ import { AskStory, RateStory, RatingLine, StoryQuiz, VoicePlayer } from '@/compo
 import { Button, Empty, Kicker, PlaceholderNote, Rule, Screen, Tag } from '@/components/ui';
 import { colors, fonts, space } from '@/constants/theme';
 import { useNarrator } from '@/lib/narrator';
+import { useCategoryLabel, useLang } from '@/lib/i18n';
 import { useRatings } from '@/lib/ratings';
 import { extrasFor } from '@/lib/storyExtras';
 import { readingMinutes, storiesFor, storyById, type Story } from '@/lib/stories';
@@ -33,6 +34,8 @@ function ArticleBody({ s }: { s: Story }) {
   const reading = narrator.currentPara - 2; // index into s.paragraphs, or negative
   const extras = extrasFor(s.id);
   const { summaries, mine } = useRatings();
+  const { t } = useLang();
+  const catLabel = useCategoryLabel();
 
   const [lead, ...rest] = s.paragraphs;
   const mid = Math.ceil(rest.length / 2);
@@ -44,8 +47,8 @@ function ArticleBody({ s }: { s: Story }) {
   return (
     <Screen style={{ maxWidth: 680 }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: space.md, marginBottom: space.lg }}>
-        <Tag label={s.category} color={categoryColor(s.category)} solid />
-        <Text style={{ fontFamily: fonts.sansMedium, fontSize: 12, color: colors.muted }}>{readingMinutes(s)} min read</Text>
+        <Tag label={catLabel(s.category)} color={categoryColor(s.category)} solid />
+        <Text style={{ fontFamily: fonts.sansMedium, fontSize: 12, color: colors.muted }}>{readingMinutes(s)} {t('min read', 'min baca')}</Text>
         <View style={{ marginLeft: 'auto' }}>
           <RatingLine s={summaries[s.id]} />
         </View>
@@ -54,7 +57,7 @@ function ArticleBody({ s }: { s: Story }) {
       <Text style={{ fontFamily: fonts.displayItalic, fontSize: 19, lineHeight: 28, color: colors.muted, marginTop: space.md }}>{s.dek}</Text>
       <View style={{ borderTopWidth: 1, borderBottomWidth: 1, borderColor: colors.line, paddingVertical: space.md, marginTop: space.xl }}>
         <Text style={{ fontFamily: fonts.sansSemi, fontSize: 11, letterSpacing: 1.6, color: colors.ink, textTransform: 'uppercase' }}>
-          Words by {s.author}
+          {t('Words by', 'Tulisan')} {s.author}
         </Text>
       </View>
       {s.placeholder && <PlaceholderNote text="Placeholder article. Replace the text in lib/stories.ts." />}
@@ -64,7 +67,7 @@ function ArticleBody({ s }: { s: Story }) {
       <AskStory prompts={extras.prompts} paragraphs={s.paragraphs} />
 
       <View style={{ backgroundColor: colors.plum, padding: space.xl, marginTop: space.xl }}>
-        <Kicker color={colors.gold}>{s.category === 'Jendela Loka' ? 'Around the world' : 'The pantang larang'}</Kicker>
+        <Kicker color={colors.gold}>{s.category === 'Jendela Loka' ? t('Around the world', 'Di serata dunia') : t('The pantang larang', 'Pantang larang')}</Kicker>
         <Text style={{ fontFamily: fonts.displayItalic, fontSize: 22, lineHeight: 30, color: colors.parchment }}>
           {s.category === 'Jendela Loka' ? s.saying : `“${s.saying}”`}
         </Text>
@@ -90,7 +93,7 @@ function ArticleBody({ s }: { s: Story }) {
 
       {s.excerpt && (
         <Text style={{ fontFamily: fonts.sansMedium, fontSize: 14, color: colors.muted, marginTop: space.xl }}>
-          This is the opening of the article. The full piece is in the SIRAT print issue.
+          {t('This is the opening of the article. The full piece is in the SIRAT print issue.', 'Ini permulaan artikel. Artikel penuh ada dalam naskhah cetak SIRAT.')}
         </Text>
       )}
       <StoryQuiz storyId={s.id} questions={extras.quiz} />

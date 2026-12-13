@@ -29,11 +29,23 @@ export type Short = {
 };
 
 export const SERIES = {
-  name: 'Wayang Kulit Shorts',
-  tagline: 'Four pantang larang, told in shadow play. Mistik ke logik?',
+  name: 'SIRAT Shorts',
+  tagline: 'Pantang larang in under a minute: the Angka 4 story short, plus four told in shadow play. Mistik ke logik?',
 };
 
 export const SHORTS: Short[] = [
+  {
+    id: 'short-angka-4',
+    title: '“Tingkat 3, terus tingkat 5. Di mana tingkat 4?”',
+    label: 'Warisan Cina · SIRAT 01',
+    caption: 'In Mandarin, four (sì) sounds almost like death (sǐ). The fear of the number 4, in under a minute. Then read the full story.',
+    video: require('../assets/reels/short-angka-4.mp4'),
+    poster: require('../assets/reels/short-angka-4.jpg'),
+    duration: '0:48',
+    storyId: 'angka-4',
+    links: { tiktok: '', instagram: '', youtube: '' }, // PLACEHOLDER: paste the links once posted
+    placeholder: true,
+  },
   {
     id: 'reel-01-pillow',
     title: '“Jangan duduk atas bantal, nanti tumbuh bisul.”',
@@ -42,7 +54,6 @@ export const SHORTS: Short[] = [
     video: require('../assets/reels/reel-01-pillow-malay.mp4'),
     poster: require('../assets/reels/reel-01-pillow-malay.jpg'),
     duration: '0:19',
-    storyId: 'jangan-duduk-atas-bantal',
     links: { tiktok: '', instagram: '', youtube: '' }, // PLACEHOLDER: paste the links once posted
     placeholder: true,
   },
@@ -54,7 +65,7 @@ export const SHORTS: Short[] = [
     video: require('../assets/reels/reel-02-sweeping-chinese.mp4'),
     poster: require('../assets/reels/reel-02-sweeping-chinese.jpg'),
     duration: '0:20',
-    storyId: 'sweeping-away-luck',
+    storyId: 'sapu-malam-rezeki-lari',
     links: { tiktok: '', instagram: '', youtube: '' }, // PLACEHOLDER
     placeholder: true,
   },
@@ -66,7 +77,7 @@ export const SHORTS: Short[] = [
     video: require('../assets/reels/reel-03-nails-indian.mp4'),
     poster: require('../assets/reels/reel-03-nails-indian.jpg'),
     duration: '0:21',
-    storyId: 'scissors-after-sunset',
+    storyId: 'potong-kuku-waktu-malam',
     links: { tiktok: '', instagram: '', youtube: '' }, // PLACEHOLDER
     placeholder: true,
   },
@@ -78,7 +89,7 @@ export const SHORTS: Short[] = [
     video: require('../assets/reels/reel-04-whistle-folklore.mp4'),
     poster: require('../assets/reels/reel-04-whistle-folklore.jpg'),
     duration: '0:21',
-    storyId: 'jangan-bersiul-waktu-malam',
+    storyId: 'jangan-bersiul-dalam-rumah',
     links: { tiktok: '', instagram: '', youtube: '' }, // PLACEHOLDER
     placeholder: true,
   },

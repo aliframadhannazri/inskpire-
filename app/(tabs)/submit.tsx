@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { Image, Pressable, Switch, Text, View } from 'react-native';
 import type { ImagePickerAsset } from 'expo-image-picker';
+import { AnonShareCard } from '@/components/AnonShare';
 import { RequireSignIn } from '@/components/RequireSignIn';
 import { Badge, Body, Button, Card, Chip, ErrorText, Field, Kicker, Loading, Row, Rule, Screen, SectionHeader } from '@/components/ui';
 import { colors, fonts, space } from '@/constants/theme';
@@ -107,6 +108,8 @@ export default function Submit() {
           </View>
         )}
       </View>
+
+      <AnonShareCard />
 
       <View style={{ flexDirection: 'row', marginTop: space.xl, borderTopWidth: 1, borderBottomWidth: 1, borderColor: colors.line }}>
         {[

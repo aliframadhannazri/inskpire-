@@ -3,12 +3,14 @@ import { Image, Pressable, ScrollView, Text, useWindowDimensions, View } from 'r
 import { PodcastCover, StoryCard } from '@/components/editorial';
 import { ProductCard } from '@/components/ProductCard';
 import { ShortsStrip } from '@/components/shorts';
+import { AnonShareCard } from '@/components/AnonShare';
 import { Body, Button, Column, ErrorText, Kicker, Loading, Rule, Screen, SectionHeader, Title } from '@/components/ui';
 import { colors, fonts, space } from '@/constants/theme';
 import { issueCover, MOCK_ISSUE_ID } from '@/lib/mockIssue';
 import { shortDate } from '@/lib/money';
 import { latestEpisode, SHOW } from '@/lib/podcast';
 import { SERIES } from '@/lib/shorts';
+import { useLang } from '@/lib/i18n';
 import { storiesFor } from '@/lib/stories';
 import { isConfigured, supabase } from '@/lib/supabase';
 import { themeHeadline, type Issue, type Product, type Theme } from '@/lib/types';
@@ -17,6 +19,7 @@ import { must, useQuery } from '@/lib/useQuery';
 export default function Home() {
   const { width } = useWindowDimensions();
   const wide = width >= 760;
+  const { t } = useLang();
   const { data, loading, error } = useQuery(async () => {
     const [issues, products, themes] = await Promise.all([
       supabase.from('issues').select('*').eq('published', true).order('issue_number', { ascending: false }).limit(1),
@@ -54,9 +57,9 @@ export default function Home() {
       <View style={{ backgroundColor: colors.plum, paddingVertical: wide ? 56 : 36 }}>
         <Column style={{ flexDirection: wide ? 'row' : 'column', gap: wide ? 48 : 28, alignItems: wide ? 'center' : 'stretch' }}>
           <View style={{ flex: wide ? 1 : undefined }}>
-            <Kicker color={colors.gold}>Debut issue · SIRAT 01</Kicker>
+            <Kicker color={colors.gold}>{t('Debut issue · SIRAT 01', 'Isu sulung · SIRAT 01')}</Kicker>
             <Text style={{ fontFamily: fonts.display, fontSize: wide ? 52 : 38, lineHeight: wide ? 58 : 44, color: colors.parchment }}>
-              Warisan, pantang larang & the stories we inherit.
+              {t('Warisan, pantang larang & the stories we inherit.', 'Warisan, pantang larang & kisah yang kita warisi.')}
             </Text>
             <Text
               style={{
@@ -67,12 +70,14 @@ export default function Home() {
                 marginTop: space.lg,
                 maxWidth: 480,
               }}>
-              INKSPIRE is an indie print magazine on Malaysian cultural heritage across Malay, Chinese and Indian
-              homes. SIRAT is our first issue.
+              {t(
+                'INKSPIRE is an indie print magazine on Malaysian cultural heritage across Malay, Chinese and Indian homes. SIRAT is our first issue.',
+                'INKSPIRE ialah majalah cetak bebas tentang warisan budaya Malaysia dalam rumah Melayu, Cina dan India. SIRAT ialah isu pertama kami.',
+              )}
             </Text>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.sm, marginTop: space.xl }}>
-              <Button title="Read SIRAT" variant="gold" onPress={() => router.push('/read')} />
-              <Button title="Listen to Episod 1" variant="light" onPress={() => router.push('/podcast')} />
+              <Button title={t('Read SIRAT', 'Baca SIRAT')} variant="gold" onPress={() => router.push('/read')} />
+              <Button title={t('Listen to Episod 1', 'Dengar Episod 1')} variant="light" onPress={() => router.push('/podcast')} />
             </View>
           </View>
           {cover && (
@@ -89,7 +94,7 @@ export default function Home() {
         <ErrorText text={error} />
 
         {/* ── Featured stories ─────────────────────────── */}
-        <SectionHeader kicker="In SIRAT 01" title="Pantang larang, explained" action="All stories" onAction={() => router.push('/read')} />
+        <SectionHeader kicker={t('In SIRAT 01', 'Dalam SIRAT 01')} title={t('Pantang larang, explained', 'Pantang larang, dirungkai')} action={t('All 30 stories', 'Semua 30 kisah')} onAction={() => router.push('/read')} />
         <View style={{ flexDirection: wide ? 'row' : 'column', gap: wide ? space.xl : 0 }}>
           {stories.slice(0, 3).map((s) => (
             <StoryCard key={s.id} s={s} style={wide ? { flex: 1 } : undefined} />
@@ -97,11 +102,11 @@ export default function Home() {
         </View>
 
         {/* ── Shorts ───────────────────────────────────── */}
-        <SectionHeader kicker={SERIES.name} title="Watch in 20 seconds" action="All shorts" onAction={() => router.push('/shorts')} />
+        <SectionHeader kicker={SERIES.name} title={t('Watch in 20 seconds', 'Tonton dalam 20 saat')} action={t('All shorts', 'Semua shorts')} onAction={() => router.push('/shorts')} />
         <ShortsStrip width={wide ? 190 : 150} />
 
         {/* ── Podcast spotlight ────────────────────────── */}
-        <SectionHeader kicker="New episode" title="On the podcast" action="Podcast" onAction={() => router.push('/podcast')} />
+        <SectionHeader kicker={t('New episode', 'Episod baharu')} title={t('On the podcast', 'Di podcast')} action="Podcast" onAction={() => router.push('/podcast')} />
         <Pressable
           onPress={() => router.push('/podcast')}
           style={({ pressed }) => ({
@@ -125,7 +130,7 @@ export default function Home() {
                 <Text style={{ color: colors.ink, fontSize: 14, marginLeft: 3 }}>▶</Text>
               </View>
               <Text style={{ fontFamily: fonts.sansSemi, fontSize: 12, letterSpacing: 1.4, color: colors.parchment, textTransform: 'uppercase' }}>
-                Watch & listen
+                {t('Watch & listen', 'Tonton & dengar')}
               </Text>
             </View>
           </View>
@@ -134,7 +139,7 @@ export default function Home() {
         {/* ── Merch strip ──────────────────────────────── */}
         {merch.length > 0 && (
           <>
-            <SectionHeader kicker="The Inkspire Studio" title="Made for readers" action="Shop" onAction={() => router.push('/shop')} />
+            <SectionHeader kicker={t('The Inkspire Studio · now in 3D', 'Studio Inkspire · kini dalam 3D')} title={t('Made for readers', 'Dibuat untuk pembaca')} action={t('Spin in 3D', 'Pusing 3D')} onAction={() => router.push('/shop')} />
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: space.lg }}>
               {merch.map((p, i) => (
                 <ProductCard key={p.id} p={p} index={i} width={wide ? 200 : 160} />
@@ -146,7 +151,7 @@ export default function Home() {
         {/* ── Submissions call-out ─────────────────────── */}
         <Rule ornament />
         <View style={{ alignItems: 'center', paddingHorizontal: space.lg }}>
-          <Kicker>Reader submissions · SIRAT 02</Kicker>
+          <Kicker>{t('Reader submissions · SIRAT 02', 'Kiriman pembaca · SIRAT 02')}</Kicker>
           <Text style={{ fontFamily: fonts.display, fontSize: 30, lineHeight: 36, color: colors.ink, textAlign: 'center' }}>
             {data?.theme?.title ? themeHeadline(data!.theme!.title) : 'Share your story'}
           </Text>
@@ -158,8 +163,9 @@ export default function Home() {
               Deadline: {shortDate(data.theme.deadline)}
             </Body>
           )}
-          <Button title="Submit your story" onPress={() => router.push('/submit')} style={{ marginTop: space.lg }} />
+          <Button title={t('Submit with your name', 'Hantar dengan nama')} variant="secondary" onPress={() => router.push('/submit')} style={{ marginTop: space.lg }} />
         </View>
+        <AnonShareCard />
       </Column>
     </Screen>
   );

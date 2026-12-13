@@ -6,6 +6,7 @@ import { SHOW, toSeconds, youtubeId, type Episode } from '@/lib/podcast';
 import { readingMinutes, type Story } from '@/lib/stories';
 import { RatingLine } from './reading';
 import { Kicker, Tag } from './ui';
+import { useCategoryLabel, useLang } from '@/lib/i18n';
 
 const CATEGORY_COLOR: Record<string, string> = {
   'Malay heritage': colors.plum,
@@ -28,6 +29,8 @@ export function StoryCard({
   /** Reader rating to show under the teaser (Read tab). */
   rating?: { avg: number; votes: number } | null;
 }) {
+  const { t } = useLang();
+  const catLabel = useCategoryLabel();
   return (
     <Pressable
       onPress={() => router.push(`/article/${s.id}`)}
@@ -37,9 +40,9 @@ export function StoryCard({
         pressed && { opacity: 0.7 },
       ]}>
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: space.sm }}>
-        <Tag label={s.category} color={categoryColor(s.category)} />
+        <Tag label={catLabel(s.category)} color={categoryColor(s.category)} />
         <Text style={{ fontFamily: fonts.sansMedium, fontSize: 11, color: colors.muted, letterSpacing: 0.6 }}>
-          {readingMinutes(s)} min read
+          {readingMinutes(s)} {t('min read', 'min baca')}
         </Text>
       </View>
       <Text style={{ fontFamily: fonts.display, fontSize: compact ? 19 : 22, lineHeight: compact ? 24 : 28, color: colors.ink }}>
@@ -53,6 +56,9 @@ export function StoryCard({
           {s.dek}
         </Text>
       )}
+      <Text style={{ fontFamily: fonts.sansSemi, fontSize: 11, letterSpacing: 1.2, color: colors.ink, textTransform: 'uppercase', marginTop: space.sm }}>
+        {t('By', 'Oleh')} {s.author}
+      </Text>
       {rating !== undefined && (
         <View style={{ marginTop: space.sm }}>
           <RatingLine s={rating ?? undefined} />

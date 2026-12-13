@@ -6,6 +6,7 @@ import 'react-native-reanimated';
 
 import { colors, fonts } from '@/constants/theme';
 import { AuthProvider } from '@/lib/auth';
+import { LangProvider } from '@/lib/i18n';
 
 export { ErrorBoundary } from 'expo-router';
 
@@ -40,6 +41,7 @@ export default function RootLayout() {
   if (!loaded) return null;
 
   return (
+    <LangProvider>
     <AuthProvider>
       <ThemeProvider value={theme}>
           <Stack
@@ -69,5 +71,6 @@ export default function RootLayout() {
           </Stack>
       </ThemeProvider>
     </AuthProvider>
+    </LangProvider>
   );
 }
