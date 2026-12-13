@@ -60,6 +60,12 @@
     .podcast li { padding: 8px 0; border-bottom: 1px solid rgba(198,161,91,.25); break-inside: avoid; font-size: 15px; }
     .podcast li b { color: var(--gold); font-weight: 600; margin-right: 10px; font-variant-numeric: tabular-nums; }
 
+    .lineup { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin-top: 32px; }
+    .lineup h3 { font-size: 20px; color: var(--plum); padding-bottom: 8px; border-bottom: 2px solid var(--gold); }
+    .lineup ul { list-style: none; padding: 0; }
+    .lineup li { padding: 10px 0; border-bottom: 1px solid var(--line); font: 600 15px/1.35 var(--serif); }
+    .lineup li span { display: block; margin-top: 3px; font: 400 12px/1.3 var(--sans); color: var(--muted); }
+    .game .btn.solid { margin-top: 22px; background: var(--plum); border-color: var(--plum); color: var(--parchment); }
     .game { background: var(--gold-soft); }
     .soon { display: inline-block; margin-top: 18px; padding: 6px 12px; border: 1px dashed var(--plum); color: var(--plum);
             font: 600 12px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; }
@@ -69,6 +75,7 @@
 
     @media (max-width: 800px) {
       .hero .wrap, .grid.three { grid-template-columns: 1fr; }
+      .lineup { grid-template-columns: 1fr 1fr; }
       .grid.four { grid-template-columns: repeat(2, 1fr); }
       header.nav nav { display: none; }
       .podcast ol { columns: 1; }
@@ -80,7 +87,7 @@
     <div class="wrap">
       <a class="brand" href="#">INK<span>SPIRE</span></a>
       <nav>
-        <a href="#magazine">Magazine</a><a href="#shop">Shop</a><a href="#podcast">Podcast</a>
+        <a href="#magazine">Magazine</a><a href="#inside">Inside</a><a href="#shop">Shop</a><a href="#podcast">Podcast</a>
         <a href="#submit">Submit</a><a href="#game">Game</a><a href="#app">App</a>
       </nav>
     </div>
@@ -104,6 +111,20 @@
       <div class="kicker">The magazine</div>
       <h2>SIRAT Issue 1: Beginnings</h2>
       <p class="lead">Our first issue: stories of new starts, campus life and the people behind them. Pick up the printed magazine, or read the online edition in the Inkspire app.</p>
+    </div>
+  </section>
+
+  <section id="inside">
+    <div class="wrap">
+      <div class="kicker">Inside SIRAT</div>
+      <h2>Pantang larang: mistik atau logik?</h2>
+      <p class="lead">Twenty-four stories from Malay, Chinese and Indian homes, plus <em>Jendela Loka</em>, our window on traditions around the world.</p>
+      <div class="lineup">
+        <div class="col"><h3>Melayu</h3><ul><li>Bersimpuh atau Bersila: Adat Melayu, Agama atau Sekadar Persepsi?<span>Intan Syafiqah</span></li><li>Jangan Bersiul dalam Rumah, Ular Mungkin Menanti<span>Nurul Izzah</span></li><li>Restu yang Terbelah: Membongkar Dilema Langkah Bendul<span>Nurul Fathya Mumtaz</span></li><li>Sapu Malam, Rezeki Lari?<span>Norazurin</span></li><li>Dah Senja, Masuk Rumah!<span>Nurul A’inaa Afifah</span></li><li>Jangan Menyanyi di Dapur, Nanti Bersuami Tua!<span>Nur Syahirah</span></li><li>Pantang 44 Hari: Salah Makan, Luka Lambat Sembuh?<span>Wan Nur Aleeya</span></li><li>Bila Seks Jadi Tabu, Siapa yang Mengajar Kita<span>Noralbaina</span></li></ul></div>
+        <div class="col"><h3>Cina</h3><ul><li>Mengapa Orang Lebih Tua Makan Dahulu dalam Hidangan Keluarga Cina?<span>Chen Jiawen</span></li><li>Angka 4: Mengapa Sebuah Nombor Boleh Membawa Ketakutan?<span>Meor Muhammad Wazien</span></li><li>Tangisan Si Kecil di Tahun Baharu Cina, Pembawa Nasib Malang?<span>Murni Fitriah</span></li><li>Kematian Bukanlah Pengakhiran<span>Nurirdina Sufilieya</span></li><li>Hadiah atau Petanda Maut? Pantang Larang Pemberian Jam Tangan<span>Nureen Balqis</span></li><li>Sebulan Tanpa Mandi? Rahsia Ibu Cina Selepas Bersalin<span>Fazira Aleya</span></li><li>Misteri Feng Shui di Sebalik Cermin yang Menghadap Katil<span>Noor Nasrin</span></li></ul></div>
+        <div class="col"><h3>India</h3><ul><li>Lipat Daun Pisang, Jaga Adab<span>Deffin</span></li><li>Terpijak Kaki, Sentuh Kepala: Apa Makna di Sebalik Adab Ini?<span>Muhammad Daniel Hawazim</span></li><li>Warisan Tradisi, Pengorbanan Generasi<span>Nur Ezatul Masida</span></li><li>Cinta Melawan Tradisi? Apabila Jathagam Menentukan Pilihan Hati<span>Muhammad Alif Ramadan</span></li><li>Benda Jatuh, Petanda Buruk?<span>Pravin Paul</span></li><li>Gerhana Datang, Ibu Mengandung Dikurung<span>Sanjheev</span></li><li>Mata Jahat: Bila Pandangan Membawa Padah<span>Aisyah Humaira</span></li><li>Tidak Memotong Kuku pada Waktu Malam<span>Zi Ting Ting</span></li><li>Soalan yang Tak Berani Ditanya: Pantang Ibu Lepas Bersalin<span>Jeron Raj</span></li></ul></div>
+        <div class="col"><h3>Jendela Loka</h3><ul><li>Nagoro: Kampung yang Lebih Banyak Patung daripada Manusia<span>Aisyah</span></li><li>Madagascar: Menari Bersama Si Mati, Kisah di Sebalik Famadihana<span>Jeron</span></li><li>Ethiopia: Kisah di Sebalik Piring Bibir<span>Irdina</span></li><li>Niger: Lelaki Berhias, Wanita Memilih, Tradisi Gerewol<span>Aleeya</span></li><li>Sepanyol: Rahsia 12 Biji Anggur di Tengah Malam<span>Fazira</span></li><li>India: Jambatan yang Tumbuh daripada Akar Pokok<span>Nasrin</span></li></ul></div>
+      </div>
     </div>
   </section>
 
@@ -155,9 +176,9 @@
   <section id="game" class="game">
     <div class="wrap">
       <div class="kicker">Play</div>
-      <h2>The SIRAT game</h2>
-      <p class="lead">A game set in the world of SIRAT is on its way. Watch this space.</p>
-      <span class="soon">Coming soon</span>
+      <h2>Mistik atau Logik?</h2>
+      <p class="lead">Guess what really sits behind the pantang larang we grew up with: superstition, a practical reason, or a sign of respect. Then travel the world in the <em>Jendela Loka</em> round.</p>
+      <a class="btn solid" href="../game/index.html">Play now</a>
     </div>
   </section>
 

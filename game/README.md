@@ -1,13 +1,19 @@
-# SIRAT game
+# Mistik atau Logik? (SIRAT game)
 
-The game for Inkspire / SIRAT lives in this folder.
+A short web game built from the SIRAT pantang larang articles. Malay language, plays on phones and computers.
 
-**Status:** not started. The idea, style and platform are still to be decided.
+- **Round 1:** 10 random pantang larang from Malay, Chinese and Indian homes. The player picks **Mistik** (belief with no scientific proof), **Logik** (a practical reason behind it) or **Adab** (a sign of respect). Each answer reveals what sits behind the saying and the article it comes from.
+- **Round 2, Jendela Loka:** 5 world traditions. Guess the country.
+- Score, a streak bonus, a rank at the end, a share button, and a list of the articles the player met.
 
-Questions to settle first:
+## Files
 
-- What is the game about? (For example: a story choice game through a SIRAT story, a pantang larang "mistik atau logik?" quiz, or a moth-themed arcade game.)
-- Where is it played? Inside the app, on the website, or both. A web game (HTML5) can run in both.
-- Who is it for, and how long is one play?
+- `index.html`: the game. Open it in a browser; no build step.
+- `questions.js`: all the cards. Edit this to change or add questions (instructions at the top of the file).
 
-Once decided, the game will be built here and linked from the website (`website/index.html`, Game section) and the app.
+## Where it runs
+
+- **Website:** the Game section of `website/index.html` links to `../game/index.html`, so host the whole repository (for example GitHub Pages from the repository root) and both work together.
+- **App:** once the game has a public link, add it to the app.
+
+Content source: the "ARTICLE MAGAZINE INKSPIRE" Drive folder (articles by the SIRAT writers).
