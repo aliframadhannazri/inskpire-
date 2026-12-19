@@ -39,7 +39,8 @@
         {
           "photosPermission": "Inkspire uses your photos so you can attach an image to your story or product."
         }
-      ]
+      ],
+      "expo-video"
     ],
     "experiments": {
       "typedRoutes": true

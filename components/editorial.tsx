@@ -4,18 +4,33 @@ import { Image, Linking, Platform, Pressable, Text, View, ViewStyle } from 'reac
 import { colors, fonts, space } from '@/constants/theme';
 import { SHOW, toSeconds, youtubeId, type Episode } from '@/lib/podcast';
 import { readingMinutes, type Story } from '@/lib/stories';
+import { RatingLine } from './reading';
 import { Kicker, Tag } from './ui';
+import { useCategoryLabel, useLang } from '@/lib/i18n';
 
 const CATEGORY_COLOR: Record<string, string> = {
   'Malay heritage': colors.plum,
   'Chinese heritage': '#8A2F22',
   'Indian heritage': '#7A5A1C',
-  Folklore: colors.ink,
+  'Jendela Loka': colors.ink,
 };
 export const categoryColor = (c: string) => CATEGORY_COLOR[c] ?? colors.plum;
 
 /** Story teaser: category tag, serif headline, dek, read time. */
-export function StoryCard({ s, style, compact }: { s: Story; style?: ViewStyle; compact?: boolean }) {
+export function StoryCard({
+  s,
+  style,
+  compact,
+  rating,
+}: {
+  s: Story;
+  style?: ViewStyle;
+  compact?: boolean;
+  /** Reader rating to show under the teaser (Read tab). */
+  rating?: { avg: number; votes: number } | null;
+}) {
+  const { t } = useLang();
+  const catLabel = useCategoryLabel();
   return (
     <Pressable
       onPress={() => router.push(`/article/${s.id}`)}
@@ -25,9 +40,9 @@ export function StoryCard({ s, style, compact }: { s: Story; style?: ViewStyle; 
         pressed && { opacity: 0.7 },
       ]}>
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: space.sm }}>
-        <Tag label={s.category} color={categoryColor(s.category)} />
+        <Tag label={catLabel(s.category)} color={categoryColor(s.category)} />
         <Text style={{ fontFamily: fonts.sansMedium, fontSize: 11, color: colors.muted, letterSpacing: 0.6 }}>
-          {readingMinutes(s)} min read
+          {readingMinutes(s)} {t('min read', 'min baca')}
         </Text>
       </View>
       <Text style={{ fontFamily: fonts.display, fontSize: compact ? 19 : 22, lineHeight: compact ? 24 : 28, color: colors.ink }}>
@@ -40,6 +55,14 @@ export function StoryCard({ s, style, compact }: { s: Story; style?: ViewStyle; 
         <Text numberOfLines={3} style={{ fontFamily: fonts.sans, fontSize: 14, lineHeight: 21, color: colors.muted, marginTop: 6 }}>
           {s.dek}
         </Text>
+      )}
+      <Text style={{ fontFamily: fonts.sansSemi, fontSize: 11, letterSpacing: 1.2, color: colors.ink, textTransform: 'uppercase', marginTop: space.sm }}>
+        {t('By', 'Oleh')} {s.author}
+      </Text>
+      {rating !== undefined && (
+        <View style={{ marginTop: space.sm }}>
+          <RatingLine s={rating ?? undefined} />
+        </View>
       )}
     </Pressable>
   );

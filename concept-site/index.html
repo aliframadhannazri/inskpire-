@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inkspire 3D concept site</title>
+<meta name="claude:search" content="A bilingual (Bahasa Malaysia and English) concept website for Inkspire and its printed magazine SIRAT, about Malaysian heritage and pantang larang. A 3D magazine floats among gold moths and opens as you scroll, followed by stories, merch with rotatable 3D models, a podcast and a link to an anonymous reader story form. Plum, parchment and gold editorial look, like a magazine launch landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--plum:#3A1025;--deep:#24091a;--rose:#8B074A;--grad:linear-gradient(135deg,var(--rose) 0%,#5c0a36 45%,var(--plum) 75%,var(--deep) 100%);--gold:#C6A15B;--parch:#F6F1E7;--ink:#1C1917;
+--bg:light-dark(#F6F1E7,#1C1917);--fg:light-dark(#1C1917,#F6F1E7);--card:light-dark(#fffdf8,#26211e);--line:light-dark(#e2d8c4,#3a322c);--soft:light-dark(#5b4f47,#c9bfb2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--deep) var(--grad) fixed;color:var(--fg);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:700;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,5vw,48px)}
+a{color:inherit}
+#glow{position:fixed;inset:0;z-index:0;background:radial-gradient(60% 70% at 68% 45%,var(--rose) 0%,#5c0a36 30%,var(--plum) 62%,var(--deep) 100%)}
+#stage{position:fixed;inset:0;z-index:1;width:100%;height:100%;display:block}
+main,header,footer{position:relative;z-index:2}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+header{position:fixed;inset:0 0 auto;z-index:5;transition:background .3s}
+header.solid{background:linear-gradient(90deg,color-mix(in srgb,var(--rose) 90%,transparent),color-mix(in srgb,var(--deep) 90%,transparent));backdrop-filter:blur(8px)}
+nav{display:flex;align-items:center;gap:24px;height:64px;color:var(--parch)}
+.logo{font-family:"Playfair Display",serif;font-weight:700;font-size:20px;letter-spacing:.12em;text-decoration:none;margin-right:auto}
+nav .links{display:flex;gap:22px;font-size:15px}
+nav .links a{text-decoration:none;opacity:.85}nav .links a:hover{opacity:1;color:var(--gold)}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;font:600 15px Inter,sans-serif;text-decoration:none;border:1.5px solid var(--gold);cursor:pointer}
+.btn.gold{background:var(--gold);color:var(--ink)}.btn.ghost{color:var(--parch);background:transparent}
+.btn:hover{filter:brightness(1.08)}.btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.lang{display:flex;border:1.5px solid #c6a15b88;border-radius:999px;padding:3px}
+.lang button{min-width:44px;min-height:38px;border:0;border-radius:999px;background:none;color:var(--parch);font:600 14px Inter,sans-serif;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--gold);color:var(--ink)}
+.lang button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+/* see-through bands over the 3D scene */
+.clear{position:relative;min-height:100svh;padding:84px 0 40px;display:flex;align-items:center;color:var(--parch)}
+.clear .wrap{width:100%}
+.copy{max-width:520px}
+.hero h1{font-size:clamp(40px,5.8vw,76px);margin:14px 0 20px}
+.kicker{color:var(--gold);font-weight:600;font-size:15px}
+.lede{font-size:18px;color:#e9dfd0;max-width:460px}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.note{font-size:13px;color:#cdb99a;margin-top:22px}
+.hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-size:13px;color:#cdb99a}
+.toc{list-style:none;padding:0;margin:26px 0 0;border-top:1px solid #ffffff22}
+.toc li{display:flex;gap:16px;padding:12px 0;border-bottom:1px solid #ffffff22}
+.toc b{color:var(--gold);font:600 14px Inter;width:28px;flex:none;padding-top:3px}
+.toc span{font-family:"Playfair Display",serif;font-size:19px}
+.toc em{display:block;font:italic 14px Inter;color:#cdb99a}
+/* solid bands */
+.band{background:var(--bg);color:var(--fg);padding:clamp(64px,9vw,112px) 0}
+.band.dark{background:var(--grad);color:var(--parch)}
+.band:not(.dark){background:linear-gradient(180deg,light-dark(#fbeef3,#2a0f1d) 0%,var(--bg) 38%)}
+.studio{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.stage3d{position:relative;aspect-ratio:1/1;max-height:580px;margin-inline:auto;width:100%;border-radius:20px;background:radial-gradient(70% 70% at 50% 40%,var(--rose),#3d0822 55%,#1e0613 85%);border:1px solid #c6a15b44;overflow:hidden}
+#merch3d{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#merch3d:active{cursor:grabbing}
+.spin{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;align-items:center;gap:14px;font-size:14px;color:#e9dfcf;pointer-events:none}
+.spin button{pointer-events:auto;width:44px;height:44px;border-radius:50%;border:1.5px solid #c6a15b99;background:#24091acc;color:var(--parch);font-size:22px;cursor:pointer}
+.mpick{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.mpick button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #c6a15b88;background:none;color:var(--parch);font:500 15px Inter,sans-serif;cursor:pointer}
+.mpick button[aria-pressed=true]{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.mpick button:focus-visible,.spin button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.mpanel h3{font-size:clamp(26px,3vw,34px);color:var(--gold)}
+.mpanel p{color:#e2d5c0;max-width:46ch}
+.mpanel .note{font-size:13px;color:#b9a98f}
+@media(max-width:820px){.studio{grid-template-columns:1fr}}
+.sub{color:var(--soft);max-width:600px;margin:14px 0 36px;font-size:17px}
+.dark .sub{color:#cdb99a}
+.pages{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;scrollbar-color:var(--gold) transparent}
+.pages figure{flex:none;width:clamp(200px,26vw,280px);margin:0;scroll-snap-align:start}
+.pages img{width:100%;aspect-ratio:7/10;display:block;border-radius:4px;box-shadow:0 18px 40px #0008}
+.pages figcaption{font-size:13px;color:#cdb99a;margin-top:8px}
+.arrows{display:flex;gap:10px;margin-top:8px}
+.arrows button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--gold);background:none;color:var(--gold);font-size:20px;cursor:pointer}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.story{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px;display:flex;flex-direction:column;gap:12px}
+.tag{font-size:13px;font-weight:600;color:light-dark(#8a6a2c,var(--gold))}
+.story q{font:italic 500 21px/1.3 "Playfair Display",serif;quotes:none}
+.story h3{font-size:18px;font-family:Inter,sans-serif;font-weight:600;line-height:1.35}
+.story p{margin:0;color:var(--soft);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:-12px 0 26px}
+.chips button{min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:none;color:var(--fg);font:600 14px Inter,sans-serif;cursor:pointer}
+.chips button[aria-pressed=true]{background:linear-gradient(135deg,var(--rose),var(--plum));border-color:var(--rose);color:var(--parch)}
+.story .by{font-size:13px;color:var(--soft);margin-top:auto}
+.story .play{align-self:flex-start;border:0;background:var(--gold);color:var(--ink);font:600 13px Inter,sans-serif;border-radius:999px;padding:7px 14px;cursor:pointer}
+.reels{display:grid;gap:clamp(28px,5vw,64px);grid-template-columns:minmax(0,340px) minmax(0,1fr);align-items:start}
+.phone{border-radius:28px;padding:10px;background:#120610;border:1px solid #c6a15b55;box-shadow:0 30px 70px #0009}
+.phone video{width:100%;aspect-ratio:9/16;display:block;border-radius:20px;background:var(--plum)}
+.rlist{list-style:none;padding:0;margin:8px 0 0;max-height:520px;overflow:auto;border-top:1px solid #ffffff22;scrollbar-color:var(--gold) transparent}
+.rlist li{display:flex;gap:14px;align-items:center;padding:10px 4px;border-bottom:1px solid #ffffff22}
+.rlist b{color:var(--gold);font:600 13px Inter;width:26px;flex:none}
+.rlist span{flex:1;font-size:15px}.rlist em{display:block;font:italic 13px Inter;color:#cdb99a}
+.rlist button{border:1.5px solid var(--gold);background:var(--gold);color:var(--ink);border-radius:999px;font:600 13px Inter;padding:6px 12px;cursor:pointer}
+.rlist small{color:#cdb99a;font-size:12px;white-space:nowrap}
+@media(max-width:760px){.reels{grid-template-columns:1fr}.phone{max-width:320px;margin:0 auto}}
+.shop{perspective:900px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .25s ease;transform-style:preserve-3d}
+.item img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+.item div{padding:16px 18px 20px}.item h3{font:600 17px Inter,sans-serif}.item p{margin:4px 0 0;color:var(--soft);font-size:14px}
+.pod{display:grid;gap:clamp(28px,5vw,64px);grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start}
+.cover{aspect-ratio:1;border-radius:18px;background:radial-gradient(circle at 50% 42%,var(--rose),var(--plum) 66%,var(--deep));display:grid;place-items:center;text-align:center;padding:28px;border:1px solid #c6a15b55}
+.cover svg{width:46%}.cover small{display:block;color:var(--gold);font-weight:600;margin-top:12px}.cover strong{font:700 clamp(26px,3.4vw,40px)/1.05 "Playfair Display",serif;display:block;margin-top:6px}
+.chap{list-style:none;padding:0;margin:24px 0 0}
+.chap li{display:flex;gap:18px;padding:11px 0;border-bottom:1px solid #ffffff1c}
+.chap time{color:var(--gold);font:600 14px Inter;width:52px;flex:none;padding-top:2px}
+form{display:grid;gap:16px;max-width:720px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,textarea,select{font:16px Inter,sans-serif;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg);min-height:46px}
+textarea{min-height:130px;resize:vertical}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:var(--soft)}
+.check input{min-height:0;width:20px;height:20px;margin-top:2px;accent-color:var(--plum)}
+.subform{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,5vw,64px)}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.steps li{display:flex;gap:14px;align-items:flex-start}
+.steps i{flex:none;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--rose),var(--plum));color:var(--gold);display:grid;place-items:center;font:600 14px Inter;font-style:normal}
+form[hidden]{display:none}
+.anon{display:grid;gap:18px;align-content:start;padding:clamp(22px,4vw,36px);border-radius:16px;background:var(--grad);color:var(--parch);border:1.5px solid #c6a15b66}
+.anon h3{font-size:clamp(24px,3vw,32px);color:var(--gold)}
+.anon p{margin:0;color:#e9dfcf}
+.anon ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.anon li{padding:8px 14px;border-radius:999px;border:1px solid #c6a15b88;font-size:14px}
+.anon .small{font-size:13px;color:#cbbfae}
+footer{background:var(--ink);color:#cdb99a;padding:40px 0;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+footer b{font-family:"Playfair Display",serif;color:var(--parch);letter-spacing:.12em;font-size:18px}
+@media(max-width:820px){
+ nav .links,nav .buy{display:none}
+ .clear{align-items:flex-start;padding-top:96px}
+ .copy{max-width:none}
+ .hero h1{font-size:clamp(34px,9.5vw,54px)}
+ .pod,.subform{grid-template-columns:1fr}
+ .cover{max-width:360px}
+ #issue{padding-top:80px}
+ #issue .copy{background:color-mix(in srgb,var(--deep) 88%,transparent);padding:18px;border-radius:14px;margin-top:44svh}
+ .hint{display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.item{transition:none}}
+</style>
+</head>
+<body>
+<div id="glow"></div>
+<canvas id="stage" aria-hidden="true"></canvas>
+
+<header id="top"><div class="wrap"><nav>
+ <a class="logo" href="#home">INKSPIRE</a>
+ <div class="links"><a href="#issue" data-t="n1">Issue 01</a><a href="#stories" data-t="n2">Stories</a><a href="#shorts">Shorts</a><a href="#shop" data-t="n3">Shop</a><a href="#studio">3D</a><a href="#podcast">Podcast</a><a href="#submit" data-t="n4">Send a story</a></div>
+ <div class="lang" role="group" aria-label="Language / Bahasa"><button type="button" data-l="ms" lang="ms">BM</button><button type="button" data-l="en" lang="en">EN</button></div>
+ <a class="btn gold buy" href="#shop" data-t="n5">Get the hardcopy</a>
+</nav></div></header>
+
+<main>
+<section class="clear hero" id="home"><div class="wrap"><div class="copy">
+ <div class="kicker" data-t="h0">SIRAT · Issue 01</div>
+ <h1 data-t="h1">The pantang larang we grew up with, in print.</h1>
+ <p class="lede" data-t="h2">SIRAT is Inkspire's printed magazine on Malaysian warisan budaya: the Malay, Chinese and Indian beliefs our elders taught us, and what they really meant.</p>
+ <div class="row"><a class="btn gold" href="#issue" data-t="h3">Look inside</a><a class="btn ghost" href="#submit" data-t="h4">Send us your story</a></div>
+ <p class="note" data-t="h5">Move your cursor: the moths follow the light.</p>
+</div></div><div class="hint" data-t="h6">Scroll to open the magazine</div></section>
+
+<section class="clear" id="issue"><div class="wrap"><div class="copy">
+ <div class="kicker" data-t="i0">Inside Issue 01</div>
+ <h2>Mistik atau logik?</h2>
+ <ul class="toc" id="toc"></ul>
+ <div class="row"><a class="btn gold" href="#pages" data-t="i1">Flip through all 8 pages</a></div>
+</div></div></section>
+
+<section class="band dark" id="pages"><div class="wrap">
+ <h2 data-t="p0">Flip through Issue 01</h2>
+ <p class="sub" data-t="p1">The full hardcopy is the heart of Inkspire. Members can also read every page online in the Inkspire app.</p>
+ <div class="pages" id="strip"></div>
+ <div class="arrows"><button id="prev" data-ta="p2" aria-label="Previous page">‹</button><button id="next" data-ta="p3" aria-label="Next page">›</button></div>
+</div></section>
+
+<section class="band" id="stories"><div class="wrap">
+ <h2 data-t="s0">Three homes, one window: 31 stories</h2>
+ <p class="sub" data-t="s1">Issue 01 asks where our pantang larang come from: Malay, Chinese and Indian, plus Jendela Loka, a window on customs around the world. Written by the Inkspire team.</p>
+ <div class="chips" id="chips" role="group" aria-label="Filter stories"></div>
+ <div class="grid" id="storyGrid"></div>
+</div></section>
+
+<section class="band dark" id="shorts"><div class="wrap reels">
+ <div class="phone"><video id="reel" playsinline controls preload="metadata" poster="shorts/angka-4.jpg"><source src="shorts/angka-4.mp4" type="video/mp4"></video></div>
+ <div>
+  <div class="kicker" data-t="v0">SIRAT Shorts</div>
+  <h2 style="margin-top:10px" data-t="v1">Every story, in under a minute</h2>
+  <p class="sub" data-t="v2">One vertical short for each story, made for TikTok, Reels and YouTube Shorts. The first one is ready; the rest are on the way.</p>
+  <ul class="rlist" id="rlist"></ul>
+ </div>
+</div></section>
+
+<section class="band" id="shop" style="padding-top:0"><div class="wrap">
+ <h2 data-t="m0">Carry a piece of it home</h2>
+ <p class="sub" data-t="m1">Merch made to sit beside the magazine. Online checkout is coming soon; for now, find us at the PROVATS'26 booth.</p>
+ <div class="grid shop" id="shopGrid"></div>
+</div></section>
+
+<section class="band dark" id="studio"><div class="wrap">
+ <div class="kicker" data-t="k0">Merch studio · 3D concept</div>
+ <h2 style="margin-top:10px" data-t="k1">Turn it over in your hands</h2>
+ <p class="sub" data-t="k2">Five pieces from the new Inkspire merch line, built in 3D. Drag to spin each one and look at it from every side.</p>
+ <div class="studio">
+  <div class="stage3d"><canvas id="merch3d" aria-label="Rotatable 3D merch model" data-ta="k3"></canvas>
+   <div class="spin"><button id="spinL" aria-label="Rotate left" data-ta="k4">‹</button><span data-t="k5">Drag to rotate</span><button id="spinR" aria-label="Rotate right" data-ta="k6">›</button></div>
+  </div>
+  <div class="mpanel">
+   <div class="mpick" id="mpick" role="group" aria-label="Choose an item" data-ta="k7"></div>
+   <h3 id="mname"></h3>
+   <p id="mdesc"></p>
+   <p class="note" data-t="k8">Concept renders based on the Inkspire merch designs. Prices coming soon.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band dark" id="podcast"><div class="wrap pod">
+ <div class="cover" data-ta="c0" aria-label="Podcast cover">
+  <div><svg viewBox="0 0 120 70" fill="none" stroke="#C6A15B" stroke-width="2"><path d="M60 12v48M60 18C48 2 14 6 6 18c10 4 28 10 54 16M60 18c12-16 46-12 54 0-10 4-28 10-54 16M60 34C46 40 24 46 18 60c14 2 32-6 42-18M60 34c14 6 36 12 42 26-14 2-32-6-42-18"/><circle cx="32" cy="20" r="5"/><circle cx="88" cy="20" r="5"/></svg>
+  <small>INKSPIRE PRESENTS</small><strong>Mistik atau Logik?</strong></div>
+ </div>
+ <div>
+  <div class="kicker" data-t="c1">Podcast · Episode 1</div>
+  <h2 style="margin-top:10px" data-t="c2">Superstition, or old wisdom in disguise?</h2>
+  <p class="sub" style="margin-bottom:0" data-t="c3">The Inkspire team unpacks the pantang larang we heard at home, tests a few against logic, and asks what is worth keeping.</p>
+  <ul class="chap" id="chapters"></ul>
+  <p class="note" data-t="c4">Timestamps are placeholders until the episode is published.</p>
+ </div>
+</div></section>
+
+<section class="band" id="submit"><div class="wrap subform">
+ <div>
+  <h2 data-t="f0">Your family's pantang larang could be in Issue 02</h2>
+  <p class="sub" data-t="f1">Readers share the sayings they grew up with, anonymously. Our editors read every story before anything is printed.</p>
+  <ol class="steps">
+   <li><i>1</i><span data-t="f2">Open the Inkspire story form.</span></li>
+   <li><i>2</i><span data-t="f3">Choose to share by voice or by chat.</span></li>
+   <li><i>3</i><span data-t="f4">Answer three short questions. No name needed.</span></li>
+   <li><i>4</i><span data-t="f5">Selected stories may appear in Issue 02, with no names.</span></li>
+  </ol>
+ </div>
+ <div class="anon">
+  <h3 data-t="f15">Every culture has taboos, every individual has a story</h3>
+  <p data-t="f16">Tell us the pantang larang you grew up with, without giving your name. Pick the way that feels comfortable.</p>
+  <ul><li data-t="f17">Anonymous voice</li><li data-t="f18">Anonymous chat</li></ul>
+  <div><a class="btn gold" href="https://form.jotform.com/263422969777071" target="_blank" rel="noopener" data-t="f19">Share my story anonymously</a></div>
+  <p class="small" data-t="f20">The form opens in a new tab on Jotform, which receives your answers for the Inkspire team. No name or sign-in needed.</p>
+ </div>
+ <form id="form" hidden>
+  <label><span data-t="f6">Your name</span><input id="f-name" autocomplete="name" required></label>
+  <label><span data-t="f7">The saying</span><input id="f-saying" data-tp="f8" placeholder="e.g. Jangan bersiul waktu malam" required></label>
+  <label><span data-t="f9">Which heritage</span><select id="f-heritage"><option value="malay" data-t="o1">Malay</option><option value="chinese" data-t="o2">Chinese</option><option value="indian" data-t="o3">Indian</option><option value="orang-asal">Orang Asal</option><option value="other" data-t="o4">Other</option></select></label>
+  <label><span data-t="f10">The story behind it</span><textarea id="f-story" required></textarea></label>
+  <label class="check"><input type="checkbox" id="f-anon"> <span data-t="f11">Print my story without my name</span></label>
+  <label class="check"><input type="checkbox" id="f-ok" required> <span data-t="f12">I agree that Inkspire editors may review and edit my story before publishing</span></label>
+  <div><button class="btn gold" type="submit" data-t="f13">Send my story</button></div>
+  <p id="thanks" role="status" data-t="f14">Thank you. This is a concept site, so nothing was sent. In the real app your story goes to the editors' review queue.</p>
+ </form>
+</div></section>
+</main>
+
+<footer><div class="wrap"><b>INKSPIRE</b><span data-t="z1">SIRAT magazine · hardcopy, app and podcast</span><span data-t="z2">Concept site for SCCAK2093 · PROVATS'26. Stories are from Issue 01; podcast details are placeholders.</span></div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+{
+const STORIES=[
+ {g:'m',h:0,w:'Nurul Izzah',t:['Don’t Whistle Indoors, a Snake May Be Waiting…','Jangan Bersiul dalam Rumah, Ular Mungkin Menanti…'],s:'“Jangan bersiul dalam rumah, nanti ular masuk!”',d:['Can a whistle really call a snake? And why a snake, not a cat or a gecko?','Benarkah siulan boleh memanggil ular? Kenapa ular, bukan kucing atau cicak?']},
+ {g:'m',h:0,w:'Nur Intan Syafiqah',t:['Kneel or Cross-Legged: Malay Custom, Religion or Just Perception?','Bersimpuh atau Bersila: Adat Melayu, Agama atau Sekadar Persepsi?'],s:'“Eh, duduk elok-elok sikit! Depan orang tua tu!”',d:['Since when did the way you sit decide whether you have manners?','Sejak bila cara duduk jadi ukuran sama ada seseorang itu tahu adab atau tidak?']},
+ {g:'m',h:0,w:'Qintara Aisyah Muthia Adya',t:['Don’t Sit on the Pillow! You’ll Get a Boil!','Jangan Duduk Atas Bantal! Nanti Tumbuh Bisul!'],s:'“Jangan duduk atas bantal! Nanti tumbuh bisul!”',d:['A small taboo with more than one meaning: upbringing, hygiene, good manners and the bond between generations.','Larangan kecil yang membawa lebih daripada satu makna: didikan, kebersihan, kesopanan dan hubungan antara generasi.']},
+ {g:'m',h:1,w:'Nurul Fathia Mumtaz',t:['A Divided Blessing: Unpacking the Langkah Bendul Dilemma Between Social Pressure and the Freedom to Choose','Restu yang Terbelah: Membongkar Dilema Langkah Bendul Antara Tekanan Sosial dan Kebebasan Memilih'],s:'“Adik sudah bertemu jodoh, tetapi kakak masih menunggu.”',d:['When a younger sibling marries first: custom, social pressure and the freedom to choose.','Apabila adik berkahwin dahulu: antara adat, tekanan sosial dan kebebasan memilih.']},
+ {g:'m',h:2,w:'Norazurin',t:['Sweeping at Night, Losing Your Fortune?','Sapu Sampah di Waktu Malam, Rezeki Lari?'],s:'“Jangan sapu rumah malam-malam, nanti rezeki hilang!”',d:['By the dim light of an oil lamp, coins were easily swept out with the dust.','Di bawah cahaya pelita yang malap, syiling mudah tersapu bersama sampah.']},
+ {g:'m',h:2,w:'Nur Syahirah',t:['Don’t Sing in the Kitchen, or You’ll Marry an Old Man!','Jangan Menyanyi di Dapur, Nanti Bersuami Tua!'],s:'“Jangan menyanyi di dapur, nanti berkahwin dengan lelaki tua.”',d:['Why is singing while cooking tied to who you marry? An old myth, or hidden advice?','Mengapa menyanyi di dapur dikaitkan dengan jodoh? Mitos lama atau nasihat tersembunyi?']},
+ {g:'m',h:2,w:'Nurul A’inaa Afifah',t:['It’s Dusk, Come Inside! Old Myth or Meaningful Advice?','Dah Senja, Masuk Rumah! Mitos Lama atau Nasihat Penuh Makna?'],s:'“Dah senja ni, masuk rumah!”',d:['Before street lights, coming home before dark was about keeping children safe.','Sebelum ada lampu jalan, pulang sebelum gelap ialah soal keselamatan anak-anak.']},
+ {g:'m',h:3,w:'Noralbaina',t:['When Sex Is Taboo, Who Teaches Us','Bila Seks Jadi Tabu, Siapa yang Mengajar Kita'],s:'Nak tanya, tapi malu kalau mak ayah salah faham?',d:['Too shy to ask at home, teenagers ask their phones. Who should really guide them?','Malu bertanya di rumah, remaja bertanya kepada telefon. Siapa sebenarnya patut membimbing mereka?']},
+ {g:'m',h:3,w:'Wan Nur Aleeya',t:['The 44-Day Confinement: Eat Wrong, Heal Slow?','Pantang 44 Hari: Salah Makan, Luka Lambat Sembuh?'],s:'“Jangan makan sembarangan, nanti luka lambat sembuh!”',d:['Eggs, seafood, cucumber: which confinement food rules actually help a new mother heal?','Telur, makanan laut, timun: pantang makanan mana yang benar-benar membantu ibu pulih?']},
+ {g:'c',h:0,w:'Chen Jiawen',t:['Why Do Elders Eat First at a Chinese Family Meal?','Mengapa Orang yang Lebih Tua Makan Dahulu dalam Hidangan Keluarga Cina?'],s:'Selagi penyepit orang tua belum bergerak, yang muda menunggu.',d:['Chopsticks can be picked up and put down; the respect behind the rule is what lasts.','Penyepit boleh diambil dan diletakkan, tetapi rasa hormat di sebaliknya yang paling bermakna.']},
+ {g:'c',h:1,w:'Meor Muhammad Wazien',v:'angka-4',t:['The Number 4: Why Can a Number Bring Fear?','Angka 4: Mengapa Sebuah Nombor Boleh Membawa Ketakutan?'],s:'Tingkat 3, terus tingkat 5. Di mana tingkat 4?',d:['In Mandarin, four (sì) sounds almost like death (sǐ). Meet tetraphobia.','Dalam bahasa Mandarin, empat (sì) hampir sama bunyinya dengan mati (sǐ). Inilah tetrafobia.']},
+ {g:'c',h:1,w:'Murni Fitriah',t:['A Child’s Tears on Chinese New Year: a Sign of Bad Luck?','Tangisan Si Kecil di Tahun Baharu Cina, Pembawa Nasib Malang?'],s:'Setitis air mata pada hari pertama, nasib malang setahun?',d:['Why a crying child on the first morning worries some families, and what science says.','Mengapa tangisan kanak-kanak pada pagi pertama membimbangkan sesetengah keluarga, dan apa kata sains.']},
+ {g:'c',h:2,w:'Nurirdina Sufilieya',t:['Death Is Not the End','Kematian Bukanlah Pengakhiran'],s:'Di sebalik colok dan bunga putih…',d:['Chinese mourning customs, Qingming, and the memories that live on in a family.','Adat berkabung masyarakat Cina, Qingming, dan kenangan yang terus hidup dalam keluarga.']},
+ {g:'c',h:2,w:'Nureen Balqis',t:['Gift or Omen of Death? Anatomy of the Taboo on Giving a Watch','Hadiah atau Petanda Maut? Anatomi di Sebalik Pantang Larang Pemberian Jam Tangan'],s:'Terima jam tangan? Bayar RM1 dahulu.',d:['Why some people pay a token ringgit so a watch counts as bought, not given.','Mengapa ada yang membayar wang simbolik supaya jam dianggap dibeli, bukan hadiah.']},
+ {g:'c',h:3,w:'Fazira Aleya',t:['A Month Without Bathing? The Chinese Postpartum Secret','Sebulan Tanpa Mandi? Rahsia Ibu Cina Selepas Bersalin'],s:'“Jangan mandi dahulu! Badan masih lemah. Nanti masuk angin!”',d:['Zuo Yue Zi, the 30-day confinement: a tradition worth keeping, but not at the cost of a mother’s health.','Zuo Yue Zi, pantang 30 hari: tradisi boleh diwarisi, tetapi kesihatan ibu jangan dipertaruhkan.']},
+ {g:'c',h:3,w:'Noor Nasrin',t:['The Feng Shui Mystery of the Mirror Facing the Bed','Misteri Feng Shui di Sebalik Cermin yang Menghadap Katil'],s:'“Jangan letakkan cermin menghadap katil.”',d:['Waking at midnight to your own reflection, and the belief in qi behind the rule.','Terjaga tengah malam melihat bayangan sendiri, dan kepercayaan tentang qi di sebaliknya.']},
+ {g:'i',h:0,w:'Muhammad Daniel Hawazim',t:['Step on a Foot, Touch Your Head: What Does This Gesture Mean?','Terpijak Kaki, Sentuh Kepala: Apa Makna di Sebalik Adab Ini?'],s:'Terpijak kaki? Sentuh kaki, bawa tangan ke mata.',d:['Charan Sparsh: a small gesture of apology that carries humility and respect.','Charan Sparsh: gerak kecil memohon maaf yang membawa nilai rendah hati dan hormat.']},
+ {g:'i',h:0,w:'Deffin',t:['Fold the Banana Leaf, Mind Your Manners','Lipat Daun Pisang, Jaga Adab'],s:'Lipat ke dalam, atau ke luar?',d:['Which way you fold the leaf after a meal can say thank you, or something sadder.','Arah lipatan daun selepas makan boleh bermaksud terima kasih, atau sesuatu yang lebih sedih.']},
+ {g:'i',h:1,w:'Muhammad Alif Ramadan',t:['Love Against Tradition? When the Jathagam Decides','Cinta Melawan Tradisi? Apabila Jathagam Menentukan Pilihan Hati'],s:'Adakah Jathagam mereka serasi?',d:['Hindu Tamil birth charts, the ten poruththam, and families who see them differently.','Carta kelahiran Hindu Tamil, sepuluh poruththam, dan keluarga yang memandangnya secara berbeza.']},
+ {g:'i',h:1,w:'Nur Ezatul Masida',t:['Inherited Tradition, a Generation’s Sacrifice','Warisan Tradisi, Pengorbanan Generasi'],s:'Bila maruah keluarga diutamakan, di mana kebahagiaan individu?',d:['Choosing a partner in some Indian families, between parents’ blessing and personal choice.','Memilih pasangan dalam sesetengah keluarga India, antara restu ibu bapa dan pilihan sendiri.']},
+ {g:'i',h:2,w:'Pravin Paul',t:['When Something Falls, Is Something Bad About to Happen?','Bila Benda Jatuh, Adakah Sesuatu yang Buruk Bakal Berlaku?'],s:'Bingkai gambar terjatuh. Cermin pecah. Alamat buruk?',d:['Shagun and Ashagun: good and bad omens in Indian family belief.','Shagun dan Ashagun: petanda baik dan buruk dalam kepercayaan keluarga India.']},
+ {g:'i',h:2,w:'Sanjheev',t:['During an Eclipse, Expectant Mothers May Not Go Out. Why?','Saat Gerhana Berlaku, Ibu Mengandung Dilarang Keluar. Mengapa?'],s:'Langsir ditarik rapat. Pisau disorok jauh ke dalam laci.',d:['The legend of Rahu and Ketu, and whether an eclipse can really harm an unborn baby.','Legenda Rahu dan Ketu, dan benarkah gerhana boleh mencederakan bayi dalam kandungan.']},
+ {g:'i',h:3,w:'Aisyah Humaira',t:['The Evil Eye: When a Glance Brings Harm','Mata Jahat: Bila Pandangan Membawa Padah'],s:'Titik hitam di dahi bayi. Untuk apa?',d:['Kan Drishti: the Tamil belief that envious praise can bring misfortune.','Kan Drishti: kepercayaan Tamil bahawa pujian yang iri hati boleh membawa padah.']},
+ {g:'i',h:3,w:'Jeron Raj',t:['After Childbirth, So Many Rules to Keep. What Really Happens in Indian Families?','Selepas Bersalin, Banyak Pantang Perlu Dijaga. Apa yang Sebenarnya Berlaku dalam Keluarga India?'],s:'Hari ketiga selepas bersalin. Satu soalan kecil: “Kenapa?”',d:['Rest, warm food and family care are good; the trouble is the silence around the rules.','Rehat, makanan hangat dan keluarga yang berjaga itu baik; yang bermasalah ialah kesunyian di sekelilingnya.']},
+ {g:'i',h:3,w:'Zi Ting Ting',t:['The Hidden Meaning of Not Cutting Nails at Night','Makna Tersembunyi di Sebalik Tradisi Tidak Memotong Kuku pada Waktu Malam'],s:'“Jangan potong kuku waktu malam! Nanti bawa nasib malang!”',d:['How can a few nail clippings bring bad luck? A belief passed down through generations.','Bagaimana beberapa kuku kecil boleh membawa nasib malang? Kepercayaan yang diwarisi turun-temurun.']},
+ {g:'j',h:4,w:'Aisyah',t:['Nagoro: The Village With More Dolls Than People','Nagoro: Kampung yang Lebih Banyak Patung dari Manusia'],s:'Lebih 350 patung. Hanya 26 penduduk.',d:['A Japanese village of life-size dolls, and the Tujia brides of China who weep before their wedding.','Kampung patung di Jepun, dan pengantin Tujia di China yang menangis sebelum berkahwin.']},
+ {g:'j',h:4,w:'Jeron Raj',t:['Madagascar: Dancing With the Dead, the Story Behind Famadihana','Madagascar: Menari Bersama Si Mati – Kisah di Sebalik Famadihana'],s:'Setiap lima hingga tujuh tahun, makam leluhur dibuka semula.',d:['Famadihana, the turning of the bones, and Japan’s kita-makura: never sleep facing north.','Famadihana, upacara “pusingan tulang”, dan kita-makura di Jepun: jangan tidur menghala ke utara.']},
+ {g:'j',h:4,w:'Aleeya',t:['Niger: Men Dress Up, Women Choose, the Gerewol Tradition','Niger: Lelaki Berhias, Wanita Memilih — Tradisi Gerewol'],s:'Pertandingan kecantikan, tetapi pesertanya lelaki!',d:['At the Wodaabe Gerewol festival, the men compete and the women are the judges.','Di Festival Gerewol masyarakat Wodaabe, lelaki bertanding dan wanita menjadi juri.']},
+ {g:'j',h:4,w:'Nasrin',t:['India: The Bridge Grown From Tree Roots','India: Jambatan yang Tumbuh Daripada Akar Pokok'],s:'15 hingga 25 tahun untuk sebuah jambatan.',d:['Meghalaya’s living root bridges, and Brazil’s bullet-ant rite of courage.','Jambatan akar hidup di Meghalaya, dan ritual semut peluru di Brazil.']},
+ {g:'j',h:4,w:'Fazira',t:['The Secret of 12 Grapes at Midnight','Rahsia 12 Biji Anggur di Tengah Malam'],s:'12 dentangan jam, 12 biji anggur.',d:['Spain’s lucky New Year grapes, and Türkiye’s blue-eye charm, the Nazar Boncuğu.','12 biji anggur bertuah Sepanyol, dan azimat mata biru Nazar Boncugu dari Turkiye.']},
+ {g:'j',h:4,w:'Irdina',t:['Ethiopia: For Identity and Beauty, the Story Behind the Lip Plate','Ethiopia: Demi Identiti dan Kecantikan – Kisah di Sebalik Piring Bibir'],s:'Piring bibir: lambang identiti wanita Mursi.',d:['In the Omo Valley, the lip plate marks identity, beauty, maturity and status.','Di Lembah Omo, piring bibir melambangkan identiti, kecantikan, kematangan dan status.']}];
+const GROUPS={m:['Malay heritage','Warisan Melayu'],c:['Chinese heritage','Warisan Cina'],i:['Indian heritage','Warisan India'],j:['Jendela Loka · world','Jendela Loka · dunia']};
+const THEMES=[['Manners','Adab dan Tingkah Laku'],['Family','Keluarga dan Perhubungan'],['Belief & culture','Kepercayaan dan Budaya'],['Health & safety','Kesihatan dan Keselamatan'],['World folklore','Cerita dunia']];
+const MERCH=[
+ {i:'m-hoodie',t:['SIRAT zip hoodie','Hoodie zip SIRAT'],d:['Maroon zip-up, INKSPIRE crest on the chest and the SIRAT moth on the back','Hoodie zip maroon, lambang INKSPIRE di dada dan rama-rama SIRAT di belakang']},
+ {i:'m-mirror',t:['Moth hand mirror','Cermin tangan rama-rama'],d:['Antique brass, crowned with the SIRAT moth','Tembaga antik, dihiasi rama-rama SIRAT']},
+ {i:'m-journal',t:['SIRAT journaling book','Buku jurnal SIRAT'],d:['Write down the sayings in your family','Catat pantang larang dalam keluarga anda']},
+ {i:'m-candle',t:['Amber candle','Lilin Amber'],d:['Warm amber scent for slow reading nights','Haruman amber yang hangat untuk malam membaca']},
+ {i:'m-pen',t:['Premium pen in coffin case','Pen premium dalam kotak keranda'],d:['Maroon and gold, resting in a coffin-shaped case','Maroon dan emas, dalam kotak berbentuk keranda']}];
+const CHAP=[['00:00','Welcome to INKSPIRE PRESENTS','Selamat datang ke INKSPIRE PRESENTS'],['02:30','What counts as pantang larang?','Apa itu pantang larang?'],['08:00','Jangan duduk atas bantal: Malay household rules','Jangan duduk atas bantal: peraturan rumah orang Melayu'],['15:00','No sweeping on Chinese New Year','Larangan menyapu pada Tahun Baru Cina'],['22:00','Nails, scissors and sunset in Indian homes','Kuku, gunting dan senja dalam rumah orang India'],['30:00','Whistling at night: mistik atau logik?','Bersiul waktu malam: mistik atau logik?'],['38:00','Your stories, and what we keep','Kisah anda, dan apa yang patut kita kekalkan']];
+const CAP=[['Cover','Kulit depan'],['Contents','Kandungan'],['Feature','Rencana'],['Feature','Rencana'],['Essay','Esei'],['Photo story','Kisah foto'],['Reader voices','Suara pembaca'],['Back cover','Kulit belakang']];
+const MS={k0:'Studio cenderamata · konsep 3D',k1:'Belek dari setiap sudut',k2:'Lima barangan daripada koleksi cenderamata baharu Inkspire, dibina dalam 3D. Seret untuk memusingkan setiap satu dan lihat dari semua sisi.',k3:'Model 3D cenderamata yang boleh dipusing',k4:'Pusing ke kiri',k5:'Seret untuk memusing',k6:'Pusing ke kanan',k7:'Pilih barangan',k8:'Lakaran konsep berdasarkan reka bentuk cenderamata Inkspire. Harga akan diumumkan.',n1:'Isu 01',n2:'Cerita',n3:'Kedai',n4:'Hantar kisah',n5:'Dapatkan naskhah',
+h0:'SIRAT · Isu 01',h1:'Pantang larang zaman kecil kita, kini dalam cetakan.',h2:'SIRAT ialah majalah bercetak Inkspire tentang warisan budaya Malaysia: kepercayaan Melayu, Cina dan India yang diajar oleh orang tua kita, dan maksud sebenar di sebaliknya.',h3:'Lihat isi',h4:'Kongsi kisah anda',h5:'Gerakkan kursor anda: rama-rama mengikut cahaya.',h6:'Tatal untuk membuka majalah',
+i0:'Dalam Isu 01',i1:'Selak kesemua 8 halaman',p0:'Selak Isu 01',p1:'Naskhah bercetak ialah nadi Inkspire. Ahli juga boleh membaca setiap halaman dalam talian melalui aplikasi Inkspire.',p2:'Halaman sebelum',p3:'Halaman seterusnya',
+s0:'Tiga warisan, satu jendela: 31 kisah',s1:'Isu 01 bertanya dari mana datangnya pantang larang kita: Melayu, Cina dan India, serta Jendela Loka, tingkap ke adat di serata dunia. Ditulis oleh pasukan Inkspire.',v0:'SIRAT Shorts',v1:'Setiap kisah, dalam masa kurang seminit',v2:'Satu video pendek menegak untuk setiap kisah, untuk TikTok, Reels dan YouTube Shorts. Yang pertama sudah siap; selebihnya akan menyusul.',
+m0:'Bawa pulang sebahagian daripadanya',m1:'Barangan yang dicipta untuk menemani majalah. Pembelian dalam talian akan datang; buat masa ini, kunjungi gerai kami di PROVATS\'26.',
+c0:'Kulit podcast',c1:'Podcast · Episod 1',c2:'Karut, atau kebijaksanaan lama yang tersembunyi?',c3:'Pasukan Inkspire membongkar pantang larang yang kita dengar di rumah, menguji beberapa daripadanya dengan logik, dan bertanya apa yang patut dikekalkan.',c4:'Masa bab ialah contoh sehingga episod diterbitkan.',
+f0:'Pantang larang keluarga anda mungkin tersiar dalam Isu 02',f1:'Pembaca berkongsi pantang larang yang mereka dengar sejak kecil, tanpa nama. Editor kami membaca setiap kisah sebelum apa-apa dicetak.',f2:'Buka borang cerita Inkspire.',f3:'Pilih untuk berkongsi melalui suara atau sembang.',f4:'Jawab tiga soalan ringkas. Tidak perlu nama.',f5:'Kisah terpilih mungkin tersiar dalam Isu 02, tanpa nama.',f15:'Setiap budaya ada pantang larang, setiap individu ada cerita',f16:'Ceritakan pantang larang yang anda dengar sejak kecil tanpa mendedahkan nama. Pilih cara yang paling selesa.',f17:'Suara tanpa nama',f18:'Sembang tanpa nama',f19:'Kongsi kisah saya tanpa nama',f20:'Borang dibuka di tab baharu melalui Jotform, yang menerima jawapan anda untuk pasukan Inkspire. Tidak perlu nama atau log masuk.',
+f6:'Nama anda',f7:'Pantang larang',f8:'cth. Jangan bersiul waktu malam',f9:'Warisan',f10:'Kisah di sebaliknya',f11:'Siarkan kisah saya tanpa nama',f12:'Saya bersetuju editor Inkspire boleh menyemak dan menyunting kisah saya sebelum diterbitkan',f13:'Hantar kisah saya',f14:'Terima kasih. Ini laman konsep, jadi tiada apa yang dihantar. Dalam aplikasi sebenar, kisah anda akan masuk ke senarai semakan editor.',
+o1:'Melayu',o2:'Cina',o3:'India',o4:'Lain-lain',z1:'Majalah SIRAT · naskhah bercetak, aplikasi dan podcast',z2:'Laman konsep untuk SCCAK2093 · PROVATS\'26. Kisah daripada Isu 01; butiran podcast ialah contoh.',
+x1:'Harga akan diumumkan'};
+const $=id=>document.getElementById(id);
+const tx=[...document.querySelectorAll('[data-t]')].map(el=>[el,el.dataset.t,el.innerHTML]);
+const ta=[...document.querySelectorAll('[data-ta]')].map(el=>[el,el.dataset.ta,el.getAttribute('aria-label')]);
+const tp=[...document.querySelectorAll('[data-tp]')].map(el=>[el,el.dataset.tp,el.placeholder]);
+const pick=(v,k)=>Array.isArray(v)?v[k]:v;
+let lang='ms',filt='all';
+const render=()=>{
+ const k=lang==='ms'?1:0;
+ document.documentElement.lang=lang;
+ tx.forEach(([el,key,en])=>el.innerHTML=k?MS[key]:en);
+ ta.forEach(([el,key,en])=>el.setAttribute('aria-label',k?MS[key]:en));
+ tp.forEach(([el,key,en])=>el.placeholder=k?MS[key]:en);
+ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
+ $('toc').innerHTML=Object.keys(GROUPS).map((g,i)=>{const l=STORIES.filter(s=>s.g===g);return `<li><b>0${i+1}</b><span>${GROUPS[g][k]} · ${l.length} ${k?'kisah':'stories'}<em>${pick(l[0].t,k)}</em></span></li>`}).join('');
+ $('chips').innerHTML=[['all',['All','Semua']],...Object.entries(GROUPS)].map(([g,n])=>`<button data-g="${g}" aria-pressed="${g===filt}">${n[k]}</button>`).join('');
+ $('chips').querySelectorAll('button').forEach(b=>b.onclick=()=>{filt=b.dataset.g;render()});
+ $('storyGrid').innerHTML=STORIES.filter(s=>filt==='all'||s.g===filt).map(s=>`<article class="story"><div class="tag">${GROUPS[s.g][k]} · ${THEMES[s.h][k]}</div><q lang="ms">${s.s}</q><h3 lang="${k?'ms':'en'}">${pick(s.t,k)}</h3><p>${pick(s.d,k)}</p>${s.v?`<button class="play" data-v="${s.v}">▶ ${k?'Tonton short':'Watch the short'}</button>`:''}<div class="by">${k?'oleh':'by'} ${s.w}</div></article>`).join('');
+ $('rlist').innerHTML=STORIES.map((s,i)=>`<li><b>${String(i+1).padStart(2,'0')}</b><span lang="${k?'ms':'en'}">${pick(s.t,k)}<em>${GROUPS[s.g][k]} · ${s.w}</em></span>${s.v?`<button data-v="${s.v}">▶ ${k?'Main':'Play'}</button>`:`<small>${k?'Akan datang':'Coming soon'}</small>`}</li>`).join('');
+ document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const v=$('reel');v.poster=`shorts/${b.dataset.v}.jpg`;if(!v.currentSrc.endsWith(b.dataset.v+'.mp4')){v.src=`shorts/${b.dataset.v}.mp4`}$('shorts').scrollIntoView({behavior:reduce?'auto':'smooth'});v.play().catch(()=>{})});
+ $('shopGrid').innerHTML=MERCH.map(m=>`<article class="item"><img src="img/${m.i}.jpg" alt="${pick(m.t,k)}" loading="lazy"><div><h3>${pick(m.t,k)}</h3><p>${pick(m.d,k)}</p><p><b>${k?MS.x1:'Price coming soon'}</b></p></div></article>`).join('');
+ $('chapters').innerHTML=CHAP.map(c=>`<li><time>${c[0]}</time><span>${c[1+k]}</span></li>`).join('');
+ $('strip').innerHTML=CAP.map((c,i)=>`<figure><img src="img/p${i+1}.jpg" alt="${k?'Isu 01, halaman':'Issue 01, page'} ${i+1}" loading="lazy"><figcaption>${k?'Halaman':'Page'} ${i+1} · ${c[k]}</figcaption></figure>`).join('');
+ tilt();
+};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tilt=()=>{if(!reduce)document.querySelectorAll('.item').forEach(el=>{
+ el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`rotateY(${x*14}deg) rotateX(${-y*14}deg) translateZ(10px)`});
+ el.addEventListener('pointerleave',()=>el.style.transform='')})};
+try{const saved=localStorage.getItem('inkspire-lang');if(saved==='en'||saved==='ms')lang=saved}catch(e){}
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.l;try{localStorage.setItem('inkspire-lang',lang)}catch(e){}render()}));
+render();
+const strip=$('strip');
+const step=d=>strip.scrollBy({left:d*(strip.firstElementChild.offsetWidth+18),behavior:'smooth'});
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+strip.tabIndex=0;strip.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+
+const head=$('top');
+
+/* ---------- 3D scene ---------- */
+const canvas=$('stage');
+let renderer;
+try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true})}catch(e){renderer=null}
+if(renderer){
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(35,1,.1,50);cam.position.set(0,0,7);
+scene.add(new THREE.AmbientLight(0xfff2dd,1.25));
+const key=new THREE.DirectionalLight(0xfff0d6,1.1);key.position.set(-3,4,6);scene.add(key);
+const lamp=new THREE.PointLight(0xffc977,5,8,1.8);lamp.position.set(1,1,2.5);scene.add(lamp);
+
+const loader=new THREE.TextureLoader();
+const tex=n=>{const t=loader.load('img/p'+n+'.jpg');t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t};
+const W=2.1,H=3,T=.08;
+const book=new THREE.Group();scene.add(book);
+const paper=new THREE.MeshStandardMaterial({color:0xf3ead8,roughness:.9});
+const block=new THREE.Mesh(new THREE.BoxGeometry(W,H,T),[paper,paper,paper,paper,paper,new THREE.MeshStandardMaterial({color:0x4a1530,roughness:.6})]);
+block.position.set(W/2,0,-T/2);book.add(block);
+const face=(n,flip)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(W,H),new THREE.MeshStandardMaterial({map:tex(n),roughness:.55}));if(flip)m.rotation.y=Math.PI;return m};
+const right=face(3);right.position.set(W/2,0,.002);book.add(right);
+const back=face(8,true);back.position.set(W/2,0,-T-.002);book.add(back);
+const cover=new THREE.Group();cover.position.z=.006;book.add(cover);
+const cf=face(1);cf.position.set(W/2,0,.003);cover.add(cf);
+const cb=face(2,true);cb.position.set(W/2,0,0);cover.add(cb);
+const spine=new THREE.Mesh(new THREE.BoxGeometry(.03,H,T+.012),new THREE.MeshStandardMaterial({color:0x2c0b1c,roughness:.5}));spine.position.set(0,0,-T/2+.003);book.add(spine);
+
+/* moth wing texture drawn on a canvas */
+const wc=document.createElement('canvas');wc.width=wc.height=256;const g=wc.getContext('2d');
+const wing=(fill,stroke)=>{g.beginPath();g.moveTo(4,118);g.bezierCurveTo(60,40,170,10,248,30);g.bezierCurveTo(236,80,210,118,150,134);g.bezierCurveTo(196,160,190,226,120,244);g.bezierCurveTo(70,236,30,190,4,140);g.closePath();g.fillStyle=fill;g.fill();g.lineWidth=5;g.strokeStyle=stroke;g.stroke()};
+const grd=g.createLinearGradient(0,0,256,256);grd.addColorStop(0,'#e3c27e');grd.addColorStop(1,'#a77d36');
+wing(grd,'#5a1a35');
+g.strokeStyle='#5a1a35';g.lineWidth=3;[[150,134,60,70],[150,134,110,40],[150,134,190,48]].forEach(([a,b,c,d])=>{g.beginPath();g.moveTo(4,130);g.quadraticCurveTo(a,b-20,c+60,d);g.stroke()});
+[[150,78,20],[118,190,16]].forEach(([x,y,r])=>{g.beginPath();g.arc(x,y,r,0,7);g.fillStyle='#3A1025';g.fill();g.beginPath();g.arc(x,y,r*.5,0,7);g.fillStyle='#f0d595';g.fill()});
+const wtex=new THREE.CanvasTexture(wc);wtex.colorSpace=THREE.SRGBColorSpace;
+const wmat=new THREE.MeshStandardMaterial({map:wtex,transparent:true,alphaTest:.3,side:THREE.DoubleSide,roughness:.5,metalness:.3,emissive:0x3a2208});
+const wgeo=new THREE.PlaneGeometry(.5,.5);wgeo.translate(.25,0,0);
+const bmat=new THREE.MeshStandardMaterial({color:0x6b4a1f,roughness:.6});
+const moths=[];
+for(let i=0;i<9;i++){
+ const m=new THREE.Group(),l=new THREE.Group(),r=new THREE.Group();
+ r.add(new THREE.Mesh(wgeo,wmat));const lw=new THREE.Mesh(wgeo,wmat);lw.scale.x=-1;l.add(lw);
+ const body=new THREE.Mesh(new THREE.CapsuleGeometry(.035,.22,4,8),bmat);
+ m.add(l,r,body);const s=.35+Math.random()*.4;m.scale.setScalar(s);scene.add(m);
+ moths.push({m,l,r,ax:1.5+Math.random()*2.5,ay:.8+Math.random()*1.4,az:.6+Math.random(),w:.18+Math.random()*.22,ph:Math.random()*9,cx:(Math.random()-.5)*3,cy:(Math.random()-.5)*1.5,fl:9+Math.random()*5,p:new THREE.Vector3(),prev:new THREE.Vector3()});
+}
+/* gold dust */
+const N=500,pos=new Float32Array(N*3);for(let i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*14;pos[i*3+1]=(Math.random()-.5)*9;pos[i*3+2]=(Math.random()-.5)*6}
+const dg=new THREE.BufferGeometry();dg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+const dust=new THREE.Points(dg,new THREE.PointsMaterial({color:0xC6A15B,size:.035,transparent:true,opacity:.75,blending:THREE.AdditiveBlending,depthWrite:false}));scene.add(dust);
+
+let mobile=false,visH=1,visW=1;
+const resize=()=>{const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();mobile=w<820;visH=2*Math.tan(17.5*Math.PI/180)*7;visW=visH*cam.aspect};
+addEventListener('resize',resize);resize();
+const ptr=new THREE.Vector2(.35,0),aim=new THREE.Vector3(1,1,1.5);
+addEventListener('pointermove',e=>{ptr.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1)});
+const lerp=(a,b,t)=>a+(b-a)*t,clamp=v=>Math.min(1,Math.max(0,v)),ease=t=>t*t*(3-2*t);
+let open=0,clock=new THREE.Clock(),t=0;
+const issue=$('issue');
+const frame=()=>{
+ const dt=Math.min(clock.getDelta(),.05);t+=reduce?dt*.25:dt;
+ const y=scrollY,vh=innerHeight,it=issue.offsetTop;
+ head.classList.toggle('solid',y>40);
+ const target=ease(clamp(y/(it||1)));open=lerp(open,target,.08);
+ const after=Math.max(0,y-it)/vh*visH;                 // scroll the book away with the issue band
+ // book pose: closed beside the hero text, then open as a spread
+ const sc=mobile?lerp(.38,.44,open):lerp(1,.8,open);
+ const bx=mobile?lerp(-W/2*.38,0,open):lerp(visW*.14,visW*.21,open);
+ const by=mobile?lerp(-visH*.34,visH*.22,open):0;
+ book.scale.setScalar(sc);
+ book.position.set(bx,by+after+Math.sin(t*1.1)*.06,0);
+ book.rotation.set(lerp(-.12,-.05,open)+ptr.y*-.12,lerp(-.42,-.06,open)+ptr.x*.18+(1-open)*Math.sin(t*.5)*.08,lerp(.06,0,open));
+ cover.rotation.y=-Math.PI*.985*open;
+ book.visible=after<visH*1.2;
+ aim.set(ptr.x*visW/2,ptr.y*visH/2,1.6);lamp.position.lerp(aim,.12);
+ for(const o of moths){
+  o.prev.copy(o.m.position);
+  const a=t*o.w+o.ph;
+  o.p.set(o.cx+Math.sin(a)*o.ax,o.cy+Math.sin(a*2.1)*o.ay*.6,.6+Math.cos(a)*o.az);
+  o.p.lerp(lamp.position,.2+.08*Math.sin(a*3));       // moths drawn to the light
+  o.m.position.lerp(o.p,.06);
+  const v=o.m.position.clone().sub(o.prev);
+  o.m.rotation.z=lerp(o.m.rotation.z,Math.atan2(v.y,v.x)-Math.PI/2,.08);
+  o.m.rotation.x=-.5;
+  const f=Math.sin(t*o.fl+o.ph)*.9;o.r.rotation.y=f;o.l.rotation.y=-f;
+ }
+ dust.rotation.y=t*.02;dust.position.y=Math.sin(t*.2)*.2;
+ renderer.render(scene,cam);
+ requestAnimationFrame(frame);
+};
+requestAnimationFrame(frame);
+}else{canvas.remove()}
+}
+</script>
+<script src="js/studio.js"></script>
+</body>
+</html>

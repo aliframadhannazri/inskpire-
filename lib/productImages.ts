@@ -8,6 +8,8 @@ const BUNDLED: Record<string, ImageSourcePropType> = {
   '22222222-0000-0000-0000-000000000002': require('../assets/merch/journal.jpg'),
   '22222222-0000-0000-0000-000000000003': require('../assets/merch/pen.jpg'),
   '22222222-0000-0000-0000-000000000004': require('../assets/merch/pin.jpg'),
+  '22222222-0000-0000-0000-000000000005': require('../assets/merch/hoodie.jpg'),
+  '22222222-0000-0000-0000-000000000006': require('../assets/merch/mirror.jpg'),
 };
 
 export function productImage(p: Pick<Product, 'id' | 'image_url'>): ImageSourcePropType | null {
