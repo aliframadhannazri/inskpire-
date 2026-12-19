@@ -6,14 +6,16 @@ import { MOCK_ISSUE_ID } from './mockIssue';
 //     opening paragraphs follow the magazine, in the magazine's order. Each entry holds the article's
 //     opening as an `excerpt`; the full piece is in the print issue.
 //     • To show a full article, paste all its paragraphs and remove `excerpt: true`.
-//     • `saying` is the pantang larang itself. For Jendela Loka it lists the countries.
+//     • `saying` is the pantang larang itself.
+//     • Jendela Loka (the world section) was taken out of the app on Alif's request (2026-12-19);
+//       the app covers only the Malay, Chinese and Indian heritage stories.
 //     • `pages` is the article's length in the magazine (1 or 2); it sets the read time
 //       shown for excerpts.
 //     • To add a story, copy one { ... } block and give it a new id.
 
-export type Category = 'Malay heritage' | 'Chinese heritage' | 'Indian heritage' | 'Jendela Loka';
+export type Category = 'Malay heritage' | 'Chinese heritage' | 'Indian heritage';
 
-export const CATEGORIES: Category[] = ['Malay heritage', 'Chinese heritage', 'Indian heritage', 'Jendela Loka'];
+export const CATEGORIES: Category[] = ['Malay heritage', 'Chinese heritage', 'Indian heritage'];
 
 export type Story = {
   id: string;
@@ -391,90 +393,6 @@ export const STORIES: Story[] = [
     excerpt: true,
     paragraphs: [
       "Pernahkah ibu bapa anda melarang anda memotong kuku pada waktu malam? Mungkin anda hanya duduk selesa di rumah, bersedia memotong kuku sebelum tidur, apabila tiba-tiba seseorang menjerit, “Jangan potong kuku waktu malam! Nanti bawa nasib malang!” Kedengaran biasa? Bagi sesetengah keluarga India, ini bukan sekadar amaran yang pelik. Ia merupakan kepercayaan tradisional yang diwarisi dari satu generasi ke generasi yang lain.",
-    ],
-  },
-  {
-    id: "jendela-nagoro",
-    issueId: MOCK_ISSUE_ID,
-    category: "Jendela Loka",
-    pages: 2,
-    saying: "Jepun · China",
-    title: "Nagoro: Kampung yang Lebih Banyak Patung dari Manusia",
-    dek: "Juga: Tujia, air mata sebelum melangkah ke alam perkahwinan.",
-    author: "Aisyah",
-    excerpt: true,
-    paragraphs: [
-      "Bayangkan anda berjalan di sebuah perkampungan yang kelihatan seperti dihuni ramai penduduk. Ada yang sedang menunggu bas, berkebun dan duduk di dalam bilik darjah. Namun, apabila diperhatikan dengan lebih dekat, tiada seorang pun daripada mereka bergerak atau bersuara. Itulah keunikan Nagoro, sebuah perkampungan terpencil yang terletak di Lembah Iya, Pulau Shikoku, Jepun.",
-    ],
-  },
-  {
-    id: "jendela-famadihana",
-    issueId: MOCK_ISSUE_ID,
-    category: "Jendela Loka",
-    pages: 2,
-    saying: "Madagascar · Jepun",
-    title: "Madagascar: Menari Bersama Si Mati – Kisah di Sebalik Famadihana",
-    dek: "Juga: Jepun, mengapa kepala tidak boleh menghala ke utara?",
-    author: "Jeron Raj",
-    excerpt: true,
-    paragraphs: [
-      "Bagi kebanyakan masyarakat, menyentuh jenazah yang sudah dikebumikan ialah perkara yang tidak terfikir untuk dilakukan. Tetapi di dataran tinggi tengah Madagascar, masyarakat Merina dan Betsileo melakukan sebaliknya melalui satu upacara yang dikenali sebagai famadihana, atau “pusingan tulang”.",
-    ],
-  },
-  {
-    id: "jendela-gerewol",
-    issueId: MOCK_ISSUE_ID,
-    category: "Jendela Loka",
-    pages: 2,
-    saying: "Niger · Indonesia",
-    title: "Niger: Lelaki Berhias, Wanita Memilih — Tradisi Gerewol",
-    dek: "Juga: Indonesia, ritual mistik sinden Jawa.",
-    author: "Aleeya",
-    excerpt: true,
-    paragraphs: [
-      "Bayangkan sebuah pertandingan kecantikan, tetapi pesertanya bukan wanita, sebaliknya lelaki! Inilah keunikan Festival Gerewol yang diamalkan oleh masyarakat Wodaabe di Niger, Afrika Barat.",
-    ],
-  },
-  {
-    id: "jendela-jambatan-akar",
-    issueId: MOCK_ISSUE_ID,
-    category: "Jendela Loka",
-    pages: 2,
-    saying: "India · Brazil",
-    title: "India: Jambatan yang Tumbuh daripada Akar Pokok",
-    dek: "Juga: Brazil, semut peluru dan ujian keberanian.",
-    author: "Nasrin",
-    excerpt: true,
-    paragraphs: [
-      "Pernahkah terfikir bahawa akar pokok mampu menjadi sebuah jambatan yang boleh dilalui manusia? Di Meghalaya, India, masyarakat Khasi memiliki keunikan luar biasa yang dikenali sebagai Living Root Bridges.",
-    ],
-  },
-  {
-    id: "jendela-12-anggur",
-    issueId: MOCK_ISSUE_ID,
-    category: "Jendela Loka",
-    pages: 2,
-    saying: "Sepanyol · Turkiye",
-    title: "Rahsia 12 Biji Anggur di Tengah Malam",
-    dek: "Juga: Turkiye, mengapa mata biru sentiasa mengawasi?",
-    author: "Fazira",
-    excerpt: true,
-    paragraphs: [
-      "Di Sepanyol, detik menjelang tahun baharu bukan sekadar disambut bunga api dan sorakan, malah turut diserikan dengan satu tradisi unik yang dikenali sebagai Las Doce Uvas de la Suerte atau 12 biji anggur bertuah.",
-    ],
-  },
-  {
-    id: "jendela-piring-bibir",
-    issueId: MOCK_ISSUE_ID,
-    category: "Jendela Loka",
-    pages: 2,
-    saying: "Ethiopia · China",
-    title: "Ethiopia: Demi Identiti dan Kecantikan – Kisah di Sebalik Piring Bibir",
-    dek: "Juga: Beauty in Chains, derita di sebalik kaki kecil wanita China.",
-    author: "Irdina",
-    excerpt: true,
-    paragraphs: [
-      "Di Ethiopia, khususnya dalam komuniti etnik Mursi di Lembah Omo, terdapat satu tradisi unik yang dikenali sebagai lip plate atau piring bibir. Amalan ini menjadi simbol identiti budaya dan kecantikan wanita Mursi.",
     ],
   },
 ];

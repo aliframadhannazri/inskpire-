@@ -12,7 +12,6 @@ const CATEGORY_COLOR: Record<string, string> = {
   'Malay heritage': colors.plum,
   'Chinese heritage': '#8A2F22',
   'Indian heritage': '#7A5A1C',
-  'Jendela Loka': colors.ink,
 };
 export const categoryColor = (c: string) => CATEGORY_COLOR[c] ?? colors.plum;
 

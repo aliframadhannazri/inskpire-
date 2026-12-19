@@ -3,6 +3,8 @@ import { Image, Text, useWindowDimensions } from 'react-native';
 import { Placeholder } from '@/components/ProductCard';
 import { Badge, Body, Card, ErrorText, Heading, Loading, Row, Screen, Title } from '@/components/ui';
 import { colors, fonts, maxWidth, space } from '@/constants/theme';
+import { useLang } from '@/lib/i18n';
+import { localize } from '@/lib/merch';
 import { rm } from '@/lib/money';
 import { productImage } from '@/lib/productImages';
 import { supabase } from '@/lib/supabase';
@@ -14,13 +16,15 @@ export default function ProductPage() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { width } = useWindowDimensions();
   const side = Math.min(width, maxWidth, 560) - space.xl * 2;
-  const { data: p, loading, error } = useQuery(
+  const { lang } = useLang();
+  const { data: raw, loading, error } = useQuery(
     async () => must<Product>(await supabase.from('products').select('*').eq('id', id).single()),
     [id],
   );
 
   if (loading) return <Loading />;
-  if (!p) return <Screen><ErrorText text={error ?? 'Product not found'} /></Screen>;
+  if (!raw) return <Screen><ErrorText text={error ?? 'Product not found'} /></Screen>;
+  const p = localize(raw, lang === 'en' ? 0 : 1);
 
   const soldOut = p.stock <= 0;
   const img = productImage(p);
@@ -34,7 +38,7 @@ export default function ProductPage() {
         <Placeholder label={p.kind === 'hardcopy' ? 'SIRAT' : 'MERCH'} />
       )}
       <Title>{p.name}</Title>
-      <Text style={{ fontSize: 20, fontFamily: fonts.sansMedium, color: colors.plum, marginBottom: 8 }}>{rm(p.price_cents)}</Text>
+      <Text style={{ fontSize: 20, fontFamily: fonts.sansMedium, color: colors.rose, marginBottom: 8 }}>{rm(p.price_cents)}</Text>
       <Row style={{ marginBottom: 8 }}>
         {soldOut ? <Badge label="Sold out" tone="bad" /> : <Badge label="Available" tone="good" />}
         {p.includes_digital && <Badge label="Includes online edition" tone="good" />}

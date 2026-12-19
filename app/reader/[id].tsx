@@ -1,9 +1,10 @@
 import { useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { FlatList, Image, ScrollView, Text, useWindowDimensions, View } from 'react-native';
-import { Empty, ErrorText, Loading } from '@/components/ui';
+import { UnlockCard } from '@/components/Unlock';
+import { Empty, ErrorText, Loading, Screen } from '@/components/ui';
 import { useAuth } from '@/lib/auth';
-import { loadPages } from '@/lib/issues';
+import { loadPages, ownedIssueIds } from '@/lib/issues';
 import { useQuery } from '@/lib/useQuery';
 
 /**
@@ -16,10 +17,20 @@ export default function Reader() {
   const { session } = useAuth();
   const { width, height } = useWindowDimensions();
   const [page, setPage] = useState(1);
-  const { data, loading, error } = useQuery(() => loadPages(id), [id]);
+  // Pages only load for someone who has unlocked the issue.
+  const { data, loading, error } = useQuery(async () => {
+    const owned = (await ownedIssueIds(session?.user.id)).has(id);
+    return owned ? await loadPages(id) : null;
+  }, [id, session?.user.id]);
 
   if (loading) return <Loading />;
   if (error) return <ErrorText text={error} />;
+  if (data === null)
+    return (
+      <Screen>
+        <UnlockCard />
+      </Screen>
+    );
   if (!data?.length) return <Empty text="No pages yet." />;
 
   const mark = session?.user.email ?? '';

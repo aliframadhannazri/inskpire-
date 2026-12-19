@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { Text, useWindowDimensions, View } from 'react-native';
 import { PageHead } from '@/components/editorial';
+import { MerchShowcase } from '@/components/MerchShowcase';
 import { ProductCard } from '@/components/ProductCard';
+import { localize, merchOrder } from '@/lib/merch';
 import { Chip, Empty, ErrorText, Loading, Row, Rule, Screen } from '@/components/ui';
 import { colors, fonts, maxWidth, space } from '@/constants/theme';
 import { useLang } from '@/lib/i18n';
@@ -17,7 +19,7 @@ const FILTERS = [
 
 export default function Shop() {
   const { width } = useWindowDimensions();
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const [filter, setFilter] = useState<(typeof FILTERS)[number]['key']>('all');
   const { data, loading, error } = useQuery(async () =>
     must<Product[]>(await supabase.from('products').select('*').eq('active', true).order('kind', { ascending: false }).order('created_at')),
@@ -26,7 +28,8 @@ export default function Shop() {
   if (loading) return <Loading />;
   const list = (data ?? [])
     .filter((p) => filter === 'all' || p.kind === filter)
-    .sort((a, b) => (a.kind === b.kind ? 0 : a.kind === 'merch' ? -1 : 1));
+    .sort((a, b) => (a.kind === b.kind ? merchOrder(a, b) : a.kind === 'merch' ? -1 : 1));
+  const merch = list.filter((p) => p.kind === 'merch').map((p) => localize(p, lang === 'en' ? 0 : 1));
   const cols = width >= 900 ? 4 : width >= 600 ? 3 : 2;
   const inner = Math.min(width, maxWidth) - space.xl * 2;
   const gap = space.lg;
@@ -48,6 +51,7 @@ export default function Shop() {
         ))}
       </Row>
       <ErrorText text={error} />
+      {merch.length > 0 && <MerchShowcase items={merch} width={inner} />}
       {list.length === 0 && <Empty text={t('Nothing here yet. Check back soon.', 'Belum ada lagi. Datang semula nanti.')} />}
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap }}>
         {list.map((p, i) => (

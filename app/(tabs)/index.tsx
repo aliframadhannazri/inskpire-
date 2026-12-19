@@ -1,17 +1,17 @@
 import { router } from 'expo-router';
-import { Image, Pressable, ScrollView, Text, useWindowDimensions, View } from 'react-native';
-import { PodcastCover, StoryCard } from '@/components/editorial';
+import { Pressable, ScrollView, Text, useWindowDimensions, View } from 'react-native';
+import { PodcastCover } from '@/components/editorial';
 import { ProductCard } from '@/components/ProductCard';
-import { ShortsStrip } from '@/components/shorts';
+import { openShort, ShortCard, ShortsStrip } from '@/components/shorts';
+import { UnlockCard } from '@/components/Unlock';
 import { AnonShareCard } from '@/components/AnonShare';
 import { Body, Button, Column, Gradient, ErrorText, Kicker, Loading, Rule, Screen, SectionHeader, Title } from '@/components/ui';
 import { colors, fonts, space } from '@/constants/theme';
-import { issueCover, MOCK_ISSUE_ID } from '@/lib/mockIssue';
 import { shortDate } from '@/lib/money';
 import { latestEpisode, SHOW } from '@/lib/podcast';
-import { SERIES } from '@/lib/shorts';
+import { SERIES, SHORTS } from '@/lib/shorts';
+import { merchOrder } from '@/lib/merch';
 import { useLang } from '@/lib/i18n';
-import { storiesFor } from '@/lib/stories';
 import { isConfigured, supabase } from '@/lib/supabase';
 import { themeHeadline, type Issue, type Product, type Theme } from '@/lib/types';
 import { must, useQuery } from '@/lib/useQuery';
@@ -45,21 +45,21 @@ export default function Home() {
     );
   if (loading) return <Loading />;
 
-  const issue = data?.issue;
-  const stories = storiesFor(issue?.id ?? MOCK_ISSUE_ID);
   const ep = latestEpisode();
-  const merch = (data?.products ?? []).filter((p) => p.kind === 'merch');
-  const cover = issue ? issueCover(issue) : null;
+  const merch = (data?.products ?? []).filter((p) => p.kind === 'merch').sort(merchOrder);
+  // Wayang Kulit reels first, then the other shorts.
+  const ordered = [...SHORTS.filter((x) => x.id.startsWith('reel-')), ...SHORTS.filter((x) => !x.id.startsWith('reel-'))];
+  const hero = ordered[0];
 
   return (
     <Screen wide>
-      {/* ── Hero ─────────────────────────────────────────── */}
+      {/* ── Hero: the Wayang Kulit shorts are the hook ──── */}
       <Gradient style={{ paddingVertical: wide ? 64 : 40 }}>
         <Column style={{ flexDirection: wide ? 'row' : 'column', gap: wide ? 48 : 28, alignItems: wide ? 'center' : 'stretch' }}>
           <View style={{ flex: wide ? 1 : undefined }}>
-            <Kicker color={colors.gold}>{t('Debut issue · SIRAT 01', 'Isu sulung · SIRAT 01')}</Kicker>
+            <Kicker color={colors.gold}>{t('SIRAT Shorts · Wayang Kulit', 'SIRAT Shorts · Wayang Kulit')}</Kicker>
             <Text style={{ fontFamily: fonts.display, fontSize: wide ? 52 : 38, lineHeight: wide ? 58 : 44, color: colors.parchment }}>
-              {t('Warisan, pantang larang & the stories we inherit.', 'Warisan, pantang larang & kisah yang kita warisi.')}
+              {t('The taboos we grew up with, told in shadow play.', 'Pantang larang yang kita warisi, dalam wayang kulit.')}
             </Text>
             <Text
               style={{
@@ -71,47 +71,30 @@ export default function Home() {
                 maxWidth: 480,
               }}>
               {t(
-                'INKSPIRE is an indie print magazine on Malaysian cultural heritage across Malay, Chinese and Indian homes. SIRAT is our first issue.',
-                'INKSPIRE ialah majalah cetak bebas tentang warisan budaya Malaysia dalam rumah Melayu, Cina dan India. SIRAT ialah isu pertama kami.',
+                'Short shadow-puppet stories with captions, from Malay, Chinese and Indian homes. Watch one, then decide: mistik atau logik?',
+                'Kisah wayang kulit pendek berkapsyen, dari rumah Melayu, Cina dan India. Tonton satu, kemudian putuskan: mistik atau logik?',
               )}
             </Text>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.sm, marginTop: space.xl }}>
-              <Button title={t('Read SIRAT', 'Baca SIRAT')} variant="gold" onPress={() => router.push('/read')} />
-              <Button title={t('Listen to Episod 1', 'Dengar Episod 1')} variant="light" onPress={() => router.push('/podcast')} />
+              <Button title={t('Watch the shorts', 'Tonton shorts')} variant="gold" onPress={() => openShort(hero.id)} />
+              <Button title={t('Unlock SIRAT 01', 'Buka SIRAT 01')} variant="light" onPress={() => router.push('/read')} />
             </View>
           </View>
-          {cover && (
-            <Pressable
-              onPress={() => issue && router.push(`/issue/${issue.id}`)}
-              accessibilityLabel={t('Open SIRAT 01', 'Buka SIRAT 01')}
-              style={{
-                alignSelf: 'center',
-                shadowColor: '#000',
-                shadowOpacity: 0.55,
-                shadowRadius: 24,
-                shadowOffset: { width: 0, height: 18 },
-                elevation: 12,
-              }}>
-              <Image source={cover} style={{ width: wide ? 280 : 220, height: (wide ? 280 : 220) / 0.7, borderRadius: 4 }} />
-            </Pressable>
-          )}
+          <View style={{ alignSelf: 'center' }}>
+            <ShortCard s={hero} width={wide ? 260 : 220} dark />
+          </View>
         </Column>
       </Gradient>
 
       <Column>
         <ErrorText text={error} />
 
-        {/* ── Featured stories ─────────────────────────── */}
-        <SectionHeader kicker={t('In SIRAT 01', 'Dalam SIRAT 01')} title={t('Pantang larang, explained', 'Pantang larang, dirungkai')} action={t(`All ${stories.length} stories`, `Semua ${stories.length} kisah`)} onAction={() => router.push('/read')} />
-        <View style={{ flexDirection: wide ? 'row' : 'column', gap: wide ? space.xl : 0 }}>
-          {stories.slice(0, 3).map((s) => (
-            <StoryCard key={s.id} s={s} style={wide ? { flex: 1 } : undefined} />
-          ))}
-        </View>
+        {/* ── All the shorts ───────────────────────────── */}
+        <SectionHeader kicker={SERIES.name} title={t('More taboos, in under a minute', 'Lagi pantang larang, bawah seminit')} action={t('All shorts', 'Semua shorts')} onAction={() => router.push('/shorts')} />
+        <ShortsStrip items={ordered.slice(1)} width={wide ? 190 : 150} />
 
-        {/* ── Shorts ───────────────────────────────────── */}
-        <SectionHeader kicker={SERIES.name} title={t('Watch in 20 seconds', 'Tonton dalam 20 saat')} action={t('All shorts', 'Semua shorts')} onAction={() => router.push('/shorts')} />
-        <ShortsStrip width={wide ? 190 : 150} />
+        {/* ── Paywall: the full stories cost RM19.90 ───── */}
+        <UnlockCard />
 
         {/* ── Podcast spotlight ────────────────────────── */}
         <SectionHeader kicker={t('New episode', 'Episod baharu')} title={t('On the podcast', 'Di podcast')} action="Podcast" onAction={() => router.push('/podcast')} />

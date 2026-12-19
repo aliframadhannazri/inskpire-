@@ -5,9 +5,13 @@ import { rm } from '@/lib/money';
 import { productImage } from '@/lib/productImages';
 import type { Product } from '@/lib/types';
 import { Badge } from './ui';
+import { useLang } from '@/lib/i18n';
+import { localize } from '@/lib/merch';
 
 /** Lookbook card: tall photo, issue-style number, serif name, price. */
-export function ProductCard({ p, width, index }: { p: Product; width: number; index?: number }) {
+export function ProductCard({ p: raw, width, index }: { p: Product; width: number; index?: number }) {
+  const { lang } = useLang();
+  const p = localize(raw, lang === 'en' ? 0 : 1);
   const img = productImage(p);
   const imgH = Math.round((width - 2) * 1.25);
   return (

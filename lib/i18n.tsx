@@ -72,7 +72,6 @@ export const CATEGORY_LABEL: Record<string, [string, string]> = {
   'Malay heritage': ['Malay heritage', 'Warisan Melayu'],
   'Chinese heritage': ['Chinese heritage', 'Warisan Cina'],
   'Indian heritage': ['Indian heritage', 'Warisan India'],
-  'Jendela Loka': ['Jendela Loka · the world', 'Jendela Loka'],
 };
 
 export function useCategoryLabel() {

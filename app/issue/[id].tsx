@@ -1,10 +1,11 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { Image, ScrollView, View } from 'react-native';
+import { Image, View } from 'react-native';
 import { Placeholder } from '@/components/ProductCard';
-import { Badge, Body, Button, Card, ErrorText, Heading, Loading, Screen, Title } from '@/components/ui';
+import { UnlockCard } from '@/components/Unlock';
+import { Badge, Body, Button, Card, ErrorText, Loading, Screen, Title } from '@/components/ui';
 import { useAuth } from '@/lib/auth';
-import { loadPages, ownedIssueIds } from '@/lib/issues';
-import { isMockIssue, issueCover } from '@/lib/mockIssue';
+import { ownedIssueIds } from '@/lib/issues';
+import { issueCover } from '@/lib/mockIssue';
 import { shortDate } from '@/lib/money';
 import { supabase } from '@/lib/supabase';
 import type { Issue } from '@/lib/types';
@@ -15,15 +16,14 @@ export default function IssuePage() {
   const { session } = useAuth();
   const { data, loading, error } = useQuery(async () => {
     const issue = must<Issue>(await supabase.from('issues').select('*').eq('id', id).single());
-    // Draft: the mock Issue 1 is free to read for everyone.
-    const owned = isMockIssue(id) || (await ownedIssueIds(session?.user.id)).has(id);
-    const preview = owned ? [] : (await loadPages(id)).slice(0, issue.preview_pages);
-    return { issue, owned, preview };
+    // No free pages: the full issue unlocks for RM19.90 (see components/Unlock.tsx).
+    const owned = (await ownedIssueIds(session?.user.id)).has(id);
+    return { issue, owned };
   }, [id, session?.user.id]);
 
   if (loading) return <Loading />;
   if (!data) return <Screen><ErrorText text={error ?? 'Issue not found'} /></Screen>;
-  const { issue, owned, preview } = data;
+  const { issue, owned } = data;
   const notYet = issue.digital_release_date && new Date(issue.digital_release_date) > new Date();
 
   return (
@@ -44,7 +44,7 @@ export default function IssuePage() {
       <View style={{ marginTop: 16 }}>
         {owned ? (
           <>
-            <Badge label={isMockIssue(issue.id) ? 'Free to read in this draft' : 'In your library'} tone="good" />
+            <Badge label="In your library" tone="good" />
             <Button title="Read now" onPress={() => router.push(`/reader/${issue.id}`)} style={{ marginTop: 10 }} />
           </>
         ) : notYet ? (
@@ -56,28 +56,10 @@ export default function IssuePage() {
             <Button title="Get the hardcopy" variant="secondary" onPress={() => router.push('/shop')} />
           </Card>
         ) : (
-          <Card>
-            <Body>The full online edition is coming soon. Enjoy the free preview below, or see the hardcopy in the Shop.</Body>
-            <Button title="See the hardcopy" variant="secondary" onPress={() => router.push('/shop')} />
-          </Card>
+          <UnlockCard showCover={false} />
         )}
       </View>
 
-      {!owned && preview.length > 0 && (
-        <>
-          <Heading>Free preview</Heading>
-          <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-            {preview.map((p) => (
-              <Image
-                key={p.page}
-                source={p.source}
-                style={{ width: 200, height: 286, marginRight: 10, backgroundColor: '#ddd' }}
-                resizeMode="cover"
-              />
-            ))}
-          </ScrollView>
-        </>
-      )}
     </Screen>
   );
 }

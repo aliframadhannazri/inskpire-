@@ -15,7 +15,7 @@ import {
 import { LinearGradient } from 'expo-linear-gradient';
 import { colors, fonts, gradients, maxWidth, radius, space } from '@/constants/theme';
 
-/** The website's #8B074A → plum → deep gradient (or another from constants/theme). */
+/** The website's burgundy gradient (or another from constants/theme). */
 export function Gradient({
   children,
   style,

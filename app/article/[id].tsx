@@ -1,11 +1,12 @@
-import { router, useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import { useMemo } from 'react';
 import { Text, View } from 'react-native';
 import { categoryColor, StoryCard } from '@/components/editorial';
 import { ReelPlayer } from '@/components/ReelPlayer';
+import { UnlockCard } from '@/components/Unlock';
 import { SHORTS } from '@/lib/shorts';
 import { AskStory, RateStory, RatingLine, StoryQuiz, VoicePlayer } from '@/components/reading';
-import { Button, Empty, Gradient, Kicker, PlaceholderNote, Rule, Screen, Tag } from '@/components/ui';
+import { Empty, Gradient, Kicker, PlaceholderNote, Screen, Tag } from '@/components/ui';
 import { colors, fonts, space } from '@/constants/theme';
 import { useNarrator } from '@/lib/narrator';
 import { useCategoryLabel, useLang } from '@/lib/i18n';
@@ -67,9 +68,9 @@ function ArticleBody({ s }: { s: Story }) {
       <AskStory prompts={extras.prompts} paragraphs={s.paragraphs} />
 
       <Gradient style={{ padding: space.xl, marginTop: space.xl, borderRadius: 16 }}>
-        <Kicker color={colors.gold}>{s.category === 'Jendela Loka' ? t('Around the world', 'Di serata dunia') : t('The pantang larang', 'Pantang larang')}</Kicker>
+        <Kicker color={colors.gold}>{t('The pantang larang', 'Pantang larang')}</Kicker>
         <Text style={{ fontFamily: fonts.displayItalic, fontSize: 22, lineHeight: 30, color: colors.parchment }}>
-          {s.category === 'Jendela Loka' ? s.saying : `“${s.saying}”`}
+          {`“${s.saying}”`}
         </Text>
       </Gradient>
 
@@ -93,23 +94,17 @@ function ArticleBody({ s }: { s: Story }) {
 
       {s.excerpt && (
         <Text style={{ fontFamily: fonts.sansMedium, fontSize: 14, color: colors.muted, marginTop: space.xl }}>
-          {t('This is the opening of the article. The full piece is in the SIRAT print issue.', 'Ini permulaan artikel. Artikel penuh ada dalam naskhah cetak SIRAT.')}
+          {t('This is the opening of the story. Unlock SIRAT 01 to read it in full.', 'Ini permulaan kisah. Buka SIRAT 01 untuk membacanya sepenuhnya.')}
         </Text>
       )}
+      <UnlockCard />
       <StoryQuiz storyId={s.id} questions={extras.quiz} />
       <RateStory key={mine[s.id] ? 'rated' : 'new'} storyId={s.id} summary={summaries[s.id]} mine={mine[s.id]} />
 
-      <Rule ornament />
-      <View style={{ alignItems: 'center' }}>
-        <Text style={{ fontFamily: fonts.displayItalic, fontSize: 16, color: colors.muted, textAlign: 'center' }}>
-          Read it in print, with photographs and the full feature.
-        </Text>
-        <Button title="Get the SIRAT hardcopy" variant="secondary" onPress={() => router.push('/shop')} style={{ marginTop: space.md }} />
-      </View>
 
       {next && (
         <View style={{ marginTop: space.xxl }}>
-          <Kicker>Read next</Kicker>
+          <Kicker>{t('Read next', 'Baca seterusnya')}</Kicker>
           <StoryCard s={next} />
         </View>
       )}
