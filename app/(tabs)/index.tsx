@@ -15,6 +15,7 @@ import { useLang } from '@/lib/i18n';
 import { isConfigured, supabase } from '@/lib/supabase';
 import { themeHeadline, type Issue, type Product, type Theme } from '@/lib/types';
 import { must, useQuery } from '@/lib/useQuery';
+import { OFFLINE_ISSUE, OFFLINE_PRODUCTS, orOffline } from '@/lib/offline';
 
 export default function Home() {
   const { width } = useWindowDimensions();
@@ -27,9 +28,9 @@ export default function Home() {
       supabase.from('submission_themes').select('*').eq('active', true).order('created_at', { ascending: false }).limit(1),
     ]);
     return {
-      issue: must<Issue[]>(issues)[0] ?? null,
-      products: must<Product[]>(products),
-      theme: must<Theme[]>(themes)[0] ?? null,
+      issue: await orOffline(async () => must<Issue[]>(issues)[0] ?? null, OFFLINE_ISSUE),
+      products: await orOffline(async () => must<Product[]>(products), OFFLINE_PRODUCTS),
+      theme: await orOffline(async () => must<Theme[]>(themes)[0] ?? null, null),
     };
   });
 

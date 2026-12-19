@@ -17,6 +17,7 @@ import { useLang } from '@/lib/i18n';
 import { supabase } from '@/lib/supabase';
 import type { Issue } from '@/lib/types';
 import { must, useQuery } from '@/lib/useQuery';
+import { OFFLINE_ISSUE, orOffline } from '@/lib/offline';
 
 export default function Read() {
   const { session } = useAuth();
@@ -25,10 +26,11 @@ export default function Read() {
   const { t } = useLang();
   const { summaries } = useRatings();
   const { data, loading, error } = useQuery(async () => {
-    const issues = must<Issue[]>(
-      await supabase.from('issues').select('*').eq('published', true).order('issue_number', { ascending: false }),
+    const issues = await orOffline(
+      async () => must<Issue[]>(await supabase.from('issues').select('*').eq('published', true).order('issue_number', { ascending: false })),
+      [OFFLINE_ISSUE],
     );
-    return { issues, owned: await ownedIssueIds(session?.user.id) };
+    return { issues, owned: await orOffline(() => ownedIssueIds(session?.user.id), new Set<string>()) };
   }, [session?.user.id]);
 
   if (loading) return <Loading />;

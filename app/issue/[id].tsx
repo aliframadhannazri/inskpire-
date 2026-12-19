@@ -10,14 +10,15 @@ import { shortDate } from '@/lib/money';
 import { supabase } from '@/lib/supabase';
 import type { Issue } from '@/lib/types';
 import { must, useQuery } from '@/lib/useQuery';
+import { OFFLINE_ISSUE, orOffline } from '@/lib/offline';
 
 export default function IssuePage() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { session } = useAuth();
   const { data, loading, error } = useQuery(async () => {
-    const issue = must<Issue>(await supabase.from('issues').select('*').eq('id', id).single());
+    const issue = await orOffline(async () => must<Issue>(await supabase.from('issues').select('*').eq('id', id).single()), OFFLINE_ISSUE);
     // No free pages: the full issue unlocks for RM19.90 (see components/Unlock.tsx).
-    const owned = (await ownedIssueIds(session?.user.id)).has(id);
+    const owned = await orOffline(async () => (await ownedIssueIds(session?.user.id)).has(id), false);
     return { issue, owned };
   }, [id, session?.user.id]);
 

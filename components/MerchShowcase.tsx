@@ -49,7 +49,7 @@ export function MerchShowcase({ items, width }: { items: Product[]; width: numbe
   return (
     <Gradient style={{ borderRadius: 16, paddingVertical: space.xl, marginBottom: space.xl, overflow: 'hidden' }}>
       <Kicker color={colors.gold} style={{ textAlign: 'center' }}>
-        {t('Drag to turn', 'Seret untuk pusing')}
+        {t('Drag to spin', 'Seret untuk pusing')}
       </Kicker>
       <View {...pan.panHandlers} style={{ height: cardH + 40, alignItems: 'center', justifyContent: 'center' }}>
         {items.map((it, i) => {

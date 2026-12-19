@@ -10,6 +10,7 @@ import { useLang } from '@/lib/i18n';
 import { supabase } from '@/lib/supabase';
 import type { Product } from '@/lib/types';
 import { must, useQuery } from '@/lib/useQuery';
+import { OFFLINE_PRODUCTS, orOffline } from '@/lib/offline';
 
 const FILTERS = [
   { key: 'all', label: ['All', 'Semua'] },
@@ -22,7 +23,7 @@ export default function Shop() {
   const { t, lang } = useLang();
   const [filter, setFilter] = useState<(typeof FILTERS)[number]['key']>('all');
   const { data, loading, error } = useQuery(async () =>
-    must<Product[]>(await supabase.from('products').select('*').eq('active', true).order('kind', { ascending: false }).order('created_at')),
+    orOffline(async () => must<Product[]>(await supabase.from('products').select('*').eq('active', true).order('kind', { ascending: false }).order('created_at')), OFFLINE_PRODUCTS),
   );
 
   if (loading) return <Loading />;

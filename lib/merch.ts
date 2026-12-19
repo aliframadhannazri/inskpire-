@@ -25,7 +25,7 @@ export const MERCH: MerchInfo[] = [
     name: ['SIRAT Hand Mirror', 'Cermin Tangan SIRAT'],
     description: [
       'Antique brass hand mirror adorned with the SIRAT moth.',
-      'Cermin tangan loyang antik berhias rama-rama SIRAT.',
+      'Cermin tangan tembaga antik yang dihiasi rama-rama SIRAT.',
     ],
     price_cents: 2990,
   },
@@ -43,7 +43,7 @@ export const MERCH: MerchInfo[] = [
     name: ['SIRAT Aromatherapy Candle', 'Lilin Aromaterapi SIRAT'],
     description: [
       'Warm aromatherapy scent crafted for late-night reading.',
-      'Haruman aromaterapi yang hangat, dicipta untuk bacaan lewat malam.',
+      'Haruman aromaterapi yang hangat untuk bacaan lewat malam.',
     ],
     price_cents: 1490,
   },
@@ -52,7 +52,7 @@ export const MERCH: MerchInfo[] = [
     name: ['Executive Pen', 'Eksekutif Pen'],
     description: [
       'Maroon and gold executive pen presented in a coffin-shaped case.',
-      'Pen eksekutif maroon dan emas dalam bekas berbentuk keranda.',
+      'Pen eksekutif maroon dan emas dalam kotak berbentuk keranda.',
     ],
     price_cents: 5990,
   },

@@ -10,6 +10,7 @@ import { productImage } from '@/lib/productImages';
 import { supabase } from '@/lib/supabase';
 import type { Product } from '@/lib/types';
 import { must, useQuery } from '@/lib/useQuery';
+import { OFFLINE_PRODUCTS, orOffline } from '@/lib/offline';
 
 // Draft version: the shop only shows items. Online ordering and payment are not part of this draft.
 export default function ProductPage() {
@@ -18,7 +19,11 @@ export default function ProductPage() {
   const side = Math.min(width, maxWidth, 560) - space.xl * 2;
   const { lang } = useLang();
   const { data: raw, loading, error } = useQuery(
-    async () => must<Product>(await supabase.from('products').select('*').eq('id', id).single()),
+    async () =>
+      orOffline(
+        async () => must<Product>(await supabase.from('products').select('*').eq('id', id).single()),
+        OFFLINE_PRODUCTS.find((x) => x.id === id) ?? (null as unknown as Product),
+      ),
     [id],
   );
 
