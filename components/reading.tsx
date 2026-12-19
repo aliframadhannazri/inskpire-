@@ -4,7 +4,7 @@ import { colors, fonts, space } from '@/constants/theme';
 import { SPEEDS, VOICE_STYLES, type VoiceStyle, useNarrator } from '@/lib/narrator';
 import { rateStory, REACTION_TAGS, saveQuizScore, type MyRating, type Summary, type Verdict } from '@/lib/ratings';
 import type { Prompt, QuizQuestion } from '@/lib/storyExtras';
-import { Button, Kicker } from './ui';
+import { Button, Gradient, Kicker } from './ui';
 
 const faint = 'rgba(246,241,231,0.62)';
 const goldLine = 'rgba(198,161,91,0.4)';
@@ -238,7 +238,7 @@ export function StoryQuiz({ storyId, questions }: { storyId: string; questions: 
         );
       })}
       {finished && (
-        <View style={{ marginTop: space.xl, backgroundColor: colors.plum, padding: space.xl, alignItems: 'center' }}>
+        <Gradient style={{ marginTop: space.xl, padding: space.xl, alignItems: 'center', borderRadius: 16 }}>
           <Text style={{ fontSize: 22, color: colors.gold }}>✦</Text>
           <Text style={{ fontFamily: fonts.display, fontSize: 24, color: colors.parchment, marginTop: 4 }}>
             {badge}: {score}/{questions.length}
@@ -251,7 +251,7 @@ export function StoryQuiz({ storyId, questions }: { storyId: string; questions: 
               Try again
             </Text>
           </Pressable>
-        </View>
+        </Gradient>
       )}
     </View>
   );

@@ -4,7 +4,7 @@ import { PodcastCover, StoryCard } from '@/components/editorial';
 import { ProductCard } from '@/components/ProductCard';
 import { ShortsStrip } from '@/components/shorts';
 import { AnonShareCard } from '@/components/AnonShare';
-import { Body, Button, Column, ErrorText, Kicker, Loading, Rule, Screen, SectionHeader, Title } from '@/components/ui';
+import { Body, Button, Column, Gradient, ErrorText, Kicker, Loading, Rule, Screen, SectionHeader, Title } from '@/components/ui';
 import { colors, fonts, space } from '@/constants/theme';
 import { issueCover, MOCK_ISSUE_ID } from '@/lib/mockIssue';
 import { shortDate } from '@/lib/money';
@@ -54,7 +54,7 @@ export default function Home() {
   return (
     <Screen wide>
       {/* ── Hero ─────────────────────────────────────────── */}
-      <View style={{ backgroundColor: colors.plum, paddingVertical: wide ? 56 : 36 }}>
+      <Gradient style={{ paddingVertical: wide ? 64 : 40 }}>
         <Column style={{ flexDirection: wide ? 'row' : 'column', gap: wide ? 48 : 28, alignItems: wide ? 'center' : 'stretch' }}>
           <View style={{ flex: wide ? 1 : undefined }}>
             <Kicker color={colors.gold}>{t('Debut issue · SIRAT 01', 'Isu sulung · SIRAT 01')}</Kicker>
@@ -83,18 +83,26 @@ export default function Home() {
           {cover && (
             <Pressable
               onPress={() => issue && router.push(`/issue/${issue.id}`)}
-              style={{ alignSelf: 'center', borderWidth: 1, borderColor: colors.gold, padding: 8 }}>
-              <Image source={cover} style={{ width: wide ? 260 : 200, height: (wide ? 260 : 200) / 0.7 }} />
+              accessibilityLabel={t('Open SIRAT 01', 'Buka SIRAT 01')}
+              style={{
+                alignSelf: 'center',
+                shadowColor: '#000',
+                shadowOpacity: 0.55,
+                shadowRadius: 24,
+                shadowOffset: { width: 0, height: 18 },
+                elevation: 12,
+              }}>
+              <Image source={cover} style={{ width: wide ? 280 : 220, height: (wide ? 280 : 220) / 0.7, borderRadius: 4 }} />
             </Pressable>
           )}
         </Column>
-      </View>
+      </Gradient>
 
       <Column>
         <ErrorText text={error} />
 
         {/* ── Featured stories ─────────────────────────── */}
-        <SectionHeader kicker={t('In SIRAT 01', 'Dalam SIRAT 01')} title={t('Pantang larang, explained', 'Pantang larang, dirungkai')} action={t('All 30 stories', 'Semua 30 kisah')} onAction={() => router.push('/read')} />
+        <SectionHeader kicker={t('In SIRAT 01', 'Dalam SIRAT 01')} title={t('Pantang larang, explained', 'Pantang larang, dirungkai')} action={t(`All ${stories.length} stories`, `Semua ${stories.length} kisah`)} onAction={() => router.push('/read')} />
         <View style={{ flexDirection: wide ? 'row' : 'column', gap: wide ? space.xl : 0 }}>
           {stories.slice(0, 3).map((s) => (
             <StoryCard key={s.id} s={s} style={wide ? { flex: 1 } : undefined} />
@@ -107,15 +115,16 @@ export default function Home() {
 
         {/* ── Podcast spotlight ────────────────────────── */}
         <SectionHeader kicker={t('New episode', 'Episod baharu')} title={t('On the podcast', 'Di podcast')} action="Podcast" onAction={() => router.push('/podcast')} />
-        <Pressable
-          onPress={() => router.push('/podcast')}
-          style={({ pressed }) => ({
-            backgroundColor: colors.ink,
-            padding: space.lg,
-            flexDirection: wide ? 'row' : 'column',
-            gap: space.xl,
-            opacity: pressed ? 0.9 : 1,
-          })}>
+        <Pressable onPress={() => router.push('/podcast')} style={({ pressed }) => ({ opacity: pressed ? 0.9 : 1 })}>
+          <Gradient
+            style={{
+              padding: space.lg,
+              flexDirection: wide ? 'row' : 'column',
+              gap: space.xl,
+              borderRadius: 16,
+              borderWidth: 1.5,
+              borderColor: 'rgba(198,161,91,0.4)',
+            }}>
           <View style={{ alignSelf: wide ? 'auto' : 'center' }}>
             <PodcastCover ep={ep} size={wide ? 180 : 200} />
           </View>
@@ -134,6 +143,7 @@ export default function Home() {
               </Text>
             </View>
           </View>
+          </Gradient>
         </Pressable>
 
         {/* ── Merch strip ──────────────────────────────── */}

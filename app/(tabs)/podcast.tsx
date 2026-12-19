@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { Text, useWindowDimensions, View } from 'react-native';
 import { Chapters, PlatformLinks, PodcastCover, PodcastPlayer } from '@/components/editorial';
-import { Button, Column, Kicker, PlaceholderNote, Screen, SectionHeader } from '@/components/ui';
+import { Button, Column, Gradient, Kicker, PlaceholderNote, Screen, SectionHeader } from '@/components/ui';
 import { colors, fonts, space } from '@/constants/theme';
 import { latestEpisode, pastEpisodes, SHOW, upcomingEpisodes, type Episode } from '@/lib/podcast';
 import { shortDate } from '@/lib/money';
@@ -17,11 +17,11 @@ export default function Podcast() {
   return (
     <Screen wide>
       {/* ── Hero episode ────────────────────────────── */}
-      <View style={{ backgroundColor: colors.plum, paddingVertical: wide ? 48 : 32 }}>
+      <Gradient style={{ paddingVertical: wide ? 48 : 32 }}>
         <Column>
         <Kicker color={colors.gold}>{SHOW.name}</Kicker>
         <View style={{ flexDirection: wide ? 'row' : 'column', gap: wide ? 40 : 24, marginTop: space.sm }}>
-          <View style={{ alignSelf: wide ? 'flex-start' : 'center', borderWidth: 1, borderColor: colors.gold, padding: 6 }}>
+          <View style={{ alignSelf: wide ? 'flex-start' : 'center', shadowColor: '#000', shadowOpacity: 0.5, shadowRadius: 20, shadowOffset: { width: 0, height: 14 }, elevation: 10 }}>
             <PodcastCover ep={ep} size={wide ? 240 : 220} />
           </View>
           <View style={{ flex: wide ? 1 : undefined }}>
@@ -47,7 +47,7 @@ export default function Podcast() {
           </View>
         </View>
         </Column>
-      </View>
+      </Gradient>
 
       <Column>
         {/* ── Player ──────────────────────────────── */}
