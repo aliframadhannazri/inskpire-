@@ -55,6 +55,7 @@ export default function RootLayout() {
               contentStyle: { backgroundColor: colors.bg },
             }}>
             <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+            <Stack.Screen name="about" options={{ title: 'Inkspire' }} />
             <Stack.Screen name="sign-in" options={{ title: 'Sign in', presentation: 'modal' }} />
             <Stack.Screen name="product/[id]" options={{ title: '' }} />
             <Stack.Screen name="issue/[id]" options={{ title: '' }} />

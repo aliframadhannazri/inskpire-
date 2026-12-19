@@ -1,6 +1,8 @@
 import { SymbolView, type SymbolViewProps } from 'expo-symbols';
 import { Tabs } from 'expo-router';
-import { Text } from 'react-native';
+import { router } from 'expo-router';
+import { Image, Pressable, Text, View } from 'react-native';
+import { MARK } from '@/lib/brand';
 
 import { useClientOnlyValue } from '@/components/useClientOnlyValue';
 import { Gradient } from '@/components/ui';
@@ -24,6 +26,23 @@ function Masthead({ children }: { children: string }) {
   );
 }
 
+/** The Inkspire monogram on a parchment disc; opens About (logo, Visi and Misi). */
+function BrandMark() {
+  const { t } = useLang();
+  return (
+    <Pressable
+      onPress={() => router.push('/about')}
+      accessibilityRole="button"
+      accessibilityLabel={t('About Inkspire', 'Tentang Inkspire')}
+      hitSlop={6}
+      style={{ marginHorizontal: 12 }}>
+      <View style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: colors.parchment, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: colors.gold }}>
+        <Image source={MARK} style={{ width: 30, height: 29 }} resizeMode="contain" />
+      </View>
+    </Pressable>
+  );
+}
+
 export default function TabLayout() {
   const { t } = useLang();
   return (
@@ -40,6 +59,7 @@ export default function TabLayout() {
         headerTitle: ({ children }) => <Masthead>{children}</Masthead>,
         headerShown: useClientOnlyValue(false, true),
         headerRight: () => <LangToggle dark />,
+        headerLeft: () => <BrandMark />,
         sceneStyle: { backgroundColor: colors.bg },
       }}>
       <Tabs.Screen
