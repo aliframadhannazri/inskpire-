@@ -34,6 +34,8 @@ export const OFFLINE_PRODUCTS: Product[] = MERCH.map((m) => ({
 
 /** Runs a database load; if it fails or takes over `ms`, returns the built-in fallback instead. */
 export async function orOffline<T>(load: () => Promise<T>, fallback: T, ms = 3000): Promise<T> {
+  // The hosted web copy (opened from the QR code) can't reach the database: use the built-in data straight away.
+  if ((globalThis as { __INKSPIRE_OFFLINE__?: boolean }).__INKSPIRE_OFFLINE__) return fallback;
   let timer: ReturnType<typeof setTimeout> | undefined;
   const late = new Promise<T>((resolve) => {
     timer = setTimeout(() => resolve(fallback), ms);
