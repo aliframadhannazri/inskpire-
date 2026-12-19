@@ -2,8 +2,8 @@ import { MOCK_ISSUE_ID } from './mockIssue';
 
 // The SIRAT pantang larang articles, shown in Home and Read.
 //
-// ✏️  Source: the "ARTICLE MAGAZINE INKSPIRE" Drive folder (titles, writers and
-//     opening paragraphs are the writers' own words). Each entry holds the article's
+// ✏️  Source: the printed SIRAT Edisi 1 (Januari 2027). Titles, writers, culture groups and
+//     opening paragraphs follow the magazine, in the magazine's order. Each entry holds the article's
 //     opening as an `excerpt`; the full piece is in the print issue.
 //     • To show a full article, paste all its paragraphs and remove `excerpt: true`.
 //     • `saying` is the pantang larang itself. For Jendela Loka it lists the countries.
@@ -35,21 +35,6 @@ export type Story = {
 
 export const STORIES: Story[] = [
   {
-    id: "bersimpuh-atau-bersila",
-    issueId: MOCK_ISSUE_ID,
-    category: "Malay heritage",
-    pages: 1,
-    saying: "Duduk elok-elok sikit! Depan orang tua tu!",
-    title: "Bersimpuh atau Bersila: Adat Melayu, Agama atau Sekadar Persepsi?",
-    dek: "Sejak bila cara duduk jadi ukuran sama ada seseorang itu tahu adab atau tidak?",
-    author: "Intan Syafiqah",
-    pullQuote: "Kaki mungkin menunjukkan cara kita duduk, tetapi akhlak menunjukkan siapa diri kita.",
-    excerpt: true,
-    paragraphs: [
-      "“Eh, duduk elok-elok sikit! Depan orang tua tu!” Pernah kena tegur macam ni masa raya atau kenduri? Baru nak duduk selesa, tiba-tiba ada yang pandang semacam sebab kaki tak dilipat seperti yang diharapkan. Tapi sejak bila cara duduk jadi ukuran sama ada seseorang itu tahu adab atau tidak?",
-    ],
-  },
-  {
     id: "jangan-bersiul-dalam-rumah",
     issueId: MOCK_ISSUE_ID,
     category: "Malay heritage",
@@ -65,6 +50,36 @@ export const STORIES: Story[] = [
     ],
   },
   {
+    id: "bersimpuh-atau-bersila",
+    issueId: MOCK_ISSUE_ID,
+    category: "Malay heritage",
+    pages: 1,
+    saying: "Duduk elok-elok sikit! Depan orang tua tu!",
+    title: "Bersimpuh atau Bersila: Adat Melayu, Agama atau Sekadar Persepsi?",
+    dek: "Sejak bila cara duduk jadi ukuran sama ada seseorang itu tahu adab atau tidak?",
+    author: "Nur Intan Syafiqah",
+    pullQuote: "Kaki mungkin menunjukkan cara kita duduk, tetapi akhlak menunjukkan siapa diri kita.",
+    excerpt: true,
+    paragraphs: [
+      "“Eh, duduk elok-elok sikit! Depan orang tua tu!” Pernah kena tegur macam ni masa raya atau kenduri? Baru nak duduk selesa, tiba-tiba ada yang pandang semacam sebab kaki tak dilipat seperti yang diharapkan. Tapi sejak bila cara duduk jadi ukuran sama ada seseorang itu tahu adab atau tidak?",
+    ],
+  },
+  {
+    id: "jangan-duduk-atas-bantal",
+    issueId: MOCK_ISSUE_ID,
+    category: "Malay heritage",
+    pages: 1,
+    saying: "Jangan duduk atas bantal! Nanti tumbuh bisul!",
+    title: "Jangan Duduk Atas Bantal! Nanti Tumbuh Bisul!",
+    dek: "Di sebalik larangan kecil ini terdapat unsur didikan, kebersihan, kesopanan dan hubungan antara generasi.",
+    author: "Qintara Aisyah Muthia Adya",
+    excerpt: true,
+    paragraphs: [
+      "“Jangan duduk atas bantal! Nanti tumbuh bisul!” “Kenapa pula? Bukankah bantal itu lembut dan selesa?”",
+      "Ia kedengaran seperti satu amaran biasa yang sering diulang oleh ibu bapa atau nenek pada zaman kanak-kanak. Walaupun tanpa penjelasan terperinci, kepercayaan ini begitu terkenal sehingga masih diingati oleh generasi hari ini. Namun, pernahkah kita berfikir mengapa perbuatan semudah duduk di atas bantal dikaitkan dengan masalah kesihatan?",
+    ],
+  },
+  {
     id: "langkah-bendul",
     issueId: MOCK_ISSUE_ID,
     category: "Malay heritage",
@@ -72,12 +87,12 @@ export const STORIES: Story[] = [
     saying: "Adik tak boleh kahwin dulu sebelum kakak.",
     title: "Restu yang Terbelah: Membongkar Dilema Langkah Bendul Antara Tekanan Sosial dan Kebebasan Memilih",
     dek: "Warisan budaya, atau tekanan sosial yang membataskan kebebasan seseorang?",
-    author: "Nurul Fathya Mumtaz",
+    author: "Nurul Fathia Mumtaz",
     pullQuote: "Restu seharusnya menjadi jambatan yang menghubungkan kasih sayang, bukannya tembok yang memisahkan kebahagiaan adik-beradik.",
     excerpt: true,
     paragraphs: [
       "“Adik sudah bertemu jodoh, tetapi kakak masih menunggu. Sampai bila kebahagiaan perlu ditangguhkan demi menjaga adat?”",
-      "Pada zahirnya, perkahwinan merupakan lambang komitmen dan peristiwa gembira yang dirayakan bersama. Namun, dalam sesetengah budaya keluarga Melayu, terdapat satu amalan yang dikenali sebagai Langkah Bendul yang menjadikan keadaan lebih rumit.",
+      "Mengapa urutan perkahwinan begitu sensitif dalam sesetengah keluarga Melayu? Adakah Langkah Bendul sekadar warisan budaya atau sebenarnya menjadi tekanan sosial yang membataskan kebebasan seseorang?",
     ],
   },
   {
@@ -86,13 +101,28 @@ export const STORIES: Story[] = [
     category: "Malay heritage",
     pages: 1,
     saying: "Jangan sapu rumah malam-malam, nanti rezeki hilang!",
-    title: "Sapu Malam, Rezeki Lari?",
-    dek: "Sekadar pantang larang, atau ada kisah di sebaliknya?",
+    title: "Sapu Sampah di Waktu Malam, Rezeki Lari?",
+    dek: "Sekadar pantang larang atau ada kisah di sebaliknya?",
     author: "Norazurin",
     excerpt: true,
     paragraphs: [
       "“Sreeeek... sreeeek...” Bunyi penyapu memecah kesunyian malam. Tiba-tiba satu teguran kedengaran, “Jangan sapu rumah malam-malam, nanti rezeki hilang!”",
       "Pantang larang ini tidak asing dalam masyarakat Melayu. Namun, benarkah menyapu malam boleh menghilangkan rezeki?",
+    ],
+  },
+  {
+    id: "jangan-menyanyi-di-dapur",
+    issueId: MOCK_ISSUE_ID,
+    category: "Malay heritage",
+    pages: 2,
+    saying: "Jangan menyanyi di dapur, nanti berkahwin dengan lelaki tua.",
+    title: "Jangan Menyanyi di Dapur, Nanti Bersuami Tua!",
+    dek: "Mitos lama atau nasihat yang tersembunyi?",
+    author: "Nur Syahirah",
+    excerpt: true,
+    paragraphs: [
+      "Pernahkah anda menyanyi di dapur sambil membantu ibu memasak, lalu ditegur, “Jangan menyanyi di dapur, nanti berkahwin dengan lelaki tua”? Ungkapan ini mungkin kedengaran lucu, tetapi tidak asing bagi mereka yang membesar dengan pantang larang tradisional.",
+      "Persoalannya, mengapa menyanyi di dapur dikaitkan dengan soal jodoh? Adakah ia sekadar mitos atau sebenarnya menyimpan nasihat orang lama?",
     ],
   },
   {
@@ -110,36 +140,6 @@ export const STORIES: Story[] = [
     ],
   },
   {
-    id: "jangan-menyanyi-di-dapur",
-    issueId: MOCK_ISSUE_ID,
-    category: "Malay heritage",
-    pages: 2,
-    saying: "Jangan menyanyi di dapur, nanti berkahwin dengan lelaki tua.",
-    title: "Jangan Menyanyi di Dapur, Nanti Bersuami Tua!",
-    dek: "Mitos lama, atau nasihat yang tersembunyi?",
-    author: "Nur Syahirah",
-    excerpt: true,
-    paragraphs: [
-      "Pernahkah anda menyanyi di dapur sambil membantu ibu memasak, lalu ditegur, “Jangan menyanyi di dapur, nanti berkahwin dengan lelaki tua”? Ungkapan ini mungkin kedengaran lucu, tetapi tidak asing bagi mereka yang membesar dengan pantang larang tradisional.",
-      "Persoalannya, mengapa menyanyi di dapur dikaitkan dengan soal jodoh? Adakah ia sekadar mitos atau sebenarnya menyimpan nasihat orang lama?",
-    ],
-  },
-  {
-    id: "pantang-44-hari",
-    issueId: MOCK_ISSUE_ID,
-    category: "Malay heritage",
-    pages: 2,
-    saying: "Jangan makan sembarangan, nanti luka lambat sembuh!",
-    title: "Pantang 44 Hari: Salah Makan, Luka Lambat Sembuh?",
-    dek: "Telur, makanan laut, timun: perlukah semuanya dijauhkan selepas bersalin?",
-    author: "Wan Nur Aleeya",
-    pullQuote: "43 daripada 80 ibu Melayu mengelakkan kicap kerana bimbang luka lambat sembuh.",
-    excerpt: true,
-    paragraphs: [
-      "“Jangan makan sembarangan, nanti luka lambat sembuh!” Pernah dengar pesanan macam ni? Bagi ibu yang baru lepas bersalin, memilih lauk pun kadang-kadang boleh jadi pening kepala. Telur dikatakan buat luka gatal, makanan laut dianggap berbisa, timun pula disebut ‘sejuk’. Ada juga makanan yang dikhuatiri menyebabkan bentan. Tapi betulkah semua makanan ini perlu dijauhkan, atau ada khasiat yang sebenarnya membantu tubuh pulih?",
-    ],
-  },
-  {
     id: "bila-seks-jadi-tabu",
     issueId: MOCK_ISSUE_ID,
     category: "Malay heritage",
@@ -151,6 +151,21 @@ export const STORIES: Story[] = [
     excerpt: true,
     paragraphs: [
       "Nak tanya tentang seks, tapi malu kalau mak ayah salah faham? Bagi sesetengah remaja, persoalan tentang tubuh badan dan perubahan diri bukan mudah dibawa berbual di rumah. Akhirnya, telefon jadi tempat bertanya. Tapi kalau jawapan di internet tak semuanya betul, siapa sebenarnya patut membimbing mereka?",
+    ],
+  },
+  {
+    id: "pantang-44-hari",
+    issueId: MOCK_ISSUE_ID,
+    category: "Malay heritage",
+    pages: 2,
+    saying: "Jangan makan sembarangan, nanti luka lambat sembuh!",
+    title: "Pantang 44 Hari: Salah Makan, Luka Lambat Sembuh?",
+    dek: "Telur, makanan laut, timun: perlukah semuanya dijauhkan selepas bersalin?",
+    author: "Wan Nur Aleeya",
+    pullQuote: "43 daripada 80 ibu Melayu mengelak makan kicap kerana bimbang luka lambat sembuh.",
+    excerpt: true,
+    paragraphs: [
+      "“Jangan makan sembarangan, nanti luka lambat sembuh!” Pernah dengar pesanan macam ni? Bagi ibu yang baru lepas bersalin, memilih lauk pun kadang-kadang boleh jadi pening kepala. Telur dikatakan buat luka gatal, makanan laut dianggap berbisa, timun pula disebut ‘sejuk’. Ada juga makanan yang dikhuatiri menyebabkan bentan. Tapi betulkah semua makanan ini perlu dijauhkan, atau ada khasiat yang sebenarnya membantu tubuh pulih?",
     ],
   },
   {
@@ -235,7 +250,7 @@ export const STORIES: Story[] = [
     author: "Fazira Aleya",
     excerpt: true,
     paragraphs: [
-      "Di sebalik kelahiran seorang bayi, tersimpan tradisi lama yang meminta seorang ibu berehat selama sebulan, mengelakkan air sejuk dan ada kalanya dilarang mencuci rambut. Tetapi, sejauh mana pantang larang ini melindungi kesihatan ibu?",
+      "“Jangan mandi dahulu! Badan masih lemah. Nanti masuk angin!” Bagi sesetengah keluarga Cina, nasihat ini bukan sekadar pesanan biasa, tetapi sebahagian daripada warisan yang diperturunkan sejak turun-temurun. Amalan ini dikenali sebagai Zuo Yue Zi (坐月子), iaitu tradisi berpantang selepas bersalin yang lazimnya berlangsung selama 30 hari atau lebih.",
     ],
   },
   {
@@ -253,6 +268,20 @@ export const STORIES: Story[] = [
     ],
   },
   {
+    id: "terpijak-kaki-sentuh-kepala",
+    issueId: MOCK_ISSUE_ID,
+    category: "Indian heritage",
+    pages: 2,
+    saying: "Terpijak kaki? Sentuh, kemudian bawa tangan ke mata.",
+    title: "Terpijak Kaki, Sentuh Kepala: Apa Makna di Sebalik Adab Ini?",
+    dek: "Sesuatu yang kecil bagi satu masyarakat boleh membawa makna besar bagi masyarakat lain.",
+    author: "Muhammad Daniel Hawazim",
+    excerpt: true,
+    paragraphs: [
+      "Pernah tak anda duduk bersama rakan anda yang berbangsa India dan tanpa sengaja anda terpijak kaki mereka, dan anda meminta maaf. Namun, pernahkah anda melihat seseorang daripada bangsa India sendiri yang menyentuh kaki sebelum membawa tangannya ke bahagian mata atau kepala apabila terpijak kaki seseorang?",
+    ],
+  },
+  {
     id: "lipat-daun-pisang",
     issueId: MOCK_ISSUE_ID,
     category: "Indian heritage",
@@ -267,17 +296,17 @@ export const STORIES: Story[] = [
     ],
   },
   {
-    id: "terpijak-kaki-sentuh-kepala",
+    id: "jathagam",
     issueId: MOCK_ISSUE_ID,
     category: "Indian heritage",
     pages: 2,
-    saying: "Terpijak kaki? Sentuh, kemudian bawa tangan ke mata.",
-    title: "Terpijak Kaki, Sentuh Kepala: Apa Makna di Sebalik Adab Ini?",
-    dek: "Sesuatu yang kecil bagi satu masyarakat boleh membawa makna besar bagi masyarakat lain.",
-    author: "Muhammad Daniel Hawazim",
+    saying: "Jathagam mesti serasi sebelum berkahwin.",
+    title: "Cinta Melawan Tradisi? Apabila Jathagam Menentukan Pilihan Hati",
+    dek: "Apa yang terjadi jika pasangan yang saling mencintai tidak mendapat restu kerana carta kelahiran?",
+    author: "Muhammad Alif Ramadan",
     excerpt: true,
     paragraphs: [
-      "Pernah tak anda duduk bersama rakan anda yang berbangsa India dan tanpa sengaja anda terpijak kaki mereka? Perkara pertama yang mungkin anda lakukan ialah meminta maaf. Namun, pernahkah anda melihat seseorang daripada bangsa India sendiri yang menyentuh kaki sebelum membawa tangannya ke bahagian mata atau kepala apabila terpijak kaki seseorang?",
+      "Bayangkan dua orang yang telah lama menjalin hubungan, saling memahami, berhasrat untuk hidup bersama, membina keluarga serta merancang masa depan sebagai suami isteri. Namun, timbul satu persoalan yang mungkin tidak pernah mereka fikirkan sebelum ini. Adakah Jathagam mereka mempunyai keserasian?",
     ],
   },
   {
@@ -295,26 +324,12 @@ export const STORIES: Story[] = [
     ],
   },
   {
-    id: "jathagam",
-    issueId: MOCK_ISSUE_ID,
-    category: "Indian heritage",
-    pages: 2,
-    saying: "Jathagam mesti serasi sebelum berkahwin.",
-    title: "Cinta Melawan Tradisi? Apabila Jathagam Menentukan Pilihan Hati",
-    dek: "Apa yang terjadi jika pasangan yang saling mencintai tidak mendapat restu kerana carta kelahiran?",
-    author: "Muhammad Alif Ramadan",
-    excerpt: true,
-    paragraphs: [
-      "Bayangkan dua orang yang telah lama menjalin hubungan dan saling memahami. Mereka mempunyai hasrat untuk hidup bersama, membina keluarga serta merancang masa depan sebagai pasangan suami isteri. Namun, apabila perkara tersebut dibawa kepada pengetahuan keluarga, timbul satu persoalan yang mungkin tidak pernah mereka fikirkan sebelum ini. Adakah Jathagam mereka mempunyai keserasian?",
-    ],
-  },
-  {
     id: "benda-jatuh-petanda-buruk",
     issueId: MOCK_ISSUE_ID,
     category: "Indian heritage",
     pages: 1,
     saying: "Gambar jatuh, cermin pecah: petanda buruk.",
-    title: "Benda Jatuh, Petanda Buruk? Antara Kepercayaan dan Kenyataan dalam Masyarakat India",
+    title: "Bila Benda Jatuh, Adakah Sesuatu yang Buruk Bakal Berlaku?",
     dek: "Benarkah bingkai gambar yang terjatuh atau cermin yang pecah membawa alamat buruk?",
     author: "Pravin Paul",
     excerpt: true,
@@ -328,7 +343,7 @@ export const STORIES: Story[] = [
     category: "Indian heritage",
     pages: 2,
     saying: "Masa gerhana, ibu mengandung jangan keluar rumah.",
-    title: "Gerhana Datang, Ibu Mengandung Dikurung. Apa Sebenarnya di Sebalik Pantang Ini?",
+    title: "Saat Gerhana Berlaku, Ibu Mengandung Dilarang Keluar. Mengapa?",
     dek: "Legenda Rahu dan Ketu, dan apa kata sains.",
     author: "Sanjheev",
     excerpt: true,
@@ -351,6 +366,20 @@ export const STORIES: Story[] = [
     ],
   },
   {
+    id: "pantang-ibu-lepas-bersalin",
+    issueId: MOCK_ISSUE_ID,
+    category: "Indian heritage",
+    pages: 2,
+    saying: "Jangan pijak lantai sejuk, jangan makan buah “sejuk”, jangan keluar rumah.",
+    title: "Selepas Bersalin, Banyak Pantang Perlu Dijaga. Apa yang Sebenarnya Berlaku dalam Keluarga India?",
+    dek: "Pantang yang diterangkan akan diwarisi; pantang yang hanya diperintah mungkin ditinggalkan.",
+    author: "Jeron Raj",
+    excerpt: true,
+    paragraphs: [
+      "Bayangkan seorang ibu pada hari ketiga selepas bersalin. Badannya letih, tubuhnya masih sakit, dan bayinya baru belajar menyusu. Tetapi yang paling kuat bergema dalam kepalanya ialah senarai larangan yang diulang setiap hari: jangan berjalan di atas lantai sejuk, jangan makan buah yang “sejuk”, jangan keluar rumah, dan hanya boleh mandi dengan air suam yang dicampur daun neem.",
+    ],
+  },
+  {
     id: "potong-kuku-waktu-malam",
     issueId: MOCK_ISSUE_ID,
     category: "Indian heritage",
@@ -361,30 +390,16 @@ export const STORIES: Story[] = [
     author: "Zi Ting Ting",
     excerpt: true,
     paragraphs: [
-      "Pernahkah ibu bapa anda melarang anda memotong kuku pada waktu malam? Mungkin anda hanya duduk selesa di rumah, bersedia memotong kuku sebelum tidur, apabila tiba-tiba seseorang menjerit, “Jangan potong kuku waktu malam! Nanti bawa nasib malang!” Bagi sesetengah keluarga India, ini bukan sekadar amaran yang pelik.",
-    ],
-  },
-  {
-    id: "pantang-ibu-lepas-bersalin",
-    issueId: MOCK_ISSUE_ID,
-    category: "Indian heritage",
-    pages: 2,
-    saying: "Jangan pijak lantai sejuk, jangan makan buah “sejuk”, jangan keluar rumah.",
-    title: "Soalan yang Tak Berani Ditanya: Di Sebalik Pantang Ibu Lepas Bersalin dalam Keluarga India",
-    dek: "Pantang yang diterangkan akan diwarisi; pantang yang hanya diperintah mungkin ditinggalkan.",
-    author: "Jeron Raj",
-    excerpt: true,
-    paragraphs: [
-      "Bayangkan seorang ibu pada hari ketiga selepas bersalin. Badannya letih, tubuhnya masih sakit, dan bayinya baru belajar menyusu. Tetapi yang paling kuat bergema dalam kepalanya ialah senarai larangan yang diulang setiap hari: jangan berjalan di atas lantai sejuk, jangan makan buah yang “sejuk”, jangan keluar rumah, dan hanya boleh mandi dengan air suam yang dicampur daun neem.",
+      "Pernahkah ibu bapa anda melarang anda memotong kuku pada waktu malam? Mungkin anda hanya duduk selesa di rumah, bersedia memotong kuku sebelum tidur, apabila tiba-tiba seseorang menjerit, “Jangan potong kuku waktu malam! Nanti bawa nasib malang!” Kedengaran biasa? Bagi sesetengah keluarga India, ini bukan sekadar amaran yang pelik. Ia merupakan kepercayaan tradisional yang diwarisi dari satu generasi ke generasi yang lain.",
     ],
   },
   {
     id: "jendela-nagoro",
     issueId: MOCK_ISSUE_ID,
     category: "Jendela Loka",
-    pages: 1,
+    pages: 2,
     saying: "Jepun · China",
-    title: "Nagoro: Kampung yang Lebih Banyak Patung daripada Manusia",
+    title: "Nagoro: Kampung yang Lebih Banyak Patung dari Manusia",
     dek: "Juga: Tujia, air mata sebelum melangkah ke alam perkahwinan.",
     author: "Aisyah",
     excerpt: true,
@@ -398,40 +413,40 @@ export const STORIES: Story[] = [
     category: "Jendela Loka",
     pages: 2,
     saying: "Madagascar · Jepun",
-    title: "Madagascar: Menari Bersama Si Mati, Kisah di Sebalik Famadihana",
+    title: "Madagascar: Menari Bersama Si Mati – Kisah di Sebalik Famadihana",
     dek: "Juga: Jepun, mengapa kepala tidak boleh menghala ke utara?",
-    author: "Jeron",
+    author: "Jeron Raj",
     excerpt: true,
     paragraphs: [
       "Bagi kebanyakan masyarakat, menyentuh jenazah yang sudah dikebumikan ialah perkara yang tidak terfikir untuk dilakukan. Tetapi di dataran tinggi tengah Madagascar, masyarakat Merina dan Betsileo melakukan sebaliknya melalui satu upacara yang dikenali sebagai famadihana, atau “pusingan tulang”.",
     ],
   },
   {
-    id: "jendela-piring-bibir",
-    issueId: MOCK_ISSUE_ID,
-    category: "Jendela Loka",
-    pages: 1,
-    saying: "Ethiopia · China",
-    title: "Ethiopia: Demi Identiti dan Kecantikan, Kisah di Sebalik Piring Bibir",
-    dek: "Juga: Beauty in Chains, derita di sebalik kaki kecil wanita China.",
-    author: "Irdina",
-    excerpt: true,
-    paragraphs: [
-      "Di Ethiopia, khususnya dalam komuniti etnik Mursi di Lembah Omo, terdapat satu tradisi unik yang dikenali sebagai lip plate atau piring bibir. Amalan ini menjadi simbol identiti budaya dan kecantikan wanita Mursi.",
-    ],
-  },
-  {
     id: "jendela-gerewol",
     issueId: MOCK_ISSUE_ID,
     category: "Jendela Loka",
-    pages: 1,
+    pages: 2,
     saying: "Niger · Indonesia",
-    title: "Niger: Lelaki Berhias, Wanita Memilih, Tradisi Gerewol",
+    title: "Niger: Lelaki Berhias, Wanita Memilih — Tradisi Gerewol",
     dek: "Juga: Indonesia, ritual mistik sinden Jawa.",
     author: "Aleeya",
     excerpt: true,
     paragraphs: [
       "Bayangkan sebuah pertandingan kecantikan, tetapi pesertanya bukan wanita, sebaliknya lelaki! Inilah keunikan Festival Gerewol yang diamalkan oleh masyarakat Wodaabe di Niger, Afrika Barat.",
+    ],
+  },
+  {
+    id: "jendela-jambatan-akar",
+    issueId: MOCK_ISSUE_ID,
+    category: "Jendela Loka",
+    pages: 2,
+    saying: "India · Brazil",
+    title: "India: Jambatan yang Tumbuh daripada Akar Pokok",
+    dek: "Juga: Brazil, semut peluru dan ujian keberanian.",
+    author: "Nasrin",
+    excerpt: true,
+    paragraphs: [
+      "Pernahkah terfikir bahawa akar pokok mampu menjadi sebuah jambatan yang boleh dilalui manusia? Di Meghalaya, India, masyarakat Khasi memiliki keunikan luar biasa yang dikenali sebagai Living Root Bridges.",
     ],
   },
   {
@@ -449,17 +464,17 @@ export const STORIES: Story[] = [
     ],
   },
   {
-    id: "jendela-jambatan-akar",
+    id: "jendela-piring-bibir",
     issueId: MOCK_ISSUE_ID,
     category: "Jendela Loka",
     pages: 2,
-    saying: "India · Brazil",
-    title: "India: Jambatan yang Tumbuh daripada Akar Pokok",
-    dek: "Juga: Brazil, semut peluru dan ujian keberanian.",
-    author: "Nasrin",
+    saying: "Ethiopia · China",
+    title: "Ethiopia: Demi Identiti dan Kecantikan – Kisah di Sebalik Piring Bibir",
+    dek: "Juga: Beauty in Chains, derita di sebalik kaki kecil wanita China.",
+    author: "Irdina",
     excerpt: true,
     paragraphs: [
-      "Pernahkah terfikir bahawa akar pokok mampu menjadi sebuah jambatan yang boleh dilalui manusia? Di Meghalaya, India, masyarakat Khasi memiliki keunikan luar biasa yang dikenali sebagai Living Root Bridges.",
+      "Di Ethiopia, khususnya dalam komuniti etnik Mursi di Lembah Omo, terdapat satu tradisi unik yang dikenali sebagai lip plate atau piring bibir. Amalan ini menjadi simbol identiti budaya dan kecantikan wanita Mursi.",
     ],
   },
 ];

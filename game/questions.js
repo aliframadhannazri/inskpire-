@@ -14,7 +14,7 @@ window.PANTANG = [
     pantang: 'Jangan sapu rumah malam-malam, nanti rezeki lari!',
     jawapan: ['logik'],
     sebalik: 'Dahulu rumah hanya diterangi pelita. Dalam cahaya malap, syiling dan barang berharga mudah tersapu bersama sampah.',
-    artikel: 'Sapu Malam, Rezeki Lari?', penulis: 'Norazurin',
+    artikel: 'Sapu Sampah di Waktu Malam, Rezeki Lari?', penulis: 'Norazurin',
   },
   {
     budaya: 'Melayu', kategori: 'Kepercayaan dan Budaya',
@@ -42,7 +42,7 @@ window.PANTANG = [
     pantang: 'Duduk elok-elok! Bersimpuh depan orang tua.',
     jawapan: ['adab'],
     sebalik: 'Surah Luqman ayat 18 dan 19 mengajar rendah hati, bukan cara duduk tertentu. Bersimpuh dan bersila ialah cara budaya Melayu menunjukkan hormat.',
-    artikel: 'Bersimpuh atau Bersila: Adat Melayu, Agama atau Sekadar Persepsi?', penulis: 'Intan Syafiqah',
+    artikel: 'Bersimpuh atau Bersila: Adat Melayu, Agama atau Sekadar Persepsi?', penulis: 'Nur Intan Syafiqah',
   },
   {
     budaya: 'Melayu', kategori: 'Kesihatan dan Keselamatan',
@@ -56,7 +56,7 @@ window.PANTANG = [
     pantang: 'Adik nak kahwin dulu? Kena beri hadiah pelangkah kepada kakak.',
     jawapan: ['adab'],
     sebalik: 'Langkah Bendul ialah adat keluarga. Hadiah pelangkah sepatutnya tanda penghargaan, bukan alat untuk memaksa atau membeli persetujuan.',
-    artikel: 'Restu yang Terbelah: Membongkar Dilema Langkah Bendul', penulis: 'Nurul Fathya Mumtaz',
+    artikel: 'Restu yang Terbelah: Membongkar Dilema Langkah Bendul', penulis: 'Nurul Fathia Mumtaz',
   },
 
   // ── CINA ───────────────────────────────────────────────
@@ -72,7 +72,7 @@ window.PANTANG = [
     pantang: 'Jangan hadiahkan jam, itu petanda maut!',
     jawapan: ['mistik'],
     sebalik: '送钟 (beri jam) dan 送终 (penghujung hayat) disebut sama: sòng zhōng. Ada penerima membayar RM1 atau RM2 supaya jam dikira dibeli, bukan hadiah.',
-    artikel: 'Hadiah atau Petanda Maut? Pantang Larang Pemberian Jam Tangan', penulis: 'Nureen Balqis',
+    artikel: 'Hadiah atau Petanda Maut? Anatomi di Sebalik Pantang Larang Pemberian Jam Tangan', penulis: 'Nureen Balqis',
   },
   {
     budaya: 'Cina', kategori: 'Keluarga dan Perhubungan',
@@ -86,7 +86,7 @@ window.PANTANG = [
     pantang: 'Tunggu orang tua angkat penyepit dulu, baru boleh makan.',
     jawapan: ['adab'],
     sebalik: 'Membiarkan warga tua mula makan dahulu ialah lambang hormat dalam budaya Cina. Yang penting ialah nilai hormat itu, bukan rasa takut ditegur.',
-    artikel: 'Mengapa Orang Lebih Tua Makan Dahulu dalam Hidangan Keluarga Cina?', penulis: 'Chen Jiawen',
+    artikel: 'Mengapa Orang yang Lebih Tua Makan Dahulu dalam Hidangan Keluarga Cina?', penulis: 'Chen Jiawen',
   },
   {
     budaya: 'Cina', kategori: 'Kesihatan dan Keselamatan',
@@ -130,14 +130,14 @@ window.PANTANG = [
     pantang: 'Gambar dewa terjatuh atau cermin pecah? Itu petanda buruk!',
     jawapan: ['mistik'],
     sebalik: 'Konsep Shagun (tuah) dan Ashagun (malang). Tiada bukti barang jatuh meramal nasib. Kita cenderung mengingati kejadian yang menyokong kepercayaan: bias pengesahan.',
-    artikel: 'Benda Jatuh, Petanda Buruk?', penulis: 'Pravin Paul',
+    artikel: 'Bila Benda Jatuh, Adakah Sesuatu yang Buruk Bakal Berlaku?', penulis: 'Pravin Paul',
   },
   {
     budaya: 'India', kategori: 'Kepercayaan dan Budaya',
     pantang: 'Masa gerhana, ibu mengandung tak boleh keluar atau pegang pisau.',
     jawapan: ['mistik'],
     sebalik: 'Berasal daripada legenda Rahu dan Ketu. NASA menjelaskan gerhana hanyalah bayang bulan, dan matahari tidak menjadi lebih berbahaya. Bibir sumbing berkait dengan faktor genetik dan persekitaran.',
-    artikel: 'Gerhana Datang, Ibu Mengandung Dikurung', penulis: 'Sanjheev',
+    artikel: 'Saat Gerhana Berlaku, Ibu Mengandung Dilarang Keluar. Mengapa?', penulis: 'Sanjheev',
   },
   {
     budaya: 'India', kategori: 'Kesihatan dan Keselamatan',
@@ -158,7 +158,7 @@ window.PANTANG = [
     pantang: 'Lepas bersalin, ibu mesti berehat. Biar keluarga jaga rumah dan bayi.',
     jawapan: ['logik'],
     sebalik: 'Rehat memberi ibu masa untuk pulih. Yang perlu diubah ialah budaya diam: ibu patut diberi ruang untuk bertanya "kenapa?".',
-    artikel: 'Soalan yang Tak Berani Ditanya: Di Sebalik Pantang Ibu Lepas Bersalin', penulis: 'Jeron Raj',
+    artikel: 'Selepas Bersalin, Banyak Pantang Perlu Dijaga. Apa yang Sebenarnya Berlaku dalam Keluarga India?', penulis: 'Jeron Raj',
   },
 ];
 
