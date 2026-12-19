@@ -5,7 +5,7 @@ import { colors, fonts, space } from '@/constants/theme';
 import { SHOW, toSeconds, youtubeId, type Episode } from '@/lib/podcast';
 import { readingMinutes, type Story } from '@/lib/stories';
 import { RatingLine } from './reading';
-import { Kicker, Tag } from './ui';
+import { Gradient, Kicker, Tag } from './ui';
 import { useCategoryLabel, useLang } from '@/lib/i18n';
 
 const CATEGORY_COLOR: Record<string, string> = {
@@ -73,19 +73,21 @@ export function PodcastCover({ ep, size = 160 }: { ep: Episode; size?: number })
   if (ep.cover) return <Image source={ep.cover} style={{ width: size, height: size }} />;
   const s = size / 160;
   return (
-    <View
+    <Gradient
       style={{
         width: size,
         height: size,
-        backgroundColor: colors.plum,
         padding: 10 * s,
         justifyContent: 'center',
+        borderRadius: 18 * s,
+        overflow: 'hidden',
       }}>
       <View
         style={{
           flex: 1,
           borderWidth: 1,
-          borderColor: colors.gold,
+          borderColor: 'rgba(198,161,91,0.45)',
+          borderRadius: 12 * s,
           alignItems: 'center',
           justifyContent: 'center',
           padding: 8 * s,
@@ -108,7 +110,7 @@ export function PodcastCover({ ep, size = 160 }: { ep: Episode; size?: number })
           {ep.status === 'upcoming' ? 'Coming soon' : ep.title}
         </Text>
       </View>
-    </View>
+    </Gradient>
   );
 }
 

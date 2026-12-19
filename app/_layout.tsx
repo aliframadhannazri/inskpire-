@@ -4,6 +4,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
 import 'react-native-reanimated';
 
+import { Gradient } from '@/components/ui';
 import { colors, fonts } from '@/constants/theme';
 import { AuthProvider } from '@/lib/auth';
 import { LangProvider } from '@/lib/i18n';
@@ -46,9 +47,10 @@ export default function RootLayout() {
       <ThemeProvider value={theme}>
           <Stack
             screenOptions={{
-              headerTintColor: colors.plum,
-              headerTitleStyle: { color: colors.ink, fontFamily: fonts.displaySemi },
-              headerStyle: { backgroundColor: colors.bg },
+              headerTintColor: colors.parchment,
+              headerTitleStyle: { color: colors.parchment, fontFamily: fonts.displaySemi },
+              headerBackground: () => <Gradient kind="header" horizontal style={{ flex: 1 }} />,
+              headerStyle: { backgroundColor: colors.rose },
               headerShadowVisible: false,
               contentStyle: { backgroundColor: colors.bg },
             }}>

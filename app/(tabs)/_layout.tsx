@@ -3,6 +3,7 @@ import { Tabs } from 'expo-router';
 import { Text } from 'react-native';
 
 import { useClientOnlyValue } from '@/components/useClientOnlyValue';
+import { Gradient } from '@/components/ui';
 import { colors, fonts } from '@/constants/theme';
 import { LangToggle, useLang } from '@/lib/i18n';
 
@@ -17,7 +18,7 @@ function icon(name: IconName) {
 /** Magazine-style masthead used as the header title. */
 function Masthead({ children }: { children: string }) {
   return (
-    <Text style={{ fontFamily: fonts.display, fontSize: 20, letterSpacing: 4, color: colors.plum }}>
+    <Text style={{ fontFamily: fonts.display, fontSize: 20, letterSpacing: 4, color: colors.parchment }}>
       {children === 'Home' || children === 'Utama' ? 'INKSPIRE' : children}
     </Text>
   );
@@ -28,16 +29,17 @@ export default function TabLayout() {
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: colors.plum,
+        tabBarActiveTintColor: colors.rose,
         tabBarInactiveTintColor: '#8C8276',
         tabBarStyle: { backgroundColor: colors.bg, borderTopColor: colors.line, borderTopWidth: 1 },
         tabBarLabelStyle: { fontFamily: fonts.sansSemi, fontSize: 10, letterSpacing: 0.3, textTransform: 'uppercase' },
-        headerStyle: { backgroundColor: colors.bg, borderBottomColor: colors.line, borderBottomWidth: 1 },
+        headerBackground: () => <Gradient kind="header" horizontal style={{ flex: 1 }} />,
+        headerStyle: { backgroundColor: colors.rose },
         headerShadowVisible: false,
         headerTitleAlign: 'center',
         headerTitle: ({ children }) => <Masthead>{children}</Masthead>,
         headerShown: useClientOnlyValue(false, true),
-        headerRight: () => <LangToggle />,
+        headerRight: () => <LangToggle dark />,
         sceneStyle: { backgroundColor: colors.bg },
       }}>
       <Tabs.Screen

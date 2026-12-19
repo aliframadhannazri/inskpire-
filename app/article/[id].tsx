@@ -5,7 +5,7 @@ import { categoryColor, StoryCard } from '@/components/editorial';
 import { ReelPlayer } from '@/components/ReelPlayer';
 import { SHORTS } from '@/lib/shorts';
 import { AskStory, RateStory, RatingLine, StoryQuiz, VoicePlayer } from '@/components/reading';
-import { Button, Empty, Kicker, PlaceholderNote, Rule, Screen, Tag } from '@/components/ui';
+import { Button, Empty, Gradient, Kicker, PlaceholderNote, Rule, Screen, Tag } from '@/components/ui';
 import { colors, fonts, space } from '@/constants/theme';
 import { useNarrator } from '@/lib/narrator';
 import { useCategoryLabel, useLang } from '@/lib/i18n';
@@ -66,12 +66,12 @@ function ArticleBody({ s }: { s: Story }) {
       <VoicePlayer narrator={narrator} />
       <AskStory prompts={extras.prompts} paragraphs={s.paragraphs} />
 
-      <View style={{ backgroundColor: colors.plum, padding: space.xl, marginTop: space.xl }}>
+      <Gradient style={{ padding: space.xl, marginTop: space.xl, borderRadius: 16 }}>
         <Kicker color={colors.gold}>{s.category === 'Jendela Loka' ? t('Around the world', 'Di serata dunia') : t('The pantang larang', 'Pantang larang')}</Kicker>
         <Text style={{ fontFamily: fonts.displayItalic, fontSize: 22, lineHeight: 30, color: colors.parchment }}>
           {s.category === 'Jendela Loka' ? s.saying : `“${s.saying}”`}
         </Text>
-      </View>
+      </Gradient>
 
       <Text style={[{ fontFamily: fonts.sans, fontSize: 18, lineHeight: 30, color: colors.ink, marginTop: space.xl }, reading === 0 && hl]}>
         <Text style={{ fontFamily: fonts.display, fontSize: 44, lineHeight: 30, color: colors.plum }}>{lead.slice(0, capLen)}</Text>

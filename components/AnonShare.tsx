@@ -1,6 +1,6 @@
 import * as WebBrowser from 'expo-web-browser';
 import { Text, View } from 'react-native';
-import { Button, Kicker } from '@/components/ui';
+import { Button, Gradient, Kicker } from '@/components/ui';
 import { colors, fonts, space } from '@/constants/theme';
 import { useLang } from '@/lib/i18n';
 
@@ -17,7 +17,7 @@ export function openAnonForm() {
 export function AnonShareCard() {
   const { t } = useLang();
   return (
-    <View style={{ backgroundColor: colors.plum, padding: space.xl, borderWidth: 1, borderColor: colors.gold, marginTop: space.xl }}>
+    <Gradient style={{ padding: space.xl, borderWidth: 1.5, borderColor: 'rgba(198,161,91,0.4)', borderRadius: 16, marginTop: space.xl }}>
       <Kicker color={colors.gold}>{t('Anonymous · No sign-in needed', 'Tanpa nama · Tak perlu log masuk')}</Kicker>
       <Text style={{ fontFamily: fonts.display, fontSize: 26, lineHeight: 32, color: colors.parchment }}>
         {t('Got a pantang larang story? Tell us, no name needed.', 'Ada kisah pantang larang? Ceritakan, tanpa nama.')}
@@ -29,6 +29,6 @@ export function AnonShareCard() {
         )}
       </Text>
       <Button title={t('Share my story anonymously ↗', 'Kongsi kisah saya tanpa nama ↗')} variant="gold" onPress={openAnonForm} style={{ marginTop: space.lg, alignSelf: 'flex-start' }} />
-    </View>
+    </Gradient>
   );
 }
