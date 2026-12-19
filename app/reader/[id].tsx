@@ -6,6 +6,7 @@ import { Empty, ErrorText, Loading, Screen } from '@/components/ui';
 import { useAuth } from '@/lib/auth';
 import { loadPages, ownedIssueIds } from '@/lib/issues';
 import { useQuery } from '@/lib/useQuery';
+import { orOffline } from '@/lib/offline';
 
 /**
  * In-app reader for a bought issue. Pages are short-lived signed links from a
@@ -19,7 +20,7 @@ export default function Reader() {
   const [page, setPage] = useState(1);
   // Pages only load for someone who has unlocked the issue.
   const { data, loading, error } = useQuery(async () => {
-    const owned = (await ownedIssueIds(session?.user.id)).has(id);
+    const owned = await orOffline(async () => (await ownedIssueIds(session?.user.id)).has(id), false);
     return owned ? await loadPages(id) : null;
   }, [id, session?.user.id]);
 

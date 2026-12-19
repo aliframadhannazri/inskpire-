@@ -1,6 +1,6 @@
 import { MERCH } from './merch';
 import { MOCK_ISSUE_ID } from './mockIssue';
-import type { Issue, Product } from './types';
+import type { Issue, Product, StoreSettings, Submission, Theme } from './types';
 
 // Built-in copy of the shop and issue, used when the database can't be reached
 // (no signal, or the web version hosted somewhere that blocks it). Live data wins whenever it loads.
@@ -31,6 +31,19 @@ export const OFFLINE_PRODUCTS: Product[] = MERCH.map((m) => ({
   featured: false,
   active: true,
 })) as unknown as Product[];
+
+export const OFFLINE_SUBMIT = {
+  theme: null as Theme | null,
+  settings: {
+    delivery_enabled: false,
+    delivery_fee_cents: 0,
+    pickup_enabled: false,
+    pickup_location: '',
+    submission_min_words: 100,
+    submission_max_words: 2000,
+  } as StoreSettings,
+  mine: [] as Submission[],
+};
 
 /** Runs a database load; if it fails or takes over `ms`, returns the built-in fallback instead. */
 export async function orOffline<T>(load: () => Promise<T>, fallback: T, ms = 3000): Promise<T> {

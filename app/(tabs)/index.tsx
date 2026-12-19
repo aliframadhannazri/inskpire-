@@ -21,18 +21,23 @@ export default function Home() {
   const { width } = useWindowDimensions();
   const wide = width >= 760;
   const { t } = useLang();
-  const { data, loading, error } = useQuery(async () => {
-    const [issues, products, themes] = await Promise.all([
-      supabase.from('issues').select('*').eq('published', true).order('issue_number', { ascending: false }).limit(1),
-      supabase.from('products').select('*').eq('active', true).order('created_at').limit(8),
-      supabase.from('submission_themes').select('*').eq('active', true).order('created_at', { ascending: false }).limit(1),
-    ]);
-    return {
-      issue: await orOffline(async () => must<Issue[]>(issues)[0] ?? null, OFFLINE_ISSUE),
-      products: await orOffline(async () => must<Product[]>(products), OFFLINE_PRODUCTS),
-      theme: await orOffline(async () => must<Theme[]>(themes)[0] ?? null, null),
-    };
-  });
+  const { data, loading, error } = useQuery(() =>
+    orOffline(
+      async () => {
+        const [issues, products, themes] = await Promise.all([
+          supabase.from('issues').select('*').eq('published', true).order('issue_number', { ascending: false }).limit(1),
+          supabase.from('products').select('*').eq('active', true).order('created_at').limit(8),
+          supabase.from('submission_themes').select('*').eq('active', true).order('created_at', { ascending: false }).limit(1),
+        ]);
+        return {
+          issue: must<Issue[]>(issues)[0] ?? null,
+          products: must<Product[]>(products),
+          theme: must<Theme[]>(themes)[0] ?? null,
+        };
+      },
+      { issue: OFFLINE_ISSUE, products: OFFLINE_PRODUCTS, theme: null as Theme | null },
+    ),
+  );
 
   if (!isConfigured)
     return (

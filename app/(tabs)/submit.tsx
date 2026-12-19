@@ -12,6 +12,7 @@ import { errorMessage, supabase } from '@/lib/supabase';
 import { SUBMISSION_STATUS_LABEL, themeHeadline, type StoreSettings, type Submission, type Theme } from '@/lib/types';
 import { extOf, pickImage, uploadAsset } from '@/lib/upload';
 import { must, useQuery } from '@/lib/useQuery';
+import { OFFLINE_SUBMIT, orOffline } from '@/lib/offline';
 
 const wordCount = (s: string) => (s.trim() ? s.trim().split(/\s+/).length : 0);
 
@@ -28,7 +29,7 @@ export default function Submit() {
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
 
-  const { data, loading, reload } = useQuery(async () => {
+  const { data, loading, reload } = useQuery(() => orOffline(async () => {
     const [themes, settings, mine] = await Promise.all([
       supabase.from('submission_themes').select('*').eq('active', true).order('created_at', { ascending: false }).limit(1),
       supabase.from('store_settings').select('*').single(),
@@ -41,7 +42,7 @@ export default function Submit() {
       settings: must<StoreSettings>(settings),
       mine: must<Submission[]>(mine),
     };
-  }, [session?.user.id]);
+  }, OFFLINE_SUBMIT), [session?.user.id]);
 
   if (loading) return <Loading />;
   const theme = data?.theme;
