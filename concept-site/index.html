@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Inkspire 3D concept site</title>
-<meta name="claude:search" content="A bilingual (Bahasa Malaysia and English) concept website for Inkspire and its printed magazine SIRAT, about Malaysian heritage and pantang larang. A 3D magazine floats among gold moths and opens as you scroll, followed by stories, merch with rotatable 3D models, a podcast and a link to an anonymous reader story form. Plum, parchment and gold editorial look, like a magazine launch landing page.">
+<meta name="claude:search" content="A bilingual (Bahasa Malaysia and English) concept website for Inkspire and its printed magazine SIRAT, about Malaysian heritage and pantang larang. A 3D magazine floats among gold moths and opens as you scroll, followed by stories, merch with real product photos, a podcast and a link to an anonymous reader story form. Plum, parchment and gold editorial look, like a magazine launch landing page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
 <style>
@@ -53,20 +53,6 @@ nav .links a{text-decoration:none;opacity:.85}nav .links a:hover{opacity:1;color
 .band{background:var(--bg);color:var(--fg);padding:clamp(64px,9vw,112px) 0}
 .band.dark{background:var(--grad);color:var(--parch)}
 .band:not(.dark){background:linear-gradient(180deg,light-dark(#fbeef3,#2a0f1d) 0%,var(--bg) 38%)}
-.studio{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
-.stage3d{position:relative;aspect-ratio:1/1;max-height:580px;margin-inline:auto;width:100%;border-radius:20px;background:radial-gradient(70% 70% at 50% 40%,var(--rose),#3d0822 55%,#1e0613 85%);border:1px solid #c6a15b44;overflow:hidden}
-#merch3d{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
-#merch3d:active{cursor:grabbing}
-.spin{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;align-items:center;gap:14px;font-size:14px;color:#e9dfcf;pointer-events:none}
-.spin button{pointer-events:auto;width:44px;height:44px;border-radius:50%;border:1.5px solid #c6a15b99;background:#24091acc;color:var(--parch);font-size:22px;cursor:pointer}
-.mpick{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
-.mpick button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #c6a15b88;background:none;color:var(--parch);font:500 15px Inter,sans-serif;cursor:pointer}
-.mpick button[aria-pressed=true]{background:var(--gold);color:var(--ink);border-color:var(--gold)}
-.mpick button:focus-visible,.spin button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.mpanel h3{font-size:clamp(26px,3vw,34px);color:var(--gold)}
-.mpanel p{color:#e2d5c0;max-width:46ch}
-.mpanel .note{font-size:13px;color:#b9a98f}
-@media(max-width:820px){.studio{grid-template-columns:1fr}}
 .sub{color:var(--soft);max-width:600px;margin:14px 0 36px;font-size:17px}
 .dark .sub{color:#cdb99a}
 .pages{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;scrollbar-color:var(--gold) transparent}
@@ -96,8 +82,8 @@ nav .links a{text-decoration:none;opacity:.85}nav .links a:hover{opacity:1;color
 .rlist button{border:1.5px solid var(--gold);background:var(--gold);color:var(--ink);border-radius:999px;font:600 13px Inter;padding:6px 12px;cursor:pointer}
 .rlist small{color:#cdb99a;font-size:12px;white-space:nowrap}
 @media(max-width:760px){.reels{grid-template-columns:1fr}.phone{max-width:320px;margin:0 auto}}
-.shop{perspective:900px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
-.item{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .25s ease;transform-style:preserve-3d}
+.shop{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;}
 .item img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
 .item div{padding:16px 18px 20px}.item h3{font:600 17px Inter,sans-serif}.item p{margin:4px 0 0;color:var(--soft);font-size:14px}
 .pod{display:grid;gap:clamp(28px,5vw,64px);grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start}
@@ -137,7 +123,7 @@ footer b{font-family:"Playfair Display",serif;color:var(--parch);letter-spacing:
  #issue .copy{background:color-mix(in srgb,var(--deep) 88%,transparent);padding:18px;border-radius:14px;margin-top:44svh}
  .hint{display:none}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.item{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -146,7 +132,7 @@ footer b{font-family:"Playfair Display",serif;color:var(--parch);letter-spacing:
 
 <header id="top"><div class="wrap"><nav>
  <a class="logo" href="#home">INKSPIRE</a>
- <div class="links"><a href="#issue" data-t="n1">Issue 01</a><a href="#stories" data-t="n2">Stories</a><a href="#shorts">Shorts</a><a href="#shop" data-t="n3">Shop</a><a href="#studio">3D</a><a href="#podcast">Podcast</a><a href="#submit" data-t="n4">Send a story</a></div>
+ <div class="links"><a href="#issue" data-t="n1">Issue 01</a><a href="#stories" data-t="n2">Stories</a><a href="#shorts">Shorts</a><a href="#shop" data-t="n3">Shop</a><a href="#podcast">Podcast</a><a href="#submit" data-t="n4">Send a story</a></div>
  <div class="lang" role="group" aria-label="Language / Bahasa"><button type="button" data-l="ms" lang="ms">BM</button><button type="button" data-l="en" lang="en">EN</button></div>
  <a class="btn gold buy" href="#shop" data-t="n5">Get the hardcopy</a>
 </nav></div></header>
@@ -191,28 +177,12 @@ footer b{font-family:"Playfair Display",serif;color:var(--parch);letter-spacing:
  </div>
 </div></section>
 
-<section class="band" id="shop" style="padding-top:0"><div class="wrap">
+<section class="band" id="shop"><div class="wrap">
  <h2 data-t="m0">Carry a piece of it home</h2>
  <p class="sub" data-t="m1">Merch made to sit beside the magazine. Online checkout is coming soon; for now, find us at the PROVATS'26 booth.</p>
  <div class="grid shop" id="shopGrid"></div>
 </div></section>
 
-<section class="band dark" id="studio"><div class="wrap">
- <div class="kicker" data-t="k0">Merch studio · 3D concept</div>
- <h2 style="margin-top:10px" data-t="k1">Turn it over in your hands</h2>
- <p class="sub" data-t="k2">Five pieces from the new Inkspire merch line, built in 3D. Drag to spin each one and look at it from every side.</p>
- <div class="studio">
-  <div class="stage3d"><canvas id="merch3d" aria-label="Rotatable 3D merch model" data-ta="k3"></canvas>
-   <div class="spin"><button id="spinL" aria-label="Rotate left" data-ta="k4">‹</button><span data-t="k5">Drag to rotate</span><button id="spinR" aria-label="Rotate right" data-ta="k6">›</button></div>
-  </div>
-  <div class="mpanel">
-   <div class="mpick" id="mpick" role="group" aria-label="Choose an item" data-ta="k7"></div>
-   <h3 id="mname"></h3>
-   <p id="mdesc"></p>
-   <p class="note" data-t="k8">Concept renders based on the Inkspire merch designs. Prices coming soon.</p>
-  </div>
- </div>
-</div></section>
 
 <section class="band dark" id="podcast"><div class="wrap pod">
  <div class="cover" data-ta="c0" aria-label="Podcast cover">
@@ -306,7 +276,7 @@ const MERCH=[
  {i:'m-pen',t:['Premium pen in coffin case','Pen premium dalam kotak keranda'],d:['Maroon and gold, resting in a coffin-shaped case','Maroon dan emas, dalam kotak berbentuk keranda']}];
 const CHAP=[['00:00','Welcome to INKSPIRE PRESENTS','Selamat datang ke INKSPIRE PRESENTS'],['02:30','What counts as pantang larang?','Apa itu pantang larang?'],['08:00','Jangan duduk atas bantal: Malay household rules','Jangan duduk atas bantal: peraturan rumah orang Melayu'],['15:00','No sweeping on Chinese New Year','Larangan menyapu pada Tahun Baru Cina'],['22:00','Nails, scissors and sunset in Indian homes','Kuku, gunting dan senja dalam rumah orang India'],['30:00','Whistling at night: mistik atau logik?','Bersiul waktu malam: mistik atau logik?'],['38:00','Your stories, and what we keep','Kisah anda, dan apa yang patut kita kekalkan']];
 const CAP=[['Cover','Kulit depan'],['Contents','Kandungan'],['Feature','Rencana'],['Feature','Rencana'],['Essay','Esei'],['Photo story','Kisah foto'],['Reader voices','Suara pembaca'],['Back cover','Kulit belakang']];
-const MS={k0:'Studio cenderamata · konsep 3D',k1:'Belek dari setiap sudut',k2:'Lima barangan daripada koleksi cenderamata baharu Inkspire, dibina dalam 3D. Seret untuk memusingkan setiap satu dan lihat dari semua sisi.',k3:'Model 3D cenderamata yang boleh dipusing',k4:'Pusing ke kiri',k5:'Seret untuk memusing',k6:'Pusing ke kanan',k7:'Pilih barangan',k8:'Lakaran konsep berdasarkan reka bentuk cenderamata Inkspire. Harga akan diumumkan.',n1:'Isu 01',n2:'Cerita',n3:'Kedai',n4:'Hantar kisah',n5:'Dapatkan naskhah',
+const MS={n1:'Isu 01',n2:'Cerita',n3:'Kedai',n4:'Hantar kisah',n5:'Dapatkan naskhah',
 h0:'SIRAT · Isu 01',h1:'Pantang larang zaman kecil kita, kini dalam cetakan.',h2:'SIRAT ialah majalah bercetak Inkspire tentang warisan budaya Malaysia: kepercayaan Melayu, Cina dan India yang diajar oleh orang tua kita, dan maksud sebenar di sebaliknya.',h3:'Lihat isi',h4:'Kongsi kisah anda',h5:'Gerakkan kursor anda: rama-rama mengikut cahaya.',h6:'Tatal untuk membuka majalah',
 i0:'Dalam Isu 01',i1:'Selak kesemua 8 halaman',p0:'Selak Isu 01',p1:'Naskhah bercetak ialah nadi Inkspire. Ahli juga boleh membaca setiap halaman dalam talian melalui aplikasi Inkspire.',p2:'Halaman sebelum',p3:'Halaman seterusnya',
 s0:'Tiga warisan, satu jendela: 31 kisah',s1:'Isu 01 bertanya dari mana datangnya pantang larang kita: Melayu, Cina dan India, serta Jendela Loka, tingkap ke adat di serata dunia. Ditulis oleh pasukan Inkspire.',v0:'SIRAT Shorts',v1:'Setiap kisah, dalam masa kurang seminit',v2:'Satu video pendek menegak untuk setiap kisah, untuk TikTok, Reels dan YouTube Shorts. Yang pertama sudah siap; selebihnya akan menyusul.',
@@ -338,12 +308,8 @@ const render=()=>{
  $('shopGrid').innerHTML=MERCH.map(m=>`<article class="item"><img src="img/${m.i}.jpg" alt="${pick(m.t,k)}" loading="lazy"><div><h3>${pick(m.t,k)}</h3><p>${pick(m.d,k)}</p><p><b>${k?MS.x1:'Price coming soon'}</b></p></div></article>`).join('');
  $('chapters').innerHTML=CHAP.map(c=>`<li><time>${c[0]}</time><span>${c[1+k]}</span></li>`).join('');
  $('strip').innerHTML=CAP.map((c,i)=>`<figure><img src="img/p${i+1}.jpg" alt="${k?'Isu 01, halaman':'Issue 01, page'} ${i+1}" loading="lazy"><figcaption>${k?'Halaman':'Page'} ${i+1} · ${c[k]}</figcaption></figure>`).join('');
- tilt();
 };
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const tilt=()=>{if(!reduce)document.querySelectorAll('.item').forEach(el=>{
- el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`rotateY(${x*14}deg) rotateX(${-y*14}deg) translateZ(10px)`});
- el.addEventListener('pointerleave',()=>el.style.transform='')})};
 try{const saved=localStorage.getItem('inkspire-lang');if(saved==='en'||saved==='ms')lang=saved}catch(e){}
 document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.l;try{localStorage.setItem('inkspire-lang',lang)}catch(e){}render()}));
 render();
@@ -448,6 +414,5 @@ requestAnimationFrame(frame);
 }else{canvas.remove()}
 }
 </script>
-<script src="js/studio.js"></script>
 </body>
 </html>

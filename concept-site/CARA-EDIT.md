@@ -5,7 +5,6 @@ Semua fail laman web ada dalam folder ini. All website files are in this folder.
 | Fail / File | Isi / What's inside |
 |---|---|
 | `index.html` | Seluruh laman: teks, kisah, merch, podcast, borang. The whole page. |
-| `js/studio.js` | Model 3D merch (hoodie, cermin, buku, lilin, pen). The 3D merch models. |
 | `img/` | Gambar halaman majalah dan merch. Magazine pages and merch photos. |
 | `shorts/` | Video pendek (Shorts). Short videos. |
 
@@ -18,10 +17,9 @@ Semua fail laman web ada dalam folder ini. All website files are in this folder.
    - Tukar kedua-duanya supaya BM dan EN sepadan. Change both so BM and EN match.
 3. Senarai lain dalam skrip / Other lists in the script:
    - `const STORIES=[...]` : 30 kisah (tajuk, penulis, pantang, ringkasan). Each `['English','Melayu']`.
-   - `const MERCH=[...]` : kad merch dan gambar.
+   - `const MERCH=[...]` : kad merch. Gambar produk ada dalam `img/m-*.jpg` (hoodie, mirror, journal, candle, pen); ganti fail dengan nama sama untuk tukar gambar. Product photos are `img/m-*.jpg`; replace a file with the same name to change it.
    - `const CHAP=[...]` : bab podcast.
-4. Merch 3D: buka `js/studio.js`, cari `const ITEMS=[` untuk tukar nama dan penerangan.
-5. Tekan **Commit changes**. Press **Commit changes**.
+4. Tekan **Commit changes**. Press **Commit changes**.
 
 Petua: jangan padam tanda `'` , `,` atau `` ` `` di sekeliling teks. Tip: keep the quotes and commas around the text, or the page stops working.
 

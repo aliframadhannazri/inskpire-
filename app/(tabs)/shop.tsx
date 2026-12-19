@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Text, useWindowDimensions, View } from 'react-native';
 import { PageHead } from '@/components/editorial';
-import { Merch3D } from '@/components/Merch3D';
 import { ProductCard } from '@/components/ProductCard';
 import { Chip, Empty, ErrorText, Loading, Row, Rule, Screen } from '@/components/ui';
 import { colors, fonts, maxWidth, space } from '@/constants/theme';
@@ -43,11 +42,6 @@ export default function Shop() {
           'Barangan kecil yang dibuat bersama SIRAT: untuk berjurnal, menulis di bawah cahaya lilin, dan membawa sedikit warisan bersama anda.',
         )}
       />
-      <Text style={{ fontFamily: fonts.sansSemi, fontSize: 11, letterSpacing: 1.6, color: colors.plum, textTransform: 'uppercase', marginBottom: space.sm }}>
-        {t('3D studio · drag to spin', 'Studio 3D · seret untuk pusing')}
-      </Text>
-      <Merch3D />
-      <View style={{ height: space.xl }} />
       <Row style={{ marginBottom: space.xl, flexWrap: 'wrap' }}>
         {FILTERS.map((f) => (
           <Chip key={f.key} label={t(f.label[0], f.label[1])} selected={filter === f.key} onPress={() => setFilter(f.key)} />
