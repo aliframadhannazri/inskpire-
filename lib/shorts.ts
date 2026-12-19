@@ -54,6 +54,7 @@ export const SHORTS: Short[] = [
     video: require('../assets/reels/reel-01-pillow-malay.mp4'),
     poster: require('../assets/reels/reel-01-pillow-malay.jpg'),
     duration: '0:19',
+    storyId: 'jangan-duduk-atas-bantal',
     links: { tiktok: '', instagram: '', youtube: '' }, // PLACEHOLDER: paste the links once posted
     placeholder: true,
   },

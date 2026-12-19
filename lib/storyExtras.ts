@@ -21,7 +21,7 @@ export const EXTRAS: Record<string, StoryExtras> = {
       {
         label: 'Summarise the logic behind this pantang larang',
         answer:
-          'Logik: the pillow is where we rest our heads, so sitting on it is a lack of adab. It also kept handmade kapok pillows clean and in shape, which saved the family money. The boil (bisul) was a warning sized for a child, not a real punishment.',
+          'Logik: the pillow is where we rest our heads, so sitting on it is a lack of adab. It is also about hygiene: a pillow used every day collects dirt and traces from the body, so keeping it off the floor and out from under people keeps it clean. The boil (bisul) was a warning sized for a child, not a real punishment.',
       },
       {
         label: 'Explain the cultural context',
@@ -44,7 +44,7 @@ export const EXTRAS: Record<string, StoryExtras> = {
         q: 'What do elders say will happen if you sit on a pillow?',
         options: ['You will have bad dreams', 'A boil (bisul) will grow', 'You will lose your luck', 'Your hair will turn white'],
         answer: 1,
-        why: '“Jangan duduk di atas bantal, nanti tumbuh bisul.” The boil is the classic warning.',
+        why: '“Jangan duduk atas bantal! Nanti tumbuh bisul!” The boil is the classic warning.',
       },
       {
         q: 'Which value sits at the heart of this rule?',
@@ -56,12 +56,12 @@ export const EXTRAS: Record<string, StoryExtras> = {
         q: 'What practical reason does the article give?',
         options: [
           'Pillows attract snakes',
-          'Handmade kapok pillows were hard to replace, so keeping them clean saved money',
+          'A pillow used every day collects dirt, so personal items need to be kept clean',
           'Sitting on pillows causes back pain',
           'Pillows were used as prayer mats',
         ],
         answer: 1,
-        why: 'Pillows were often handmade and stuffed with kapok. A rule that kept them clean and in shape saved effort and money.',
+        why: 'The article asks you to picture a pillow whose case is never changed: over time dirt and traces from the body build up on it. Keeping personal items clean matters.',
       },
     ],
   },
