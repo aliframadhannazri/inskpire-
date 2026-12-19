@@ -121,6 +121,9 @@ textarea{min-height:130px;resize:vertical}
 .vm article{background:var(--grad);color:var(--parch);border-radius:16px;padding:26px;border:1px solid #c6a15b55}
 .vm h3{font-size:30px;color:var(--gold);margin-bottom:10px;letter-spacing:.04em}.vm p{margin:0;color:#efe5d6}
 @media(max-width:820px){.about{grid-template-columns:1fr}.biglogo{max-width:240px}}
+.appqr{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.appqr img{width:100%;height:auto;border-radius:16px;border:6px solid var(--parch);box-shadow:0 20px 50px #0008}
+@media(max-width:820px){.appqr{grid-template-columns:1fr}.appqr img{max-width:220px}}
 form[hidden]{display:none}
 .anon{display:grid;gap:18px;align-content:start;padding:clamp(22px,4vw,36px);border-radius:16px;background:var(--grad);color:var(--parch);border:1.5px solid #c6a15b66}
 .anon h3{font-size:clamp(24px,3vw,32px);color:var(--gold)}
@@ -149,7 +152,7 @@ footer b{font-family:"Playfair Display",serif;color:var(--parch);letter-spacing:
 
 <header id="top"><div class="wrap"><nav>
  <a class="logo" href="#home"><img src="img/logo-mark.png" alt="" width="34" height="32">INKSPIRE</a>
- <div class="links"><a href="#shorts">Shorts</a><a href="#stories" data-t="n2">Stories</a><a href="#unlock" data-t="n1">Full issue</a><a href="#shop" data-t="n3">Shop</a><a href="#podcast">Podcast</a><a href="#about" data-t="n6">About</a><a href="#submit" data-t="n4">Send a story</a></div>
+ <div class="links"><a href="#shorts">Shorts</a><a href="#stories" data-t="n2">Stories</a><a href="#unlock" data-t="n1">Full issue</a><a href="#shop" data-t="n3">Shop</a><a href="#podcast">Podcast</a><a href="#app" data-t="n7">App</a><a href="#about" data-t="n6">About</a><a href="#submit" data-t="n4">Send a story</a></div>
  <div class="lang" role="group" aria-label="Language / Bahasa"><button type="button" data-l="ms" lang="ms">BM</button><button type="button" data-l="en" lang="en">EN</button></div>
  <a class="btn gold buy" href="#unlock" data-t="n5">Unlock · RM19.90</a>
 </nav></div></header>
@@ -168,7 +171,7 @@ footer b{font-family:"Playfair Display",serif;color:var(--parch);letter-spacing:
  <div>
   <div class="kicker" data-t="v0">SIRAT Shorts · Wayang kulit</div>
   <h2 style="margin-top:10px" data-t="v1">Every taboo, told in shadow play</h2>
-  <p class="sub" data-t="v2">Caption-only wayang kulit shorts, about a minute each. Turn the sound on for the music. New ones are on the way.</p>
+  <p class="sub" data-t="v2">Caption-only wayang kulit shorts, about a minute each. Turn the sound on for the music.</p>
   <ul class="rlist" id="rlist"></ul>
   <p class="note" id="rmore"></p>
  </div>
@@ -219,6 +222,16 @@ footer b{font-family:"Playfair Display",serif;color:var(--parch);letter-spacing:
   <p class="sub" style="margin-bottom:0" data-t="c3">The Inkspire team unpacks the pantang larang we heard at home, tests a few against logic, and asks what is worth keeping.</p>
   <ul class="chap" id="chapters"></ul>
   <p class="note" data-t="c4">Timestamps are placeholders until the episode is published.</p>
+ </div>
+</div></section>
+
+<section class="band dark" id="app"><div class="wrap appqr">
+ <img src="img/app-qr.png" alt="QR code to open the Inkspire app" width="900" height="900" data-ta="q4">
+ <div>
+  <div class="kicker" data-t="q0">Inkspire app</div>
+  <h2 style="margin-top:10px" data-t="q1">Take SIRAT with you</h2>
+  <p class="sub" data-t="q2">Scan with your phone camera to open the Inkspire app: the shorts, the stories and the shop, in your pocket.</p>
+  <div class="row"><a class="btn gold" href="https://claude.ai/artifact/6m9hPyhECehgdzcVEaxB9T" target="_blank" rel="noopener" data-t="q3">Open the app</a></div>
  </div>
 </div></section>
 
@@ -298,7 +311,7 @@ const STORIES=[
  {g:'i',h:3,w:'Zi Ting Ting',v:'i-potong-kuku',t:['The Hidden Meaning of Not Cutting Nails at Night','Makna Tersembunyi di Sebalik Tradisi Tidak Memotong Kuku pada Waktu Malam'],s:'“Jangan potong kuku waktu malam! Nanti bawa nasib malang!”',d:['How can a few nail clippings bring bad luck? A belief passed down through generations.','Bagaimana beberapa kuku kecil boleh membawa nasib malang? Kepercayaan yang diwarisi turun-temurun.']}];
 const GROUPS={m:['Malay heritage','Warisan Melayu'],c:['Chinese heritage','Warisan Cina'],i:['Indian heritage','Warisan India']};
 const THEMES=[['Manners','Adab dan Tingkah Laku'],['Family','Keluarga dan Perhubungan'],['Belief & culture','Kepercayaan dan Budaya'],['Health & safety','Kesihatan dan Keselamatan']];
-const READY=["m-bantal", "m-bersiul", "m-sapu-malam", "m-senja", "m-dapur", "m-bersimpuh", "m-langkah-bendul", "c-makan-dahulu", "m-pantang-44", "m-seks-tabu"]; // shorts that are ready: shorts/<id>.mp4 + .jpg
+const READY=["m-bantal", "m-bersiul", "m-sapu-malam", "m-senja", "m-dapur", "m-bersimpuh", "m-langkah-bendul", "c-angka-4", "c-cermin", "c-jam-tangan", "c-kematian", "c-makan-dahulu", "c-tangisan", "c-tanpa-mandi", "i-benda-jatuh", "i-daun-pisang", "i-gerhana", "i-jathagam", "i-mata-jahat", "i-pantang-bersalin", "i-potong-kuku", "i-terpijak-kaki", "i-warisan-tradisi", "m-pantang-44", "m-seks-tabu"]; // shorts that are ready: shorts/<id>.mp4 + .jpg
 const MERCH=[
  {i:'m-hoodie',p:'RM89.90',t:['SIRAT Jacket','Jacket SIRAT'],d:['Maroon zip jacket with the INKSPIRE emblem on the chest and the SIRAT moth on the back','Jaket zip maroon dengan lambang INKSPIRE di dada dan rama-rama SIRAT di belakang']},
  {i:'m-mirror',p:'RM29.90',t:['SIRAT Hand Mirror','Cermin Tangan SIRAT'],d:['Antique brass hand mirror adorned with the SIRAT moth','Cermin tangan tembaga antik yang dihiasi rama-rama SIRAT']},
@@ -306,10 +319,10 @@ const MERCH=[
  {i:'m-candle',p:'RM14.90',t:['SIRAT Aromatherapy Candle','Lilin Aromaterapi SIRAT'],d:['Warm aromatherapy scent crafted for late-night reading','Haruman aromaterapi yang hangat untuk bacaan lewat malam']},
  {i:'m-pen',p:'RM59.90',t:['Executive Pen','Eksekutif Pen'],d:['Maroon and gold executive pen presented in a coffin-shaped case','Pen eksekutif maroon dan emas dalam kotak berbentuk keranda']}];
 const CHAP=[['00:00','Welcome to INKSPIRE PRESENTS','Selamat datang ke INKSPIRE PRESENTS'],['02:30','What counts as pantang larang?','Apa itu pantang larang?'],['08:00','Jangan duduk atas bantal: Malay household rules','Jangan duduk atas bantal: peraturan rumah orang Melayu'],['15:00','No sweeping on Chinese New Year','Larangan menyapu pada Tahun Baru Cina'],['22:00','Nails, scissors and sunset in Indian homes','Kuku, gunting dan senja dalam rumah orang India'],['30:00','Whistling at night: mistik atau logik?','Bersiul waktu malam: mistik atau logik?'],['38:00','Your stories, and what we keep','Kisah anda, dan apa yang patut kita kekalkan']];
-const MS={m5:'Barangan seterusnya',m4:'Seret untuk pusing',m3:'Barangan sebelum',m2:'Paparan cenderamata berputar',a5:'Menghasilkan penerbitan majalah bercetak dan digital yang berkualiti dengan mengetengahkan isu secara terbuka dan beretika bagi meningkatkan kesedaran, mencabar stigma serta menggalakkan pemikiran kritis dalam masyarakat.',a3:'Menjadi sebuah syarikat penerbitan majalah yang berpengaruh dalam membuka perspektif masyarakat melalui penyampaian kandungan yang berani, kreatif dan bermakna.',a4:'Misi',a2:'Visi',a1:'Berani, kreatif, bermakna',a0:'Tentang Inkspire',n6:'Tentang',u9:'Kulit depan SIRAT Isu 01',u8:'Pembayaran akan dibuka tidak lama lagi. Laman konsep ini belum menerima bayaran.',u7:'Buka dengan RM19.90',u6:'Menyokong penulis pelajar di sebalik SIRAT',u5:'Baca di telefon atau komputer, bila-bila masa',u4:'25 kisah penuh daripada warisan Melayu, Cina dan India',u3:'Bayaran sekali · baca di web dan dalam aplikasi Inkspire',u2:'Setiap kisah dalam SIRAT 01, secara penuh: maksud setiap pantang larang, asal-usulnya, dan sama ada ia mistik atau logik.',u1:'Baca lagi: buka isu penuh',u0:'SIRAT 01 · Isu penuh',n1:'Isu penuh',n2:'Cerita',n3:'Kedai',n4:'Hantar kisah',n5:'Buka · RM19.90',
+const MS={m5:'Barangan seterusnya',m4:'Seret untuk pusing',m3:'Barangan sebelum',m2:'Paparan cenderamata berputar',a5:'Menghasilkan penerbitan majalah bercetak dan digital yang berkualiti dengan mengetengahkan isu secara terbuka dan beretika bagi meningkatkan kesedaran, mencabar stigma serta menggalakkan pemikiran kritis dalam masyarakat.',a3:'Menjadi sebuah syarikat penerbitan majalah yang berpengaruh dalam membuka perspektif masyarakat melalui penyampaian kandungan yang berani, kreatif dan bermakna.',a4:'Misi',a2:'Visi',a1:'Berani, kreatif, bermakna',a0:'Tentang Inkspire',q4:'Kod QR untuk membuka aplikasi Inkspire',q3:'Buka aplikasi',q2:'Imbas dengan kamera telefon untuk membuka aplikasi Inkspire: shorts, kisah dan kedai, dalam genggaman anda.',q1:'Bawa SIRAT bersama anda',q0:'Aplikasi Inkspire',n7:'Aplikasi',n6:'Tentang',u9:'Kulit depan SIRAT Isu 01',u8:'Pembayaran akan dibuka tidak lama lagi. Laman konsep ini belum menerima bayaran.',u7:'Buka dengan RM19.90',u6:'Menyokong penulis pelajar di sebalik SIRAT',u5:'Baca di telefon atau komputer, bila-bila masa',u4:'25 kisah penuh daripada warisan Melayu, Cina dan India',u3:'Bayaran sekali · baca di web dan dalam aplikasi Inkspire',u2:'Setiap kisah dalam SIRAT 01, secara penuh: maksud setiap pantang larang, asal-usulnya, dan sama ada ia mistik atau logik.',u1:'Baca lagi: buka isu penuh',u0:'SIRAT 01 · Isu penuh',n1:'Isu penuh',n2:'Cerita',n3:'Kedai',n4:'Hantar kisah',n5:'Buka · RM19.90',
 h0:'SIRAT Shorts · Wayang kulit',h1:'Mistik atau logik? Pantang larang zaman kecil kita, dalam wayang kulit.',h2:'Filem pendek wayang kulit, satu untuk setiap pantang larang yang diajar orang tua kita. Melayu, Cina dan India. Tonton dahulu, kemudian putuskan apa yang anda percaya.',h3:'▶ Tonton shorts',h4:'Kongsi kisah anda',h5:'Gerakkan kursor anda: rama-rama mengikut cahaya.',h6:'Tatal untuk menonton',
 i0:'Dalam Isu 01',i1:'Selak kesemua 8 halaman',p0:'Selak Isu 01',p1:'Naskhah bercetak ialah nadi Inkspire. Ahli juga boleh membaca setiap halaman dalam talian melalui aplikasi Inkspire.',p2:'Halaman sebelum',p3:'Halaman seterusnya',
-s0:'Tiga warisan, 25 kisah',s1:'Isu 01 bertanya dari mana datangnya pantang larang kita, dalam rumah Melayu, Cina dan India. Di sini anda dapat pantang larang di sebalik setiap kisah. Jawapannya ada dalam isu penuh.',v0:'SIRAT Shorts · Wayang kulit',v1:'Setiap pantang larang, dalam wayang kulit',v2:'Shorts wayang kulit berkapsyen, kira-kira seminit setiap satu. Hidupkan bunyi untuk mendengar muzik. Yang baharu akan menyusul.',
+s0:'Tiga warisan, 25 kisah',s1:'Isu 01 bertanya dari mana datangnya pantang larang kita, dalam rumah Melayu, Cina dan India. Di sini anda dapat pantang larang di sebalik setiap kisah. Jawapannya ada dalam isu penuh.',v0:'SIRAT Shorts · Wayang kulit',v1:'Setiap pantang larang, dalam wayang kulit',v2:'Shorts wayang kulit berkapsyen, kira-kira seminit setiap satu. Hidupkan bunyi untuk mendengar muzik.',
 m0:'Bawa pulang sebahagian daripadanya',m1:'Barangan yang dicipta untuk menemani majalah. Seret paparan untuk memusingkannya, atau ketik satu barangan. Pembelian dalam talian akan datang; buat masa ini, kunjungi gerai kami di PROVATS\'26.',
 c0:'Kulit podcast',c1:'Podcast · Episod 1',c2:'Karut, atau kebijaksanaan lama yang tersembunyi?',c3:'Pasukan Inkspire membongkar pantang larang yang kita dengar di rumah, menguji beberapa daripadanya dengan logik, dan bertanya apa yang patut dikekalkan.',c4:'Masa bab ialah contoh sehingga episod diterbitkan.',
 f0:'Pantang larang keluarga anda mungkin tersiar dalam Isu 02',f1:'Pembaca berkongsi pantang larang yang mereka dengar sejak kecil, tanpa nama. Editor kami membaca setiap kisah sebelum apa-apa dicetak.',f2:'Buka borang cerita Inkspire.',f3:'Pilih untuk berkongsi melalui suara atau sembang.',f4:'Jawab tiga soalan ringkas. Tidak perlu nama.',f5:'Kisah terpilih mungkin tersiar dalam Isu 02, tanpa nama.',f15:'Setiap budaya ada pantang larang, setiap individu ada cerita',f16:'Ceritakan pantang larang yang anda dengar sejak kecil tanpa mendedahkan nama. Pilih cara yang paling selesa.',f17:'Suara tanpa nama',f18:'Sembang tanpa nama',f19:'Kongsi kisah saya tanpa nama',f20:'Borang dibuka di tab baharu melalui Jotform, yang menerima jawapan anda untuk pasukan Inkspire. Tidak perlu nama atau log masuk.',
@@ -333,7 +346,7 @@ const render=()=>{
  $('storyGrid').innerHTML=STORIES.filter(s=>filt==='all'||s.g===filt).map(s=>`<article class="story"><div class="tag">${GROUPS[s.g][k]} · ${THEMES[s.h][k]}</div><q lang="ms">${s.s}</q><h3 lang="${k?'ms':'en'}">${pick(s.t,k)}</h3>${READY.includes(s.v)?`<button class="play" data-v="${s.v}">▶ ${k?'Tonton wayang kulit':'Watch the wayang kulit'}</button>`:''}<div class="by">${k?'oleh':'by'} ${s.w}</div><a class="lock" href="#unlock">🔒 ${k?'Baca kisah penuh':'Read the full story'}</a></article>`).join('');
  const ready=STORIES.filter(s=>READY.includes(s.v));
  $('rlist').innerHTML=ready.map((s,i)=>`<li><b>${String(i+1).padStart(2,'0')}</b><span lang="${k?'ms':'en'}">${pick(s.t,k)}<em>${GROUPS[s.g][k]} · ${s.w}</em></span><button data-v="${s.v}">▶ ${k?'Main':'Play'}</button></li>`).join('');
- $('rmore').textContent=k?`${STORIES.length-ready.length} lagi sedang dihasilkan.`:`${STORIES.length-ready.length} more on the way.`;
+ const left=STORIES.length-ready.length;$('rmore').textContent=left?(k?`${left} lagi sedang dihasilkan.`:`${left} more on the way.`):(k?`Kesemua ${ready.length} kisah, dalam wayang kulit.`:`All ${ready.length} stories, in shadow play.`);
  document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const v=$('reel');v.poster=`shorts/${b.dataset.v}.jpg`;if(!v.currentSrc.endsWith(b.dataset.v+'.mp4')){v.src=`shorts/${b.dataset.v}.mp4`}$('shorts').scrollIntoView({behavior:reduce?'auto':'smooth'});v.play().catch(()=>{})});
  $('shopGrid').innerHTML=MERCH.map(m=>`<article class="item"><img src="img/${m.i}.jpg" alt="${pick(m.t,k)}" loading="lazy"><div><h3>${pick(m.t,k)}</h3><p>${pick(m.d,k)}</p><p class="pr">${m.p}</p></div></article>`).join('');
  $('ring').innerHTML=MERCH.map((m,i)=>`<button type="button" class="panel" data-i="${i}" aria-label="${pick(m.t,k)}, ${m.p}"><img src="img/${m.i}.jpg" alt="" draggable="false"></button>`).join('');
