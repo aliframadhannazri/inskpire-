@@ -61,7 +61,7 @@ export default function Shop() {
       </View>
       <Rule ornament />
       <Text style={{ fontFamily: fonts.displayItalic, fontSize: 15, color: colors.muted, textAlign: 'center' }}>
-        {t('Online ordering is coming soon. For now, get yours from the Inkspire team.', 'Tempahan dalam talian akan datang. Buat masa ini, dapatkan daripada pasukan Inkspire.')}
+        {t('Tap an item to order it. Checkout is a demo for now: no real payment is taken.', 'Tekan satu barang untuk menempah. Pembayaran masih demo: tiada bayaran sebenar diambil.')}
       </Text>
     </Screen>
   );

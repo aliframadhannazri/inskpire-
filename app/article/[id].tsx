@@ -1,6 +1,6 @@
 import { useLocalSearchParams } from 'expo-router';
-import { useMemo } from 'react';
-import { Text, View } from 'react-native';
+import { useMemo, useState } from 'react';
+import { Image, Text, View } from 'react-native';
 import { categoryColor, StoryCard } from '@/components/editorial';
 import { ReelPlayer } from '@/components/ReelPlayer';
 import { UnlockCard } from '@/components/Unlock';
@@ -8,7 +8,9 @@ import { SHORTS } from '@/lib/shorts';
 import { AskStory, RateStory, RatingLine, StoryQuiz, VoicePlayer } from '@/components/reading';
 import { Empty, Gradient, Kicker, PlaceholderNote, Screen, Tag } from '@/components/ui';
 import { colors, fonts, space } from '@/constants/theme';
+import { useDemoUnlock } from '@/lib/demoUnlock';
 import { useNarrator } from '@/lib/narrator';
+import { PAGE_RATIO, storyPages } from '@/lib/siratPages';
 import { useCategoryLabel, useLang } from '@/lib/i18n';
 import { useRatings } from '@/lib/ratings';
 import { extrasFor } from '@/lib/storyExtras';
@@ -37,6 +39,8 @@ function ArticleBody({ s }: { s: Story }) {
   const { summaries, mine } = useRatings();
   const { t } = useLang();
   const catLabel = useCategoryLabel();
+  const { unlocked } = useDemoUnlock();
+  const printed = storyPages(s.id);
 
   const [lead, ...rest] = s.paragraphs;
   const mid = Math.ceil(rest.length / 2);
@@ -92,12 +96,18 @@ function ArticleBody({ s }: { s: Story }) {
         <Para key={`b${i}`} text={p} on={reading === mid + i + 1} />
       ))}
 
-      {s.excerpt && (
-        <Text style={{ fontFamily: fonts.sansMedium, fontSize: 14, color: colors.muted, marginTop: space.xl }}>
-          {t('This is the opening of the story. Unlock SIRAT 01 to read it in full.', 'Ini permulaan kisah. Buka SIRAT 01 untuk membacanya sepenuhnya.')}
-        </Text>
+      {unlocked && printed.length > 0 ? (
+        <PrintedPages pages={printed} title={t('The full story, as printed in SIRAT 01', 'Kisah penuh, seperti dalam cetakan SIRAT 01')} />
+      ) : (
+        <>
+          {s.excerpt && (
+            <Text style={{ fontFamily: fonts.sansMedium, fontSize: 14, color: colors.muted, marginTop: space.xl }}>
+              {t('This is the opening of the story. Unlock SIRAT 01 to read it in full.', 'Ini permulaan kisah. Buka SIRAT 01 untuk membacanya sepenuhnya.')}
+            </Text>
+          )}
+          <UnlockCard />
+        </>
       )}
-      <UnlockCard />
       <StoryQuiz storyId={s.id} questions={extras.quiz} />
       <RateStory key={mine[s.id] ? 'rated' : 'new'} storyId={s.id} summary={summaries[s.id]} mine={mine[s.id]} />
 
@@ -118,5 +128,25 @@ const hl = { backgroundColor: colors.goldSoft };
 function Para({ text, on }: { text: string; on?: boolean }) {
   return (
     <Text style={[{ fontFamily: fonts.sans, fontSize: 17, lineHeight: 29, color: colors.ink, marginTop: space.lg }, on && hl]}>{text}</Text>
+  );
+}
+
+/** The story's own pages from the printed magazine, shown once SIRAT 01 is unlocked. */
+function PrintedPages({ pages, title }: { pages: ReturnType<typeof storyPages>; title: string }) {
+  const [w, setW] = useState(0);
+  return (
+    <View style={{ marginTop: space.xl }} onLayout={(e) => setW(e.nativeEvent.layout.width)}>
+      <Kicker>{title}</Kicker>
+      {w > 0 &&
+        pages.map((p) => (
+          <Image
+            key={p.page}
+            source={p.source}
+            accessibilityLabel={`SIRAT 01, page ${p.page}`}
+            style={{ width: w, height: w / PAGE_RATIO, marginTop: space.md, borderRadius: 4, backgroundColor: colors.line }}
+            resizeMode="contain"
+          />
+        ))}
+    </View>
   );
 }

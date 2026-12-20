@@ -1,5 +1,6 @@
 import type { ImageSourcePropType } from 'react-native';
-import { isMockIssue, MOCK_PAGES } from './mockIssue';
+import { isMockIssue } from './mockIssue';
+import { SIRAT01_PAGES } from './siratPages';
 import { supabase } from './supabase';
 
 /** Signed links for the pages this reader may open (preview or all if owned). */
@@ -24,7 +25,7 @@ export async function loadPageUrls(issueId: string): Promise<{ page: number; url
 export async function loadPages(issueId: string): Promise<{ page: number; source: ImageSourcePropType }[]> {
   const uploaded = await loadPageUrls(issueId);
   if (uploaded.length) return uploaded.map((p) => ({ page: p.page, source: { uri: p.url } }));
-  if (isMockIssue(issueId)) return MOCK_PAGES.map((source, i) => ({ page: i + 1, source }));
+  if (isMockIssue(issueId)) return SIRAT01_PAGES;
   return [];
 }
 

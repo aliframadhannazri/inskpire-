@@ -4,6 +4,7 @@ import { Placeholder } from '@/components/ProductCard';
 import { UnlockCard } from '@/components/Unlock';
 import { Badge, Body, Button, Card, ErrorText, Loading, Screen, Title } from '@/components/ui';
 import { useAuth } from '@/lib/auth';
+import { demoOwns, useDemoUnlock } from '@/lib/demoUnlock';
 import { ownedIssueIds } from '@/lib/issues';
 import { issueCover } from '@/lib/mockIssue';
 import { shortDate } from '@/lib/money';
@@ -15,6 +16,7 @@ import { OFFLINE_ISSUE, orOffline } from '@/lib/offline';
 export default function IssuePage() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { session } = useAuth();
+  const { unlocked } = useDemoUnlock();
   const { data, loading, error } = useQuery(async () => {
     const issue = await orOffline(async () => must<Issue>(await supabase.from('issues').select('*').eq('id', id).single()), OFFLINE_ISSUE);
     // No free pages: the full issue unlocks for RM19.90 (see components/Unlock.tsx).
@@ -24,7 +26,8 @@ export default function IssuePage() {
 
   if (loading) return <Loading />;
   if (!data) return <Screen><ErrorText text={error ?? 'Issue not found'} /></Screen>;
-  const { issue, owned } = data;
+  const { issue } = data;
+  const owned = data.owned || demoOwns(unlocked, issue.id);
   const notYet = issue.digital_release_date && new Date(issue.digital_release_date) > new Date();
 
   return (

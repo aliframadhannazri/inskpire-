@@ -4,6 +4,7 @@ import { useVideoPlayer, VideoView } from 'expo-video';
 import { useEffect, useRef, useState } from 'react';
 import { FlatList, Pressable, Text, View, type LayoutChangeEvent } from 'react-native';
 import { ShortLinks } from '@/components/shorts';
+import { useLang } from '@/lib/i18n';
 import { colors, fonts, space } from '@/constants/theme';
 import { SERIES, SHORTS, storyFor, type Short } from '@/lib/shorts';
 
@@ -126,6 +127,7 @@ function Slide({
   }, [active, player]);
 
   const story = storyFor(s);
+  const { t } = useLang();
   const progress = player.duration > 0 ? Math.min(1, currentTime / player.duration) : 0;
   // Phone: video fills the screen. Wide screens: a 9:16 column with the details beside it.
   const vw = wide ? Math.min((h * 9) / 16, 460) : w;
@@ -141,7 +143,7 @@ function Slide({
             opacity: pressed ? 0.8 : 1,
           })}>
           <Text style={{ fontFamily: fonts.sansSemi, fontSize: 12, letterSpacing: 1.2, color: colors.ink, textTransform: 'uppercase' }}>
-            Read the story →
+            {t('Read the story →', 'Baca kisahnya →')}
           </Text>
         </Pressable>
   ) : null;

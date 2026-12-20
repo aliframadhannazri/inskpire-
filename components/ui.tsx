@@ -143,12 +143,14 @@ export function Rule({ ornament, style, color = colors.line }: { ornament?: bool
 export function SectionHeader({
   kicker,
   title,
+  subtitle,
   action,
   onAction,
   dark,
 }: {
   kicker?: string;
   title: string;
+  subtitle?: string;
   action?: string;
   onAction?: () => void;
   dark?: boolean;
@@ -160,6 +162,9 @@ export function SectionHeader({
         <Text style={[styles.sectionTitle, dark && { color: colors.parchment }]}>{title}</Text>
         {action && onAction ? <LinkText label={action} onPress={onAction} light={dark} /> : null}
       </View>
+      {subtitle ? (
+        <Text style={{ fontFamily: fonts.sans, fontSize: 15, lineHeight: 22, color: dark ? 'rgba(246,241,231,0.8)' : colors.muted, marginTop: 4 }}>{subtitle}</Text>
+      ) : null}
       <View style={{ height: 1, backgroundColor: dark ? 'rgba(246,241,231,0.25)' : colors.ink, marginTop: space.sm }} />
     </View>
   );

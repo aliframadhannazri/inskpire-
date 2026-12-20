@@ -8,6 +8,7 @@ import { Placeholder } from '@/components/ProductCard';
 import { Badge, Button, Empty, ErrorText, Kicker, Loading, Screen, SectionHeader } from '@/components/ui';
 import { colors, fonts, space } from '@/constants/theme';
 import { useAuth } from '@/lib/auth';
+import { demoOwns, useDemoUnlock } from '@/lib/demoUnlock';
 import { ownedIssueIds } from '@/lib/issues';
 import { issueCover } from '@/lib/mockIssue';
 import { rm, shortDate } from '@/lib/money';
@@ -21,6 +22,7 @@ import { OFFLINE_ISSUE, orOffline } from '@/lib/offline';
 
 export default function Read() {
   const { session } = useAuth();
+  const { unlocked } = useDemoUnlock();
   const { width } = useWindowDimensions();
   const wide = width >= 760;
   const { t } = useLang();
@@ -46,7 +48,7 @@ export default function Read() {
   const stories = storiesFor(current.id);
   const totalMin = stories.reduce((n, s) => n + readingMinutes(s), 0);
   const cover = issueCover(current);
-  const owned = data!.owned.has(current.id);
+  const owned = data!.owned.has(current.id) || demoOwns(unlocked, current.id);
   const issueRating = issueSummary(summaries, stories.map((s) => s.id));
 
   return (
@@ -89,7 +91,7 @@ export default function Read() {
       </View>
 
       {/* ── Shorts: the free teaser ─────────────────── */}
-      <SectionHeader kicker="SIRAT Shorts" title={t('Watch the taboo first', 'Tonton pantang larangnya dulu')} action="Shorts" onAction={() => router.push('/shorts')} />
+      <SectionHeader kicker="SIRAT Shorts" title={t('Shadows behind the taboo.', 'Bayang di sebalik pantang.')} subtitle={t('Every taboo, a shadow. Sound on.', 'Setiap pantang, satu bayang. Hidupkan bunyi.')} action="Shorts" onAction={() => router.push('/shorts')} />
       <ShortsStrip width={wide ? 180 : 140} />
 
       {/* ── Paywall: no free pages or contents list ─── */}
@@ -102,7 +104,7 @@ export default function Read() {
         <>
           <SectionHeader kicker={t('Archive', 'Arkib')} title={t('Past issues', 'Isu lalu')} />
           {archive.map((i) => {
-            const owned = data!.owned.has(i.id);
+            const owned = data!.owned.has(i.id) || demoOwns(unlocked, i.id);
             const notYet = i.digital_release_date && new Date(i.digital_release_date) > new Date();
             const c = issueCover(i);
             return (

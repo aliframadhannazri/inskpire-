@@ -82,7 +82,7 @@ export default function Home() {
         <ErrorText text={error} />
 
         {/* ── All the shorts ───────────────────────────── */}
-        <SectionHeader kicker={SERIES.name} title={t('More taboos, in under a minute', 'Lagi pantang larang, bawah seminit')} action={t('All shorts', 'Semua shorts')} onAction={() => router.push('/shorts')} />
+        <SectionHeader kicker={SERIES.name} title={t('Shadows behind the taboo.', 'Bayang di sebalik pantang.')} subtitle={t('Every taboo, a shadow. Sound on.', 'Setiap pantang, satu bayang. Hidupkan bunyi.')} action={t('All shorts', 'Semua shorts')} onAction={() => router.push('/shorts')} />
         <ShortsStrip items={ordered.slice(1)} width={wide ? 190 : 150} />
 
         {/* ── Paywall: the full stories cost RM19.90 ───── */}

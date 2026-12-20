@@ -1,9 +1,12 @@
+import { router } from 'expo-router';
 import { useState } from 'react';
 import { Image, Text, useWindowDimensions, View } from 'react-native';
 import { Button, Gradient, Kicker } from '@/components/ui';
 import { colors, fonts, space } from '@/constants/theme';
 import { useLang } from '@/lib/i18n';
-import { MOCK_PAGES } from '@/lib/mockIssue';
+import { MockCheckout } from '@/components/MockCheckout';
+import { useDemoUnlock } from '@/lib/demoUnlock';
+import { MOCK_ISSUE_ID, MOCK_PAGES } from '@/lib/mockIssue';
 import { STORIES } from '@/lib/stories';
 
 // ✏️  Price to unlock the full online SIRAT 01. Same price as the website's "Unlock full issue" section.
@@ -11,15 +14,33 @@ export const SIRAT01_PRICE = 'RM19.90';
 
 /**
  * "Read more / Unlock full issue" card. The shorts and openings are free; the full stories and
- * the whole magazine are behind RM19.90. Online payment isn't switched on in this draft yet, so
- * the button explains that for now.
+ * the whole magazine are behind RM19.90. Real payment isn't switched on yet: the button opens the
+ * demo checkout (components/MockCheckout.tsx), which unlocks SIRAT 01 on this device. Once unlocked,
+ * the card turns into a short "unlocked" note with a link to the full issue.
  */
 export function UnlockCard({ showCover = true }: { showCover?: boolean }) {
   const { t } = useLang();
   const { width } = useWindowDimensions();
   const wide = width >= 760;
-  const [tapped, setTapped] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [paid, setPaid] = useState(false);
+  const { unlocked, unlock } = useDemoUnlock();
   const n = STORIES.length;
+  if (unlocked && !open)
+    return (
+      <Gradient style={{ borderRadius: 16, padding: space.xl, marginTop: space.xl, gap: space.sm }}>
+        <Kicker color={colors.gold}>{t('SIRAT 01 · Unlocked', 'SIRAT 01 · Telah dibuka')}</Kicker>
+        <Text style={{ fontFamily: fonts.display, fontSize: 26, color: colors.parchment }}>
+          {t(`All ${n} stories are open`, `Kesemua ${n} kisah telah dibuka`)}
+        </Text>
+        <Button
+          title={t('Read the full issue', 'Baca isu penuh')}
+          variant="gold"
+          onPress={() => router.push(`/reader/${MOCK_ISSUE_ID}`)}
+          style={{ alignSelf: wide ? 'flex-start' : 'stretch', marginTop: space.sm }}
+        />
+      </Gradient>
+    );
   return (
     <Gradient
       style={{
@@ -54,7 +75,10 @@ export function UnlockCard({ showCover = true }: { showCover?: boolean }) {
           {[
             t(`${n} full stories from Malay, Chinese and Indian heritage`, `${n} kisah penuh daripada warisan Melayu, Cina dan India`),
             t('Read on your phone or computer, any time', 'Baca di telefon atau komputer, bila-bila masa'),
-            t('Supports the student writers behind SIRAT', 'Menyokong penulis pelajar di sebalik SIRAT'),
+            t(
+              'Published by INKSPIRE — an independent Malaysian culture & folklore magazine',
+              'Diterbitkan oleh INKSPIRE — penerbitan majalah budaya & cerita rakyat Malaysia',
+            ),
           ].map((line) => (
             <Text key={line} style={{ fontFamily: fonts.sansMedium, fontSize: 14, color: colors.parchment }}>
               <Text style={{ color: colors.gold }}>✦ </Text>
@@ -71,17 +95,29 @@ export function UnlockCard({ showCover = true }: { showCover?: boolean }) {
         <Button
           title={t(`Unlock for ${SIRAT01_PRICE}`, `Buka dengan ${SIRAT01_PRICE}`)}
           variant="gold"
-          onPress={() => setTapped(true)}
+          onPress={() => setOpen(true)}
           style={{ marginTop: space.md, alignSelf: wide ? 'flex-start' : 'stretch' }}
         />
-        {tapped && (
-          <Text accessibilityLiveRegion="polite" style={{ fontFamily: fonts.sansMedium, fontSize: 13, lineHeight: 20, color: colors.gold, marginTop: space.sm }}>
-            {t(
-              'Checkout is coming soon. The app does not take payment yet.',
-              'Pembayaran akan dibuka tidak lama lagi. Aplikasi ini belum menerima bayaran.',
-            )}
-          </Text>
-        )}
+        <Text style={{ fontFamily: fonts.sans, fontSize: 12, color: 'rgba(246,241,231,0.7)', marginTop: space.sm }}>
+          {t('Demo checkout: no real payment is taken.', 'Pembayaran demo: tiada bayaran sebenar diambil.')}
+        </Text>
+        <MockCheckout
+          visible={open}
+          kind="issue"
+          lines={[{ label: t('SIRAT 01 · Full issue (online)', 'SIRAT 01 · Isu penuh (dalam talian)'), amount_cents: 1990 }]}
+          onPaid={() => setPaid(true)}
+          onClose={() => {
+            // Unlock when the sheet closes, so the success screen isn't swept away mid-view.
+            setOpen(false);
+            if (paid) unlock();
+          }}
+          onDone={() => {
+            setOpen(false);
+            unlock();
+            router.push(`/reader/${MOCK_ISSUE_ID}`);
+          }}
+          doneLabel={t('Start reading', 'Mula membaca')}
+        />
       </View>
     </Gradient>
   );

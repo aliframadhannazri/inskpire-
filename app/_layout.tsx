@@ -7,6 +7,7 @@ import 'react-native-reanimated';
 import { Gradient } from '@/components/ui';
 import { colors, fonts } from '@/constants/theme';
 import { AuthProvider } from '@/lib/auth';
+import { DemoUnlockProvider } from '@/lib/demoUnlock';
 import { LangProvider } from '@/lib/i18n';
 
 export { ErrorBoundary } from 'expo-router';
@@ -44,6 +45,7 @@ export default function RootLayout() {
   return (
     <LangProvider>
     <AuthProvider>
+    <DemoUnlockProvider>
       <ThemeProvider value={theme}>
           <Stack
             screenOptions={{
@@ -73,6 +75,7 @@ export default function RootLayout() {
             <Stack.Screen name="admin/settings" options={{ title: 'Store settings' }} />
           </Stack>
       </ThemeProvider>
+    </DemoUnlockProvider>
     </AuthProvider>
     </LangProvider>
   );
