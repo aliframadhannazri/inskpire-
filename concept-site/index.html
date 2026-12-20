@@ -124,6 +124,38 @@ textarea{min-height:130px;resize:vertical}
 .appqr{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
 .appqr img{width:100%;height:auto;border-radius:16px;border:6px solid var(--parch);box-shadow:0 20px 50px #0008}
 @media(max-width:820px){.appqr{grid-template-columns:1fr}.appqr img{max-width:220px}}
+dialog{border:0;padding:0;border-radius:18px;background:var(--card);color:var(--fg);max-width:min(460px,94vw);width:100%;box-shadow:0 40px 90px #000b}
+dialog::backdrop{background:#12030899;backdrop-filter:blur(4px)}
+#pay{padding:0 24px 24px;position:relative}
+.demo{margin:0 -24px 16px;padding:10px 56px 10px 24px;background:var(--gold);color:var(--ink);font:600 13px/1.45 Inter,sans-serif;border-radius:18px 18px 0 0}
+.x{position:absolute;right:8px;top:6px;width:40px;height:40px;border:0;border-radius:50%;background:none;color:var(--ink);font-size:26px;cursor:pointer}
+#pay h3{font-size:26px;margin:2px 0 10px}
+.amt{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:16px;color:var(--soft)}
+.amt b{font:700 24px "Playfair Display",serif;color:light-dark(var(--plum),var(--gold))}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:light-dark(#efe6db,#1f1a17);padding:4px;border-radius:12px;margin-bottom:16px}
+.tabs button{min-height:42px;border:0;border-radius:9px;background:none;color:var(--fg);font:600 14px Inter,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--card);box-shadow:0 2px 8px #0002;color:light-dark(var(--plum),var(--gold))}
+#payForm{display:grid;gap:12px;max-width:none}
+#payForm label{font-size:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hintp{font-size:13px;color:var(--soft);margin:4px 0 0}
+.linkb{justify-self:start;border:0;background:none;padding:4px 0;color:light-dark(var(--plum),var(--gold));font:600 13px Inter,sans-serif;text-decoration:underline;cursor:pointer}
+.err{min-height:1em;margin:0;color:#b3261e;font-size:13px}
+.btn.wide{width:100%;justify-content:center}
+.btn.sm{min-height:38px;padding:0 16px;font-size:14px;margin-top:10px}
+#payBusy,#payDone{text-align:center;padding:24px 0 8px}
+.spinner{display:inline-block;width:46px;height:46px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--gold);animation:sp 0.9s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.ok{width:60px;height:60px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;background:#2e7d4f;color:#fff;font-size:30px}
+#payDone h3{font-size:24px;margin-bottom:6px}#payDone p{color:var(--soft);margin:0 0 18px}
+#reader{max-width:min(860px,96vw);max-height:92vh;background:#1a0206;color:var(--parch)}
+.rhead{position:sticky;top:0;display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:16px 20px;background:linear-gradient(#1a0206,#1a0206ee);z-index:2}
+.rhead h3{font-size:clamp(18px,2.4vw,24px);line-height:1.2}.rhead .x{position:static;color:var(--parch)}
+.rpages{display:grid;gap:14px;padding:0 20px 24px}
+.rpages img{width:100%;height:auto;display:block;border-radius:4px}
+.lock.read{border:0;border-bottom:1.5px solid currentColor;background:none;padding:0;cursor:pointer}
+.unlocked-badge{display:inline-flex;gap:8px;align-items:center;padding:8px 14px;border-radius:999px;background:#2e7d4f;color:#fff;font-weight:600;font-size:14px}
+@media(prefers-reduced-motion:reduce){.spinner{animation-duration:3s}}
 form[hidden]{display:none}
 .anon{display:grid;gap:18px;align-content:start;padding:clamp(22px,4vw,36px);border-radius:16px;background:var(--grad);color:var(--parch);border:1.5px solid #c6a15b66}
 .anon h3{font-size:clamp(24px,3vw,32px);color:var(--gold)}
@@ -193,19 +225,19 @@ footer b{font-family:"Playfair Display",serif;color:var(--parch);letter-spacing:
   <h2 style="margin-top:10px" data-t="u1">Read more: unlock the full issue</h2>
   <p class="sub" data-t="u2">Every story in SIRAT 01, in full: what each pantang larang means, where it comes from, and whether it is real or ritual.</p>
   <div class="price"><b>RM19.90</b><span data-t="u3">One-time payment · read on the web and in the Inkspire app</span></div>
-  <ul class="perks"><li data-t="u4">25 full stories from Malay, Chinese and Indian heritage</li><li data-t="u5">Read on your phone or computer, any time</li><li data-t="u6">Supports the student writers behind SIRAT</li></ul>
+  <ul class="perks"><li data-t="u4">25 full stories from Malay, Chinese and Indian heritage, as printed</li><li data-t="u5">Read on your phone or computer, any time</li><li data-t="u6">Published by INKSPIRE — an independent Malaysian culture &amp; folklore magazine</li></ul>
   <div class="row"><button class="btn gold" type="button" id="unlockBtn" data-t="u7">Unlock for RM19.90</button></div>
-  <p class="note" id="unlockMsg" role="status" hidden data-t="u8">Checkout is coming soon. This concept site does not take payment yet.</p>
+  <p class="note" id="unlockedNote" hidden></p>
  </div>
 </div></section>
 
 <section class="band" id="shop"><div class="wrap">
  <h2 data-t="m0">Carry a piece of it home</h2>
- <p class="sub" data-t="m1">Merch made to sit beside the magazine. Drag the showcase to spin it, or tap an item. Online checkout is coming soon; for now, find us at the PROVATS'26 booth.</p>
+ <p class="sub" data-t="m1">Merch made to sit beside the magazine. Drag the showcase to spin it, or tap an item.</p>
  <div class="showcase">
   <div class="stage" id="stage3d" tabindex="0" role="group" aria-label="Rotating merch showcase" data-ta="m2"><div class="ring" id="ring"></div>
    <div class="spin"><button type="button" id="spinL" aria-label="Previous item" data-ta="m3">‹</button><span data-t="m4">Drag to spin</span><button type="button" id="spinR" aria-label="Next item" data-ta="m5">›</button></div></div>
-  <div class="sel"><div class="kicker" id="selN"></div><h3 id="selT"></h3><p id="selD"></p><b class="tagp" id="selP"></b></div>
+  <div class="sel"><div class="kicker" id="selN"></div><h3 id="selT"></h3><p id="selD"></p><b class="tagp" id="selP"></b><div class="row" style="margin-top:14px"><button type="button" class="btn gold" id="selBuy" data-t="b0">Buy now</button></div></div>
  </div>
  <div class="grid shop" id="shopGrid"></div>
 </div></section>
@@ -278,7 +310,37 @@ footer b{font-family:"Playfair Display",serif;color:var(--parch);letter-spacing:
 </div></section>
 </main>
 
-<footer><div class="wrap"><b>INKSPIRE</b><span data-t="z1">SIRAT magazine · hardcopy, app and podcast</span><span data-t="z2">Concept site for SCCAK2093 · PROVATS'26. Stories are from Issue 01; podcast details are placeholders.</span></div></footer>
+<dialog id="pay" aria-labelledby="payT">
+ <div class="demo" id="payDemo"></div>
+ <button type="button" class="x" id="payX" aria-label="Close">×</button>
+ <div class="kicker" id="payK"></div>
+ <h3 id="payT"></h3>
+ <div class="amt"><span id="payWhat"></span><b id="payAmt"></b></div>
+ <div id="payMain">
+  <div class="tabs" role="tablist"><button type="button" role="tab" id="tabF" aria-selected="true"></button><button type="button" role="tab" id="tabC" aria-selected="false"></button></div>
+  <form id="payForm" autocomplete="off" novalidate>
+   <div id="paneF"><label><span id="lBank"></span><select id="bank"></select></label><p class="hintp" id="hF"></p></div>
+   <div id="paneC" hidden>
+    <label><span id="lNum"></span><input id="cNum" inputmode="numeric" autocomplete="off" placeholder="4242 4242 4242 4242" maxlength="23"></label>
+    <div class="two"><label><span id="lExp"></span><input id="cExp" inputmode="numeric" autocomplete="off" placeholder="MM/YY" maxlength="5"></label>
+    <label><span>CVV</span><input id="cCvv" inputmode="numeric" autocomplete="off" placeholder="123" maxlength="4"></label></div>
+    <label><span id="lName"></span><input id="cName" autocomplete="off"></label>
+    <button type="button" class="linkb" id="demoFill"></button>
+   </div>
+   <p class="err" id="payErr" role="alert"></p>
+   <button class="btn gold wide" type="submit" id="payBtn"></button>
+  </form>
+ </div>
+ <div id="payBusy" hidden><span class="spinner"></span><p id="busyT"></p></div>
+ <div id="payDone" hidden><div class="ok">✓</div><h3 id="doneT"></h3><p id="doneP"></p><button type="button" class="btn gold wide" id="doneBtn"></button></div>
+</dialog>
+<dialog id="reader" aria-labelledby="rdT">
+ <div class="rhead"><div><div class="kicker" id="rdK"></div><h3 id="rdT"></h3></div><button type="button" class="x" id="rdX" aria-label="Close">×</button></div>
+ <div class="rpages" id="rdP"></div>
+</dialog>
+
+
+<footer><div class="wrap"><b>INKSPIRE</b><span data-t="z1">SIRAT magazine · hardcopy, app and podcast</span><span data-t="z2">© 2026 INKSPIRE. Stories from SIRAT Issue 01.</span></div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script>
@@ -311,6 +373,8 @@ const STORIES=[
  {g:'i',h:3,w:'Zi Ting Ting',v:'i-potong-kuku',t:['The Hidden Meaning of Not Cutting Nails at Night','Makna Tersembunyi di Sebalik Tradisi Tidak Memotong Kuku pada Waktu Malam'],s:'“Jangan potong kuku waktu malam! Nanti bawa nasib malang!”',d:['How can a few nail clippings bring bad luck? A belief passed down through generations.','Bagaimana beberapa kuku kecil boleh membawa nasib malang? Kepercayaan yang diwarisi turun-temurun.']}];
 const GROUPS={m:['Malay heritage','Warisan Melayu'],c:['Chinese heritage','Warisan Cina'],i:['Indian heritage','Warisan India']};
 const THEMES=[['Manners','Adab dan Tingkah Laku'],['Family','Keluarga dan Perhubungan'],['Belief & culture','Kepercayaan dan Budaya'],['Health & safety','Kesihatan dan Keselamatan']];
+const PAGES={"m-bersiul": [8, 9], "m-bersimpuh": [11], "m-bantal": [13], "m-langkah-bendul": [16, 17], "m-sapu-malam": [19], "m-dapur": [20, 21], "m-senja": [23], "m-seks-tabu": [25], "m-pantang-44": [26, 27], "c-makan-dahulu": [30, 31], "c-angka-4": [33], "c-tangisan": [34, 35], "c-kematian": [37], "c-jam-tangan": [38, 39], "c-tanpa-mandi": [41], "c-cermin": [42, 43], "i-terpijak-kaki": [46, 47], "i-daun-pisang": [48], "i-jathagam": [50, 51], "i-warisan-tradisi": [53], "i-benda-jatuh": [54], "i-gerhana": [56, 57], "i-mata-jahat": [59], "i-pantang-bersalin": [60, 61], "i-potong-kuku": [62]}; // magazine pages for each story (issue/p<n>.jpg)
+let unlocked=false;try{unlocked=localStorage.getItem('inkspire-sirat01')==='unlocked'}catch(e){}
 const READY=["m-bantal", "m-bersiul", "m-sapu-malam", "m-senja", "m-dapur", "m-bersimpuh", "m-langkah-bendul", "c-angka-4", "c-cermin", "c-jam-tangan", "c-kematian", "c-makan-dahulu", "c-tangisan", "c-tanpa-mandi", "i-benda-jatuh", "i-daun-pisang", "i-gerhana", "i-jathagam", "i-mata-jahat", "i-pantang-bersalin", "i-potong-kuku", "i-terpijak-kaki", "i-warisan-tradisi", "m-pantang-44", "m-seks-tabu"]; // shorts that are ready: shorts/<id>.mp4 + .jpg
 const MERCH=[
  {i:'m-hoodie',p:'RM89.90',t:['SIRAT Jacket','Jacket SIRAT'],d:['Maroon zip jacket with the INKSPIRE emblem on the chest and the SIRAT moth on the back','Jaket zip maroon dengan lambang INKSPIRE di dada dan rama-rama SIRAT di belakang']},
@@ -319,15 +383,15 @@ const MERCH=[
  {i:'m-candle',p:'RM14.90',t:['SIRAT Aromatherapy Candle','Lilin Aromaterapi SIRAT'],d:['Warm aromatherapy scent crafted for late-night reading','Haruman aromaterapi yang hangat untuk bacaan lewat malam']},
  {i:'m-pen',p:'RM59.90',t:['Executive Pen','Eksekutif Pen'],d:['Maroon and gold executive pen presented in a coffin-shaped case','Pen eksekutif maroon dan emas dalam kotak berbentuk keranda']}];
 const CHAP=[['00:00','Welcome to INKSPIRE PRESENTS','Selamat datang ke INKSPIRE PRESENTS'],['02:30','What counts as pantang larang?','Apa itu pantang larang?'],['08:00','Jangan duduk atas bantal: Malay household rules','Jangan duduk atas bantal: peraturan rumah orang Melayu'],['15:00','No sweeping on Chinese New Year','Larangan menyapu pada Tahun Baru Cina'],['22:00','Nails, scissors and sunset in Indian homes','Kuku, gunting dan senja dalam rumah orang India'],['30:00','Whistling at night: mistik atau logik?','Bersiul waktu malam: mistik atau logik?'],['38:00','Your stories, and what we keep','Kisah anda, dan apa yang patut kita kekalkan']];
-const MS={m5:'Barangan seterusnya',m4:'Seret untuk pusing',m3:'Barangan sebelum',m2:'Paparan cenderamata berputar',a5:'Menghasilkan penerbitan majalah bercetak dan digital yang berkualiti dengan mengetengahkan isu secara terbuka dan beretika bagi meningkatkan kesedaran, mencabar stigma serta menggalakkan pemikiran kritis dalam masyarakat.',a3:'Menjadi sebuah syarikat penerbitan majalah yang berpengaruh dalam membuka perspektif masyarakat melalui penyampaian kandungan yang berani, kreatif dan bermakna.',a4:'Misi',a2:'Visi',a1:'Berani, kreatif, bermakna',a0:'Tentang Inkspire',q4:'Kod QR untuk membuka aplikasi Inkspire',q3:'Buka aplikasi',q2:'Imbas dengan kamera telefon untuk membuka aplikasi Inkspire: shorts, kisah dan kedai, dalam genggaman anda.',q1:'Bawa SIRAT bersama anda',q0:'Aplikasi Inkspire',n7:'Aplikasi',n6:'Tentang',u9:'Kulit depan SIRAT Isu 01',u8:'Pembayaran akan dibuka tidak lama lagi. Laman konsep ini belum menerima bayaran.',u7:'Buka dengan RM19.90',u6:'Menyokong penulis pelajar di sebalik SIRAT',u5:'Baca di telefon atau komputer, bila-bila masa',u4:'25 kisah penuh daripada warisan Melayu, Cina dan India',u3:'Bayaran sekali · baca di web dan dalam aplikasi Inkspire',u2:'Setiap kisah dalam SIRAT 01, secara penuh: maksud setiap pantang larang, asal-usulnya, dan sama ada ia benar atau bisikan.',u1:'Baca lagi: buka isu penuh',u0:'SIRAT 01 · Isu penuh',n1:'Isu penuh',n2:'Cerita',n3:'Kedai',n4:'Hantar kisah',n5:'Buka · RM19.90',
+const MS={m5:'Barangan seterusnya',m4:'Seret untuk pusing',m3:'Barangan sebelum',m2:'Paparan cenderamata berputar',b0:'Beli sekarang',a5:'Menghasilkan penerbitan majalah bercetak dan digital yang berkualiti dengan mengetengahkan isu secara terbuka dan beretika bagi meningkatkan kesedaran, mencabar stigma serta menggalakkan pemikiran kritis dalam masyarakat.',a3:'Menjadi sebuah syarikat penerbitan majalah yang berpengaruh dalam membuka perspektif masyarakat melalui penyampaian kandungan yang berani, kreatif dan bermakna.',a4:'Misi',a2:'Visi',a1:'Berani, kreatif, bermakna',a0:'Tentang Inkspire',q4:'Kod QR untuk membuka aplikasi Inkspire',q3:'Buka aplikasi',q2:'Imbas dengan kamera telefon untuk membuka aplikasi Inkspire: shorts, kisah dan kedai, dalam genggaman anda.',q1:'Bawa SIRAT bersama anda',q0:'Aplikasi Inkspire',n7:'Aplikasi',n6:'Tentang',u9:'Kulit depan SIRAT Isu 01',u8:'Pembayaran akan dibuka tidak lama lagi. Laman konsep ini belum menerima bayaran.',u7:'Buka dengan RM19.90',u6:'Diterbitkan oleh INKSPIRE — penerbitan majalah budaya &amp; cerita rakyat Malaysia',u5:'Baca di telefon atau komputer, bila-bila masa',u4:'25 kisah penuh daripada warisan Melayu, Cina dan India, seperti yang dicetak',u3:'Bayaran sekali · baca di web dan dalam aplikasi Inkspire',u2:'Setiap kisah dalam SIRAT 01, secara penuh: maksud setiap pantang larang, asal-usulnya, dan sama ada ia benar atau bisikan.',u1:'Baca lagi: buka isu penuh',u0:'SIRAT 01 · Isu penuh',n1:'Isu penuh',n2:'Cerita',n3:'Kedai',n4:'Hantar kisah',n5:'Buka · RM19.90',
 h0:'SIRAT · Isu 01',h1:'Benar atau bisikan?',h2:'SIRAT ialah majalah bercetak Inkspire tentang warisan budaya Malaysia: kepercayaan Melayu, Cina dan India yang diajar oleh orang tua kita, dan maksud sebenar di sebaliknya.',h3:'▶ Tonton shorts',h4:'Kongsi kisah anda',h5:'Gerakkan kursor anda: rama-rama mengikut cahaya.',h6:'Tatal untuk menonton',
 i0:'Dalam Isu 01',i1:'Selak kesemua 8 halaman',p0:'Selak Isu 01',p1:'Naskhah bercetak ialah nadi Inkspire. Ahli juga boleh membaca setiap halaman dalam talian melalui aplikasi Inkspire.',p2:'Halaman sebelum',p3:'Halaman seterusnya',
 s0:'Tiga warisan, 25 kisah',s1:'Isu 01 bertanya dari mana datangnya pantang larang kita, dalam rumah Melayu, Cina dan India. Di sini anda dapat pantang larang di sebalik setiap kisah. Jawapannya ada dalam isu penuh.',v0:'SIRAT Shorts',v1:'Setiap pantang larang, dalam kira-kira seminit',v2:'Satu short untuk setiap kisah. Hidupkan bunyi untuk mendengar muzik.',
-m0:'Bawa pulang sebahagian daripadanya',m1:'Barangan yang dicipta untuk menemani majalah. Seret paparan untuk memusingkannya, atau ketik satu barangan. Pembelian dalam talian akan datang; buat masa ini, kunjungi gerai kami di PROVATS\'26.',
+m0:'Bawa pulang sebahagian daripadanya',m1:'Barangan yang dicipta untuk menemani majalah. Seret paparan untuk memusingkannya, atau ketik satu barangan.',
 c0:'Kulit podcast',c1:'Podcast · Episod 1',c2:'Karut, atau kebijaksanaan lama yang tersembunyi?',c3:'Pasukan Inkspire membongkar pantang larang yang kita dengar di rumah, menguji beberapa daripadanya dengan logik, dan bertanya apa yang patut dikekalkan.',c4:'Masa bab ialah contoh sehingga episod diterbitkan.',
 f0:'Pantang larang keluarga anda mungkin tersiar dalam Isu 02',f1:'Pembaca berkongsi pantang larang yang mereka dengar sejak kecil, tanpa nama. Editor kami membaca setiap kisah sebelum apa-apa dicetak.',f2:'Buka borang cerita Inkspire.',f3:'Pilih untuk berkongsi melalui suara atau sembang.',f4:'Jawab tiga soalan ringkas. Tidak perlu nama.',f5:'Kisah terpilih mungkin tersiar dalam Isu 02, tanpa nama.',f15:'Setiap budaya ada pantang larang, setiap individu ada cerita',f16:'Ceritakan pantang larang yang anda dengar sejak kecil tanpa mendedahkan nama. Pilih cara yang paling selesa.',f17:'Suara tanpa nama',f18:'Sembang tanpa nama',f19:'Kongsi kisah saya tanpa nama',f20:'Borang dibuka di tab baharu melalui Jotform, yang menerima jawapan anda untuk pasukan Inkspire. Tidak perlu nama atau log masuk.',
 f6:'Nama anda',f7:'Pantang larang',f8:'cth. Jangan bersiul waktu malam',f9:'Warisan',f10:'Kisah di sebaliknya',f11:'Siarkan kisah saya tanpa nama',f12:'Saya bersetuju editor Inkspire boleh menyemak dan menyunting kisah saya sebelum diterbitkan',f13:'Hantar kisah saya',f14:'Terima kasih. Ini laman konsep, jadi tiada apa yang dihantar. Dalam aplikasi sebenar, kisah anda akan masuk ke senarai semakan editor.',
-o1:'Melayu',o2:'Cina',o3:'India',o4:'Lain-lain',z1:'Majalah SIRAT · naskhah bercetak, aplikasi dan podcast',z2:'Laman konsep untuk SCCAK2093 · PROVATS\'26. Kisah daripada Isu 01; butiran podcast ialah contoh.'};
+o1:'Melayu',o2:'Cina',o3:'India',o4:'Lain-lain',z1:'Majalah SIRAT · naskhah bercetak, aplikasi dan podcast',z2:'© 2026 INKSPIRE. Kisah daripada SIRAT Isu 01.'};
 const $=id=>document.getElementById(id);
 const tx=[...document.querySelectorAll('[data-t]')].map(el=>[el,el.dataset.t,el.innerHTML]);
 const ta=[...document.querySelectorAll('[data-ta]')].map(el=>[el,el.dataset.ta,el.getAttribute('aria-label')]);
@@ -343,12 +407,15 @@ const render=()=>{
  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
  $('chips').innerHTML=[['all',['All','Semua']],...Object.entries(GROUPS)].map(([g,n])=>`<button data-g="${g}" aria-pressed="${g===filt}">${n[k]}</button>`).join('');
  $('chips').querySelectorAll('button').forEach(b=>b.onclick=()=>{filt=b.dataset.g;render()});
- $('storyGrid').innerHTML=STORIES.filter(s=>filt==='all'||s.g===filt).map(s=>`<article class="story"><div class="tag">${GROUPS[s.g][k]} · ${THEMES[s.h][k]}</div><q lang="ms">${s.s}</q><h3 lang="${k?'ms':'en'}">${pick(s.t,k)}</h3>${READY.includes(s.v)?`<button class="play" data-v="${s.v}">▶ ${k?'Tonton short':'Watch the short'}</button>`:''}<div class="by">${k?'oleh':'by'} ${s.w}</div><a class="lock" href="#unlock">🔒 ${k?'Baca kisah penuh':'Read the full story'}</a></article>`).join('');
+ $('storyGrid').innerHTML=STORIES.filter(s=>filt==='all'||s.g===filt).map(s=>`<article class="story"><div class="tag">${GROUPS[s.g][k]} · ${THEMES[s.h][k]}</div><q lang="ms">${s.s}</q><h3 lang="${k?'ms':'en'}">${pick(s.t,k)}</h3>${READY.includes(s.v)?`<button class="play" data-v="${s.v}">▶ ${k?'Tonton short':'Watch the short'}</button>`:''}${unlocked?`<p>${pick(s.d,k)}</p>`:''}<div class="by">${k?'oleh':'by'} ${s.w}</div>${unlocked?`<button class="lock read" type="button" data-read="${s.v}">📖 ${k?'Baca kisah penuh':'Read the full story'}</button>`:`<a class="lock" href="#unlock">🔒 ${k?'Baca kisah penuh':'Read the full story'}</a>`}</article>`).join('');
+ document.querySelectorAll('[data-read]').forEach(b=>b.onclick=()=>openReader(b.dataset.read));
+ paintUnlock(k);
  const ready=STORIES.filter(s=>READY.includes(s.v));
  $('rlist').innerHTML=ready.map((s,i)=>`<li><b>${String(i+1).padStart(2,'0')}</b><span lang="${k?'ms':'en'}">${pick(s.t,k)}<em>${GROUPS[s.g][k]} · ${s.w}</em></span><button data-v="${s.v}">▶ ${k?'Main':'Play'}</button></li>`).join('');
  const left=STORIES.length-ready.length;$('rmore').textContent=left?(k?`${left} lagi sedang dihasilkan.`:`${left} more on the way.`):(k?`Kesemua ${ready.length} kisah.`:`All ${ready.length} stories.`);
  document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const v=$('reel');v.poster=`shorts/${b.dataset.v}.jpg`;if(!v.currentSrc.endsWith(b.dataset.v+'.mp4')){v.src=`shorts/${b.dataset.v}.mp4`}$('shorts').scrollIntoView({behavior:reduce?'auto':'smooth'});v.play().catch(()=>{})});
- $('shopGrid').innerHTML=MERCH.map(m=>`<article class="item"><img src="img/${m.i}.jpg" alt="${pick(m.t,k)}" loading="lazy"><div><h3>${pick(m.t,k)}</h3><p>${pick(m.d,k)}</p><p class="pr">${m.p}</p></div></article>`).join('');
+ $('shopGrid').innerHTML=MERCH.map(m=>`<article class="item"><img src="img/${m.i}.jpg" alt="${pick(m.t,k)}" loading="lazy"><div><h3>${pick(m.t,k)}</h3><p>${pick(m.d,k)}</p><p class="pr">${m.p}</p><button type="button" class="btn gold sm" data-buy="${MERCH.indexOf(m)}">${k?'Beli':'Buy'}</button></div></article>`).join('');
+ document.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>openPay({kind:'merch',i:+b.dataset.buy}));
  $('ring').innerHTML=MERCH.map((m,i)=>`<button type="button" class="panel" data-i="${i}" aria-label="${pick(m.t,k)}, ${m.p}"><img src="img/${m.i}.jpg" alt="" draggable="false"></button>`).join('');
  showSel&&showSel();
  $('chapters').innerHTML=CHAP.map(c=>`<li><time>${c[0]}</time><span>${c[1+k]}</span></li>`).join('');
@@ -387,7 +454,68 @@ const spinLoop=()=>{requestAnimationFrame(spinLoop);if(!shopVis)return;
   p.style.zIndex=String(100-Math.round(a*10));p.style.opacity=a>2.2?0:1});
  showSel()};
 requestAnimationFrame(spinLoop);
-$('unlockBtn').onclick=()=>{$('unlockMsg').hidden=false};
+
+
+/* ---------- DEMO checkout: simulated only. Nothing typed here is sent or saved anywhere. ---------- */
+const BANKS=['Maybank2u','CIMB Clicks','Public Bank','RHB Now','Hong Leong Connect','Bank Islam','AmBank'];
+const L=(en,ms)=>lang==='ms'?ms:en;
+let order=null,method='fpx';
+const pay=$('pay'),reader=$('reader');
+const setTab=m=>{method=m;$('tabF').setAttribute('aria-selected',m==='fpx');$('tabC').setAttribute('aria-selected',m==='card');$('paneF').hidden=m!=='fpx';$('paneC').hidden=m!=='card';payText()};
+const clearCard=()=>['cNum','cExp','cCvv','cName'].forEach(id=>$(id).value='');
+function payText(){if(!order)return;const isI=order.kind==='issue',m=isI?null:MERCH[order.i];
+ $('payDemo').textContent=L('DEMO CHECKOUT · simulated payment. No money is taken, and nothing you type is sent or saved. Please don\'t enter real card details.','PEMBAYARAN DEMO · simulasi sahaja. Tiada wang diambil, dan apa yang anda taip tidak dihantar atau disimpan. Jangan masukkan butiran kad sebenar.');
+ $('payK').textContent=L('Secure checkout · demo','Pembayaran selamat · demo');
+ $('payT').textContent=isI?L('Unlock SIRAT 01','Buka SIRAT 01'):pick(m.t,lang==='ms'?1:0);
+ $('payWhat').textContent=isI?L('Full issue · 25 stories','Isu penuh · 25 kisah'):L('Merch · 1 item','Cenderamata · 1 barangan');
+ $('payAmt').textContent=isI?'RM19.90':m.p;
+ $('tabF').textContent='FPX Online Banking';$('tabC').textContent=L('Debit / Credit Card','Kad Debit / Kredit');
+ $('lBank').textContent=L('Choose your bank','Pilih bank anda');
+ const cur=$('bank').value;$('bank').innerHTML=`<option value="">${L('Select bank','Pilih bank')}</option>`+BANKS.map(b=>`<option>${b}</option>`).join('');$('bank').value=cur;
+ $('hF').textContent=L('You would normally be taken to your bank to approve. In this demo, we simulate it.','Biasanya anda dibawa ke laman bank untuk mengesahkan. Dalam demo ini, kami simulasikannya.');
+ $('lNum').textContent=L('Card number','Nombor kad');$('lExp').textContent=L('Expiry','Tarikh luput');$('lName').textContent=L('Name on card','Nama pada kad');
+ $('demoFill').textContent=L('Use the demo test card','Guna kad ujian demo');
+ $('payBtn').textContent=(method==='fpx'?L('Continue with FPX · ','Teruskan dengan FPX · '):L('Pay ','Bayar '))+$('payAmt').textContent}
+function openPay(o){order=o;$('payMain').hidden=false;$('payBusy').hidden=true;$('payDone').hidden=true;$('payErr').textContent='';clearCard();$('bank').value='';setTab('fpx');pay.showModal()}
+const closePay=()=>{clearCard();pay.close()};
+$('payX').onclick=closePay;pay.addEventListener('close',clearCard);
+$('tabF').onclick=()=>setTab('fpx');$('tabC').onclick=()=>setTab('card');
+$('demoFill').onclick=()=>{$('cNum').value='4242 4242 4242 4242';$('cExp').value='12/29';$('cCvv').value='123';$('cName').value='DEMO USER'};
+$('cNum').oninput=e=>{const d=e.target.value.replace(/\D/g,'').slice(0,19);e.target.value=d.replace(/(.{4})/g,'$1 ').trim()};
+$('cExp').oninput=e=>{let d=e.target.value.replace(/\D/g,'').slice(0,4);if(d.length>2)d=d.slice(0,2)+'/'+d.slice(2);e.target.value=d};
+$('cCvv').oninput=e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,4)};
+$('payForm').addEventListener('submit',e=>{e.preventDefault();let err='';
+ if(method==='fpx'){if(!$('bank').value)err=L('Please choose your bank.','Sila pilih bank anda.')}
+ else{const n=$('cNum').value.replace(/\D/g,''),ex=$('cExp').value.match(/^(\d\d)\/(\d\d)$/);
+  if(n.length<13)err=L('Please enter a 16-digit card number.','Sila masukkan nombor kad 16 digit.');
+  else if(!ex||+ex[1]<1||+ex[1]>12)err=L('Please enter the expiry as MM/YY.','Sila masukkan tarikh luput sebagai MM/YY.');
+  else if(!/^\d{3,4}$/.test($('cCvv').value))err=L('Please enter the 3-digit CVV.','Sila masukkan CVV 3 digit.');
+  else if(!$('cName').value.trim())err=L('Please enter the name on the card.','Sila masukkan nama pada kad.')}
+ $('payErr').textContent=err;if(err)return;
+ const bank=$('bank').value;clearCard();
+ $('payMain').hidden=true;$('payBusy').hidden=false;
+ $('busyT').textContent=method==='fpx'?L(`Connecting to ${bank} (demo)…`,`Menyambung ke ${bank} (demo)…`):L('Authorising your card (demo)…','Mengesahkan kad anda (demo)…');
+ setTimeout(()=>{$('payBusy').hidden=true;$('payDone').hidden=false;const ref='INK-'+Math.random().toString(36).slice(2,8).toUpperCase();
+  if(order.kind==='issue'){unlocked=true;try{localStorage.setItem('inkspire-sirat01','unlocked')}catch(e){}
+   $('doneT').textContent=L('SIRAT 01 is unlocked','SIRAT 01 telah dibuka');
+   $('doneP').textContent=L(`Demo payment ${ref} approved. All 25 stories are open on this device.`,`Pembayaran demo ${ref} diluluskan. Kesemua 25 kisah dibuka pada peranti ini.`);
+   $('doneBtn').textContent=L('Start reading','Mula membaca');$('doneBtn').onclick=()=>{pay.close();render();$('stories').scrollIntoView({behavior:reduce?'auto':'smooth'})};render()}
+  else{const m=MERCH[order.i];
+   $('doneT').textContent=L('Order confirmed (demo)','Tempahan disahkan (demo)');
+   $('doneP').textContent=L(`Demo order ${ref} for ${pick(m.t,0)}, ${m.p}. No payment was taken.`,`Tempahan demo ${ref} untuk ${pick(m.t,1)}, ${m.p}. Tiada bayaran diambil.`);
+   $('doneBtn').textContent=L('Done','Selesai');$('doneBtn').onclick=()=>pay.close()}},1800)});
+$('unlockBtn').onclick=()=>unlocked?($('stories').scrollIntoView({behavior:reduce?'auto':'smooth'})):openPay({kind:'issue'});
+$('selBuy').onclick=()=>openPay({kind:'merch',i:sel});
+function paintUnlock(k){const b=$('unlockBtn'),n=$('unlockedNote');if(!b)return;
+ b.textContent=unlocked?(k?'Baca sekarang':'Read now'):(k?'Buka dengan RM19.90':'Unlock for RM19.90');
+ n.hidden=!unlocked;n.innerHTML=unlocked?`<span class="unlocked-badge">✓ ${k?'Dibuka pada peranti ini':'Unlocked on this device'}</span> <button type="button" class="linkb" id="relock">${k?'Kunci semula (demo)':'Lock again (demo)'}</button>`:'';
+ const rl=$('relock');if(rl)rl.onclick=()=>{unlocked=false;try{localStorage.removeItem('inkspire-sirat01')}catch(e){}render()}}
+function openReader(v){const s=STORIES.find(x=>x.v===v);if(!s||!unlocked)return;const k=lang==='ms'?1:0;
+ $('rdK').textContent=`${GROUPS[s.g][k]} · ${k?'oleh':'by'} ${s.w}`;$('rdT').textContent=pick(s.t,k);
+ $('rdP').innerHTML=(PAGES[v]||[]).map(n=>`<img src="issue/p${n}.jpg" alt="${k?'Halaman':'Page'} ${n}" loading="lazy" width="1000" height="1414">`).join('');
+ reader.showModal();reader.scrollTop=0}
+$('rdX').onclick=()=>reader.close();
+[pay,reader].forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
 
 const head=$('top');
 
