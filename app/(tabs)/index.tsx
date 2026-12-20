@@ -53,33 +53,19 @@ export default function Home() {
 
   const ep = latestEpisode();
   const merch = (data?.products ?? []).filter((p) => p.kind === 'merch').sort(merchOrder);
-  // Wayang Kulit reels first, then the other shorts.
+  // Shadow-play reels first, then the other shorts.
   const ordered = [...SHORTS.filter((x) => x.id.startsWith('reel-')), ...SHORTS.filter((x) => !x.id.startsWith('reel-'))];
   const hero = ordered[0];
 
   return (
     <Screen wide>
-      {/* ── Hero: the Wayang Kulit shorts are the hook ──── */}
+      {/* ── Hero: the shorts are the hook ──────────────── */}
       <Gradient style={{ paddingVertical: wide ? 64 : 40 }}>
         <Column style={{ flexDirection: wide ? 'row' : 'column', gap: wide ? 48 : 28, alignItems: wide ? 'center' : 'stretch' }}>
           <View style={{ flex: wide ? 1 : undefined }}>
-            <Kicker color={colors.gold}>{t('SIRAT Shorts · Wayang Kulit', 'SIRAT Shorts · Wayang Kulit')}</Kicker>
-            <Text style={{ fontFamily: fonts.display, fontSize: wide ? 52 : 38, lineHeight: wide ? 58 : 44, color: colors.parchment }}>
-              {t('The taboos we grew up with, told in shadow play.', 'Pantang larang yang kita warisi, dalam wayang kulit.')}
-            </Text>
-            <Text
-              style={{
-                fontFamily: fonts.displayItalic,
-                fontSize: 17,
-                lineHeight: 26,
-                color: 'rgba(246,241,231,0.82)',
-                marginTop: space.lg,
-                maxWidth: 480,
-              }}>
-              {t(
-                'Short shadow-puppet stories with captions, from Malay, Chinese and Indian homes. Watch one, then decide: mistik atau logik?',
-                'Kisah wayang kulit pendek berkapsyen, dari rumah Melayu, Cina dan India. Tonton satu, kemudian putuskan: mistik atau logik?',
-              )}
+            <Kicker color={colors.gold}>SIRAT Shorts</Kicker>
+            <Text style={{ fontFamily: fonts.display, fontSize: wide ? 60 : 44, lineHeight: wide ? 66 : 50, color: colors.parchment }}>
+              {t('Mistik atau Logik?', 'Benar atau Bisikan?')}
             </Text>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.sm, marginTop: space.xl }}>
               <Button title={t('Watch the shorts', 'Tonton shorts')} variant="gold" onPress={() => openShort(hero.id)} />

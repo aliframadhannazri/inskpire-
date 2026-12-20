@@ -32,7 +32,7 @@ export function ReelPlayer({
         alignItems: 'center',
       }}>
       <Kicker color={colors.gold} style={{ alignSelf: 'flex-start', marginBottom: 2 }}>
-        Tonton reel · Wayang Kulit
+        Tonton short
       </Kicker>
       {!!title && (
         <Text

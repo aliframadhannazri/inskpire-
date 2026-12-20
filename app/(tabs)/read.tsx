@@ -89,7 +89,7 @@ export default function Read() {
       </View>
 
       {/* ── Shorts: the free teaser ─────────────────── */}
-      <SectionHeader kicker={t('Wayang Kulit Shorts', 'Shorts Wayang Kulit')} title={t('Watch the taboo first', 'Tonton pantang larangnya dulu')} action="Shorts" onAction={() => router.push('/shorts')} />
+      <SectionHeader kicker="SIRAT Shorts" title={t('Watch the taboo first', 'Tonton pantang larangnya dulu')} action="Shorts" onAction={() => router.push('/shorts')} />
       <ShortsStrip width={wide ? 180 : 140} />
 
       {/* ── Paywall: no free pages or contents list ─── */}
