@@ -1,10 +1,9 @@
-import { useState } from 'react';
 import { Text, useWindowDimensions, View } from 'react-native';
 import { PageHead } from '@/components/editorial';
 import { MerchShowcase } from '@/components/MerchShowcase';
 import { ProductCard } from '@/components/ProductCard';
-import { localize, merchOrder } from '@/lib/merch';
-import { Chip, Empty, ErrorText, Loading, Row, Rule, Screen } from '@/components/ui';
+import { localize, MERCH, merchOrder } from '@/lib/merch';
+import { Empty, ErrorText, Loading, Rule, Screen } from '@/components/ui';
 import { colors, fonts, maxWidth, space } from '@/constants/theme';
 import { useLang } from '@/lib/i18n';
 import { supabase } from '@/lib/supabase';
@@ -12,24 +11,20 @@ import type { Product } from '@/lib/types';
 import { must, useQuery } from '@/lib/useQuery';
 import { OFFLINE_PRODUCTS, orOffline } from '@/lib/offline';
 
-const FILTERS = [
-  { key: 'all', label: ['All', 'Semua'] },
-  { key: 'merch', label: ['Merch', 'Merch'] },
-  { key: 'hardcopy', label: ['Magazines', 'Majalah'] },
-] as const;
+// Same five items as the website's shop (lib/merch.ts). Print-magazine rows in the database aren't sold here.
+const SHOP_IDS = new Set(MERCH.map((m) => m.id));
 
 export default function Shop() {
   const { width } = useWindowDimensions();
   const { t, lang } = useLang();
-  const [filter, setFilter] = useState<(typeof FILTERS)[number]['key']>('all');
   const { data, loading, error } = useQuery(async () =>
     orOffline(async () => must<Product[]>(await supabase.from('products').select('*').eq('active', true).order('kind', { ascending: false }).order('created_at')), OFFLINE_PRODUCTS),
   );
 
   if (loading) return <Loading />;
   const list = (data ?? [])
-    .filter((p) => filter === 'all' || p.kind === filter)
-    .sort((a, b) => (a.kind === b.kind ? merchOrder(a, b) : a.kind === 'merch' ? -1 : 1));
+    .filter((p) => SHOP_IDS.has(p.id))
+    .sort(merchOrder);
   const merch = list.filter((p) => p.kind === 'merch').map((p) => localize(p, lang === 'en' ? 0 : 1));
   const cols = width >= 900 ? 4 : width >= 600 ? 3 : 2;
   const inner = Math.min(width, maxWidth) - space.xl * 2;
@@ -46,11 +41,6 @@ export default function Shop() {
           'Barangan kecil yang dibuat bersama SIRAT: untuk berjurnal, menulis di bawah cahaya lilin, dan membawa sedikit SIRAT bersama anda.',
         )}
       />
-      <Row style={{ marginBottom: space.xl, flexWrap: 'wrap' }}>
-        {FILTERS.map((f) => (
-          <Chip key={f.key} label={t(f.label[0], f.label[1])} selected={filter === f.key} onPress={() => setFilter(f.key)} />
-        ))}
-      </Row>
       <ErrorText text={error} />
       {merch.length > 0 && <MerchShowcase items={merch} width={inner} />}
       {list.length === 0 && <Empty text={t('Nothing here yet. Check back soon.', 'Belum ada lagi. Datang semula nanti.')} />}
