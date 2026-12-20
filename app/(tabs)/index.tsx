@@ -65,7 +65,7 @@ export default function Home() {
           <View style={{ flex: wide ? 1 : undefined }}>
             <Kicker color={colors.gold}>SIRAT Shorts</Kicker>
             <Text style={{ fontFamily: fonts.display, fontSize: wide ? 60 : 44, lineHeight: wide ? 66 : 50, color: colors.parchment }}>
-              {t('Mistik atau Logik?', 'Benar atau Bisikan?')}
+              {t('Real or ritual?', 'Benar atau bisikan?')}
             </Text>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.sm, marginTop: space.xl }}>
               <Button title={t('Watch the shorts', 'Tonton shorts')} variant="gold" onPress={() => openShort(hero.id)} />
