@@ -53,8 +53,8 @@ export default function Home() {
 
   const ep = latestEpisode();
   const merch = (data?.products ?? []).filter((p) => p.kind === 'merch').sort(merchOrder);
-  // Shadow-play reels first, then the other shorts.
-  const ordered = [...SHORTS.filter((x) => x.id.startsWith('reel-')), ...SHORTS.filter((x) => !x.id.startsWith('reel-'))];
+  // The first short is the hero; the rest follow the magazine's order.
+  const ordered = SHORTS;
   const hero = ordered[0];
 
   return (

@@ -151,13 +151,13 @@ function Slide({
   const info = (
     <View>
       <Text style={{ fontFamily: fonts.sansSemi, fontSize: 11, letterSpacing: 1.6, color: colors.gold, textTransform: 'uppercase' }}>
-        {SERIES.name} · {s.label}
+        {SERIES.name} · {t(s.label[0], s.label[1])}
       </Text>
       <Text style={{ fontFamily: fonts.display, fontSize: wide ? 30 : 22, lineHeight: wide ? 37 : 28, color: colors.parchment, marginTop: space.sm }}>
         {s.title}
       </Text>
       <Text style={{ fontFamily: fonts.sans, fontSize: wide ? 15 : 13, lineHeight: wide ? 23 : 19, color: 'rgba(246,241,231,0.85)', marginTop: space.sm }}>
-        {s.caption}
+        {t(s.caption[0], s.caption[1])}
       </Text>
       {readBtn && <View style={{ marginTop: space.md }}>{readBtn}</View>}
       <View style={{ marginTop: space.md }}>
@@ -196,7 +196,7 @@ function Slide({
             onPress={() => setMuted(!muted)}
             style={{ backgroundColor: muted ? colors.gold : 'rgba(28,25,23,0.6)', paddingHorizontal: 10, paddingVertical: 5 }}>
             <Text style={{ fontFamily: fonts.sansSemi, fontSize: 11, letterSpacing: 1, color: muted ? colors.ink : colors.parchment, textTransform: 'uppercase' }}>
-              {muted ? '🔇 Tap for sound' : '🔊 Sound on'}
+              {muted ? t('🔇 Tap for sound', '🔇 Tekan untuk bunyi') : t('🔊 Sound on', '🔊 Bunyi hidup')}
             </Text>
           </Pressable>
         </View>
@@ -207,7 +207,7 @@ function Slide({
             pointerEvents="box-none"
             style={{ position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: space.md, paddingTop: space.sm, paddingBottom: space.md, backgroundColor: 'rgba(28,11,20,0.78)' }}>
             <Text numberOfLines={1} style={{ fontFamily: fonts.sansSemi, fontSize: 10, letterSpacing: 1.4, color: colors.gold, textTransform: 'uppercase' }}>
-              {SERIES.name} · {s.label}
+              {SERIES.name} · {t(s.label[0], s.label[1])}
             </Text>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: space.sm, marginTop: space.sm }}>
               {readBtn}
@@ -226,8 +226,8 @@ function Slide({
         <View style={{ width: 340 }}>
           {info}
           <View style={{ flexDirection: 'row', gap: space.sm, marginTop: space.xl }}>
-            <Arrow label="↑ Previous" disabled={n === 0} onPress={onPrev} />
-            <Arrow label="Next ↓" disabled={n === SHORTS.length - 1} onPress={onNext} />
+            <Arrow label={t('↑ Previous', '↑ Sebelum')} disabled={n === 0} onPress={onPrev} />
+            <Arrow label={t('Next ↓', 'Seterusnya ↓')} disabled={n === SHORTS.length - 1} onPress={onNext} />
           </View>
         </View>
       )}

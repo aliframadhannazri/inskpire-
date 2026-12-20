@@ -58,7 +58,7 @@ export function ShortCard({ s, width = 150, dark }: { s: Short; width?: number; 
           color: colors.gold,
           marginTop: space.sm,
         }}>
-        {s.label}
+        {t(s.label[0], s.label[1])}
       </Text>
       <Text numberOfLines={2} style={{ fontFamily: fonts.displaySemi, fontSize: 14, lineHeight: 19, color: dark ? colors.parchment : colors.ink, marginTop: 2 }}>
         {s.title}
