@@ -17,8 +17,8 @@ export default function About() {
         <Image source={LOGO} accessibilityLabel="Inkspire" style={{ width: logoW, height: logoW * (699 / 800) }} resizeMode="contain" />
         <Text style={{ fontFamily: fonts.displayItalic, fontSize: 17, lineHeight: 26, color: colors.muted, textAlign: 'center', marginTop: space.lg, maxWidth: 520 }}>
           {t(
-            'An indie magazine publisher on Malaysian cultural heritage across Malay, Chinese and Indian homes. SIRAT is our first issue.',
-            'Penerbit majalah bebas tentang warisan budaya Malaysia dalam rumah Melayu, Cina dan India. SIRAT ialah isu pertama kami.',
+            'An indie magazine publisher on Malaysian culture and folklore: Malay, Chinese and Indian Chronicles. SIRAT is our first issue.',
+            'Penerbit majalah bebas tentang budaya dan cerita rakyat Malaysia: Nukilan Melayu, Cina dan India. SIRAT ialah isu pertama kami.',
           )}
         </Text>
       </View>

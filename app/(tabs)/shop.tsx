@@ -42,8 +42,8 @@ export default function Shop() {
         kicker={t('The Inkspire Studio · Lookbook', 'Studio Inkspire · Katalog')}
         title={t('Objects for slow reading', 'Barangan untuk bacaan santai')}
         intro={t(
-          'Small things made alongside SIRAT: for journaling, for writing by candlelight, for carrying a little warisan with you.',
-          'Barangan kecil yang dibuat bersama SIRAT: untuk berjurnal, menulis di bawah cahaya lilin, dan membawa sedikit warisan bersama anda.',
+          'Small things made alongside SIRAT: for journaling, for writing by candlelight, for carrying a little of SIRAT with you.',
+          'Barangan kecil yang dibuat bersama SIRAT: untuk berjurnal, menulis di bawah cahaya lilin, dan membawa sedikit SIRAT bersama anda.',
         )}
       />
       <Row style={{ marginBottom: space.xl, flexWrap: 'wrap' }}>

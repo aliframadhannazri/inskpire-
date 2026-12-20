@@ -9,9 +9,9 @@ import { Gradient, Kicker, Tag } from './ui';
 import { useCategoryLabel, useLang } from '@/lib/i18n';
 
 const CATEGORY_COLOR: Record<string, string> = {
-  'Malay heritage': colors.plum,
-  'Chinese heritage': '#8A2F22',
-  'Indian heritage': '#7A5A1C',
+  'Malay Chronicles': colors.plum,
+  'Chinese Chronicles': '#8A2F22',
+  'Indian Chronicles': '#7A5A1C',
 };
 export const categoryColor = (c: string) => CATEGORY_COLOR[c] ?? colors.plum;
 

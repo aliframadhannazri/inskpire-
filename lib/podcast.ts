@@ -31,7 +31,7 @@ export type Episode = {
 
 export const SHOW = {
   name: 'INKSPIRE PRESENTS',
-  tagline: 'Conversations on warisan budaya and the pantang larang we grew up with.',
+  tagline: 'Conversations on Malaysian culture and the pantang larang we grew up with.',
 };
 
 export const EPISODES: Episode[] = [

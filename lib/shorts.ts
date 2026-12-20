@@ -37,7 +37,7 @@ export const SHORTS: Short[] = [
   {
     id: 'short-angka-4',
     title: '“Tingkat 3, terus tingkat 5. Di mana tingkat 4?”',
-    label: 'Warisan Cina · SIRAT 01',
+    label: 'Nukilan Cina · SIRAT 01',
     caption: 'In Mandarin, four (sì) sounds almost like death (sǐ). The fear of the number 4, in under a minute. Then read the full story.',
     video: require('../assets/reels/short-angka-4.mp4'),
     poster: require('../assets/reels/short-angka-4.jpg'),
@@ -49,7 +49,7 @@ export const SHORTS: Short[] = [
   {
     id: 'reel-01-pillow',
     title: '“Jangan duduk atas bantal, nanti tumbuh bisul.”',
-    label: 'Warisan Melayu',
+    label: 'Nukilan Melayu',
     caption: 'Why were we told a boil would grow if we sat on a pillow? Watch, then read the full story.',
     video: require('../assets/reels/reel-01-pillow-malay.mp4'),
     poster: require('../assets/reels/reel-01-pillow-malay.jpg'),
@@ -61,7 +61,7 @@ export const SHORTS: Short[] = [
   {
     id: 'reel-02-sweeping',
     title: '“Jangan sapu lantai hari pertama Tahun Baru Cina!”',
-    label: 'Warisan Cina',
+    label: 'Nukilan Cina',
     caption: 'Sweep on the first day of the new year and the luck goes out the door. Or does it?',
     video: require('../assets/reels/reel-02-sweeping-chinese.mp4'),
     poster: require('../assets/reels/reel-02-sweeping-chinese.jpg'),
@@ -73,7 +73,7 @@ export const SHORTS: Short[] = [
   {
     id: 'reel-03-nails',
     title: '“Jangan potong kuku lepas matahari terbenam!”',
-    label: 'Warisan India',
+    label: 'Nukilan India',
     caption: 'Why grandmother hid the scissors after sunset, in 20 seconds of shadow play.',
     video: require('../assets/reels/reel-03-nails-indian.mp4'),
     poster: require('../assets/reels/reel-03-nails-indian.jpg'),

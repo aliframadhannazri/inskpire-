@@ -252,7 +252,7 @@ export function Chip({ label, selected, onPress }: { label: string; selected?: b
   );
 }
 
-/** Category tag, e.g. "Malay heritage". Outline style, like a magazine section marker. */
+/** Category tag, e.g. "Malay Chronicles". Outline style, like a magazine section marker. */
 export function Tag({ label, color = colors.plum, solid }: { label: string; color?: string; solid?: boolean }) {
   return (
     <View

@@ -184,7 +184,7 @@ export function StoryQuiz({ storyId, questions }: { storyId: string; questions: 
     }
   };
 
-  const badge = score === questions.length ? 'Warisan Explorer' : score >= questions.length - 1 ? 'Penjaga Cerita' : 'Pencinta Warisan';
+  const badge = score === questions.length ? 'Nukilan Explorer' : score >= questions.length - 1 ? 'Penjaga Cerita' : 'Pencinta Nukilan';
 
   return (
     <View style={{ marginTop: space.xxl }}>

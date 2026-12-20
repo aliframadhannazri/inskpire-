@@ -8,14 +8,14 @@ import { MOCK_ISSUE_ID } from './mockIssue';
 //     • To show a full article, paste all its paragraphs and remove `excerpt: true`.
 //     • `saying` is the pantang larang itself.
 //     • Jendela Loka (the world section) was taken out of the app on Alif's request (2026-12-19);
-//       the app covers only the Malay, Chinese and Indian heritage stories.
+//       the app covers only the Malay, Chinese and Indian Chronicles stories.
 //     • `pages` is the article's length in the magazine (1 or 2); it sets the read time
 //       shown for excerpts.
 //     • To add a story, copy one { ... } block and give it a new id.
 
-export type Category = 'Malay heritage' | 'Chinese heritage' | 'Indian heritage';
+export type Category = 'Malay Chronicles' | 'Chinese Chronicles' | 'Indian Chronicles';
 
-export const CATEGORIES: Category[] = ['Malay heritage', 'Chinese heritage', 'Indian heritage'];
+export const CATEGORIES: Category[] = ['Malay Chronicles', 'Chinese Chronicles', 'Indian Chronicles'];
 
 export type Story = {
   id: string;
@@ -39,7 +39,7 @@ export const STORIES: Story[] = [
   {
     id: "jangan-bersiul-dalam-rumah",
     issueId: MOCK_ISSUE_ID,
-    category: "Malay heritage",
+    category: "Malay Chronicles",
     pages: 2,
     saying: "Jangan bersiul dalam rumah, nanti ular masuk!",
     title: "Jangan Bersiul dalam Rumah, Ular Mungkin Menanti",
@@ -54,7 +54,7 @@ export const STORIES: Story[] = [
   {
     id: "bersimpuh-atau-bersila",
     issueId: MOCK_ISSUE_ID,
-    category: "Malay heritage",
+    category: "Malay Chronicles",
     pages: 1,
     saying: "Duduk elok-elok sikit! Depan orang tua tu!",
     title: "Bersimpuh atau Bersila: Adat Melayu, Agama atau Sekadar Persepsi?",
@@ -69,7 +69,7 @@ export const STORIES: Story[] = [
   {
     id: "jangan-duduk-atas-bantal",
     issueId: MOCK_ISSUE_ID,
-    category: "Malay heritage",
+    category: "Malay Chronicles",
     pages: 1,
     saying: "Jangan duduk atas bantal! Nanti tumbuh bisul!",
     title: "Jangan Duduk Atas Bantal! Nanti Tumbuh Bisul!",
@@ -84,7 +84,7 @@ export const STORIES: Story[] = [
   {
     id: "langkah-bendul",
     issueId: MOCK_ISSUE_ID,
-    category: "Malay heritage",
+    category: "Malay Chronicles",
     pages: 2,
     saying: "Adik tak boleh kahwin dulu sebelum kakak.",
     title: "Restu yang Terbelah: Membongkar Dilema Langkah Bendul Antara Tekanan Sosial dan Kebebasan Memilih",
@@ -100,7 +100,7 @@ export const STORIES: Story[] = [
   {
     id: "sapu-malam-rezeki-lari",
     issueId: MOCK_ISSUE_ID,
-    category: "Malay heritage",
+    category: "Malay Chronicles",
     pages: 1,
     saying: "Jangan sapu rumah malam-malam, nanti rezeki hilang!",
     title: "Sapu Sampah di Waktu Malam, Rezeki Lari?",
@@ -115,7 +115,7 @@ export const STORIES: Story[] = [
   {
     id: "jangan-menyanyi-di-dapur",
     issueId: MOCK_ISSUE_ID,
-    category: "Malay heritage",
+    category: "Malay Chronicles",
     pages: 2,
     saying: "Jangan menyanyi di dapur, nanti berkahwin dengan lelaki tua.",
     title: "Jangan Menyanyi di Dapur, Nanti Bersuami Tua!",
@@ -130,7 +130,7 @@ export const STORIES: Story[] = [
   {
     id: "dah-senja-masuk-rumah",
     issueId: MOCK_ISSUE_ID,
-    category: "Malay heritage",
+    category: "Malay Chronicles",
     pages: 1,
     saying: "Dah senja ni, masuk rumah!",
     title: "Dah Senja, Masuk Rumah! Mitos Lama atau Nasihat Penuh Makna?",
@@ -144,7 +144,7 @@ export const STORIES: Story[] = [
   {
     id: "bila-seks-jadi-tabu",
     issueId: MOCK_ISSUE_ID,
-    category: "Malay heritage",
+    category: "Malay Chronicles",
     pages: 1,
     saying: "Benda macam tu tak elok ditanya.",
     title: "Bila Seks Jadi Tabu, Siapa yang Mengajar Kita",
@@ -158,7 +158,7 @@ export const STORIES: Story[] = [
   {
     id: "pantang-44-hari",
     issueId: MOCK_ISSUE_ID,
-    category: "Malay heritage",
+    category: "Malay Chronicles",
     pages: 2,
     saying: "Jangan makan sembarangan, nanti luka lambat sembuh!",
     title: "Pantang 44 Hari: Salah Makan, Luka Lambat Sembuh?",
@@ -173,7 +173,7 @@ export const STORIES: Story[] = [
   {
     id: "orang-tua-makan-dahulu",
     issueId: MOCK_ISSUE_ID,
-    category: "Chinese heritage",
+    category: "Chinese Chronicles",
     pages: 2,
     saying: "Tunggu orang tua angkat penyepit dulu.",
     title: "Mengapa Orang yang Lebih Tua Makan Dahulu dalam Hidangan Keluarga Cina?",
@@ -188,7 +188,7 @@ export const STORIES: Story[] = [
   {
     id: "angka-4",
     issueId: MOCK_ISSUE_ID,
-    category: "Chinese heritage",
+    category: "Chinese Chronicles",
     pages: 1,
     saying: "Elakkan nombor 4.",
     title: "Angka 4: Mengapa Sebuah Nombor Boleh Membawa Ketakutan?",
@@ -202,7 +202,7 @@ export const STORIES: Story[] = [
   {
     id: "tangisan-tahun-baharu-cina",
     issueId: MOCK_ISSUE_ID,
-    category: "Chinese heritage",
+    category: "Chinese Chronicles",
     pages: 2,
     saying: "Jangan menangis pada hari pertama Tahun Baharu Cina.",
     title: "Tangisan Si Kecil di Tahun Baharu Cina, Pembawa Nasib Malang?",
@@ -216,7 +216,7 @@ export const STORIES: Story[] = [
   {
     id: "kematian-bukan-pengakhiran",
     issueId: MOCK_ISSUE_ID,
-    category: "Chinese heritage",
+    category: "Chinese Chronicles",
     pages: 1,
     saying: "Jangan bercakap tentang kematian.",
     title: "Kematian Bukanlah Pengakhiran",
@@ -230,7 +230,7 @@ export const STORIES: Story[] = [
   {
     id: "hadiah-jam-tangan",
     issueId: MOCK_ISSUE_ID,
-    category: "Chinese heritage",
+    category: "Chinese Chronicles",
     pages: 2,
     saying: "Jangan hadiahkan jam.",
     title: "Hadiah atau Petanda Maut? Anatomi di Sebalik Pantang Larang Pemberian Jam Tangan",
@@ -244,7 +244,7 @@ export const STORIES: Story[] = [
   {
     id: "sebulan-tanpa-mandi",
     issueId: MOCK_ISSUE_ID,
-    category: "Chinese heritage",
+    category: "Chinese Chronicles",
     pages: 1,
     saying: "Jangan mandi dahulu! Badan masih lemah. Nanti masuk angin!",
     title: "Sebulan Tanpa Mandi? Rahsia Ibu Cina Selepas Bersalin",
@@ -258,7 +258,7 @@ export const STORIES: Story[] = [
   {
     id: "cermin-menghadap-katil",
     issueId: MOCK_ISSUE_ID,
-    category: "Chinese heritage",
+    category: "Chinese Chronicles",
     pages: 2,
     saying: "Jangan letak cermin menghadap katil.",
     title: "Misteri Feng Shui di Sebalik Cermin yang Menghadap Katil",
@@ -272,7 +272,7 @@ export const STORIES: Story[] = [
   {
     id: "terpijak-kaki-sentuh-kepala",
     issueId: MOCK_ISSUE_ID,
-    category: "Indian heritage",
+    category: "Indian Chronicles",
     pages: 2,
     saying: "Terpijak kaki? Sentuh, kemudian bawa tangan ke mata.",
     title: "Terpijak Kaki, Sentuh Kepala: Apa Makna di Sebalik Adab Ini?",
@@ -286,7 +286,7 @@ export const STORIES: Story[] = [
   {
     id: "lipat-daun-pisang",
     issueId: MOCK_ISSUE_ID,
-    category: "Indian heritage",
+    category: "Indian Chronicles",
     pages: 1,
     saying: "Lipat daun pisang ke arah diri selepas makan.",
     title: "Lipat Daun Pisang, Jaga Adab",
@@ -300,7 +300,7 @@ export const STORIES: Story[] = [
   {
     id: "jathagam",
     issueId: MOCK_ISSUE_ID,
-    category: "Indian heritage",
+    category: "Indian Chronicles",
     pages: 2,
     saying: "Jathagam mesti serasi sebelum berkahwin.",
     title: "Cinta Melawan Tradisi? Apabila Jathagam Menentukan Pilihan Hati",
@@ -314,7 +314,7 @@ export const STORIES: Story[] = [
   {
     id: "warisan-tradisi",
     issueId: MOCK_ISSUE_ID,
-    category: "Indian heritage",
+    category: "Indian Chronicles",
     pages: 1,
     saying: "Ikut pilihan keluarga.",
     title: "Warisan Tradisi, Pengorbanan Generasi",
@@ -328,7 +328,7 @@ export const STORIES: Story[] = [
   {
     id: "benda-jatuh-petanda-buruk",
     issueId: MOCK_ISSUE_ID,
-    category: "Indian heritage",
+    category: "Indian Chronicles",
     pages: 1,
     saying: "Gambar jatuh, cermin pecah: petanda buruk.",
     title: "Bila Benda Jatuh, Adakah Sesuatu yang Buruk Bakal Berlaku?",
@@ -342,7 +342,7 @@ export const STORIES: Story[] = [
   {
     id: "gerhana-ibu-mengandung",
     issueId: MOCK_ISSUE_ID,
-    category: "Indian heritage",
+    category: "Indian Chronicles",
     pages: 2,
     saying: "Masa gerhana, ibu mengandung jangan keluar rumah.",
     title: "Saat Gerhana Berlaku, Ibu Mengandung Dilarang Keluar. Mengapa?",
@@ -356,7 +356,7 @@ export const STORIES: Story[] = [
   {
     id: "mata-jahat",
     issueId: MOCK_ISSUE_ID,
-    category: "Indian heritage",
+    category: "Indian Chronicles",
     pages: 1,
     saying: "Calit titik hitam di dahi bayi.",
     title: "Mata Jahat: Bila Pandangan Membawa Padah",
@@ -370,7 +370,7 @@ export const STORIES: Story[] = [
   {
     id: "pantang-ibu-lepas-bersalin",
     issueId: MOCK_ISSUE_ID,
-    category: "Indian heritage",
+    category: "Indian Chronicles",
     pages: 2,
     saying: "Jangan pijak lantai sejuk, jangan makan buah “sejuk”, jangan keluar rumah.",
     title: "Selepas Bersalin, Banyak Pantang Perlu Dijaga. Apa yang Sebenarnya Berlaku dalam Keluarga India?",
@@ -384,7 +384,7 @@ export const STORIES: Story[] = [
   {
     id: "potong-kuku-waktu-malam",
     issueId: MOCK_ISSUE_ID,
-    category: "Indian heritage",
+    category: "Indian Chronicles",
     pages: 1,
     saying: "Jangan potong kuku waktu malam! Nanti bawa nasib malang!",
     title: "Makna Tersembunyi di Sebalik Tradisi Tidak Memotong Kuku pada Waktu Malam",
