@@ -85,7 +85,7 @@ export default function Home() {
         <SectionHeader kicker={SERIES.name} title={t('Shadows behind the taboo.', 'Bayang di sebalik pantang.')} subtitle={t('Every taboo, a shadow. Sound on.', 'Setiap pantang, satu bayang. Hidupkan bunyi.')} action={t('All shorts', 'Semua shorts')} onAction={() => router.push('/shorts')} />
         <ShortsStrip items={ordered.slice(1)} width={wide ? 190 : 150} />
 
-        {/* ── Paywall: the full stories cost RM19.90 ───── */}
+        {/* ── Paywall: the full stories cost RM13.90 ───── */}
         <UnlockCard />
 
         {/* ── Podcast spotlight ────────────────────────── */}
@@ -124,7 +124,7 @@ export default function Home() {
         {/* ── Merch strip ──────────────────────────────── */}
         {merch.length > 0 && (
           <>
-            <SectionHeader kicker={t('The Inkspire Studio', 'Studio Inkspire')} title={t('Made for readers', 'Dibuat untuk pembaca')} action={t('See the shop', 'Lihat kedai')} onAction={() => router.push('/shop')} />
+            <SectionHeader kicker={t('The Inkspire Studio · now in 3D', 'Studio Inkspire · kini dalam 3D')} title={t('Made for readers', 'Dibuat untuk pembaca')} action={t('Spin in 3D', 'Pusing 3D')} onAction={() => router.push('/shop')} />
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: space.lg }}>
               {merch.map((p, i) => (
                 <ProductCard key={p.id} p={p} index={i} width={wide ? 200 : 160} />

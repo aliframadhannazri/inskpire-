@@ -19,7 +19,7 @@ export default function IssuePage() {
   const { unlocked } = useDemoUnlock();
   const { data, loading, error } = useQuery(async () => {
     const issue = await orOffline(async () => must<Issue>(await supabase.from('issues').select('*').eq('id', id).single()), OFFLINE_ISSUE);
-    // No free pages: the full issue unlocks for RM19.90 (see components/Unlock.tsx).
+    // No free pages: the full issue unlocks for RM13.90 (see components/Unlock.tsx).
     const owned = await orOffline(async () => (await ownedIssueIds(session?.user.id)).has(id), false);
     return { issue, owned };
   }, [id, session?.user.id]);

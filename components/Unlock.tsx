@@ -10,11 +10,11 @@ import { MOCK_ISSUE_ID, MOCK_PAGES } from '@/lib/mockIssue';
 import { STORIES } from '@/lib/stories';
 
 // ✏️  Price to unlock the full online SIRAT 01. Same price as the website's "Unlock full issue" section.
-export const SIRAT01_PRICE = 'RM19.90';
+export const SIRAT01_PRICE = 'RM13.90';
 
 /**
  * "Read more / Unlock full issue" card. The shorts and openings are free; the full stories and
- * the whole magazine are behind RM19.90. Real payment isn't switched on yet: the button opens the
+ * the whole magazine are behind RM13.90. Real payment isn't switched on yet: the button opens the
  * demo checkout (components/MockCheckout.tsx), which unlocks SIRAT 01 on this device. Once unlocked,
  * the card turns into a short "unlocked" note with a link to the full issue.
  */
@@ -104,7 +104,7 @@ export function UnlockCard({ showCover = true }: { showCover?: boolean }) {
         <MockCheckout
           visible={open}
           kind="issue"
-          lines={[{ label: t('SIRAT 01 · Full issue (online)', 'SIRAT 01 · Isu penuh (dalam talian)'), amount_cents: 1990 }]}
+          lines={[{ label: t('SIRAT 01 · Full issue (online)', 'SIRAT 01 · Isu penuh (dalam talian)'), amount_cents: 1390 }]}
           onPaid={() => setPaid(true)}
           onClose={() => {
             // Unlock when the sheet closes, so the success screen isn't swept away mid-view.

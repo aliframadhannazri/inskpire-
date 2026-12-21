@@ -31,10 +31,10 @@ export const MERCH: MerchInfo[] = [
   },
   {
     id: '22222222-0000-0000-0000-000000000002',
-    name: ['SIRAT Journaling Book', 'Buku Jurnal SIRAT'],
+    name: ['SIRAT Diary', 'Diari SIRAT'],
     description: [
-      'Record the taboos and folklore passed down in your family.',
-      'Catat pantang larang dan cerita rakyat yang diwarisi dalam keluarga anda.',
+      'A diary to record the taboos and folklore passed down in your family.',
+      'Diari untuk mencatat pantang larang dan cerita rakyat yang diwarisi dalam keluarga anda.',
     ],
     price_cents: 3990,
   },
@@ -49,10 +49,10 @@ export const MERCH: MerchInfo[] = [
   },
   {
     id: '22222222-0000-0000-0000-000000000003',
-    name: ['Executive Pen', 'Eksekutif Pen'],
+    name: ['INKSPIRE Pen', 'INKSPIRE Pen'],
     description: [
-      'Maroon and gold executive pen presented in a coffin-shaped case.',
-      'Pen eksekutif maroon dan emas dalam kotak berbentuk keranda.',
+      'Maroon and gold INKSPIRE pen, presented in a coffin-shaped case.',
+      'Pen INKSPIRE maroon dan emas, dalam kotak berbentuk keranda.',
     ],
     price_cents: 5990,
   },

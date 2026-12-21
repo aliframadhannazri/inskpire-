@@ -1,5 +1,6 @@
 import { Text, useWindowDimensions, View } from 'react-native';
 import { PageHead } from '@/components/editorial';
+import { Merch3D } from '@/components/Merch3D';
 import { MerchShowcase } from '@/components/MerchShowcase';
 import { ProductCard } from '@/components/ProductCard';
 import { localize, MERCH, merchOrder } from '@/lib/merch';
@@ -37,12 +38,17 @@ export default function Shop() {
         kicker={t('The Inkspire Studio · Lookbook', 'Studio Inkspire · Katalog')}
         title={t('Objects for slow reading', 'Barangan untuk bacaan santai')}
         intro={t(
-          'Small things made alongside SIRAT: for journaling, for writing by candlelight, for carrying a little of SIRAT with you.',
-          'Barangan kecil yang dibuat bersama SIRAT: untuk berjurnal, menulis di bawah cahaya lilin, dan membawa sedikit SIRAT bersama anda.',
+          'Small things made alongside SIRAT: for keeping a diary, for writing by candlelight, for carrying a little of SIRAT with you.',
+          'Barangan kecil yang dibuat bersama SIRAT: untuk menulis diari, menulis di bawah cahaya lilin, dan membawa sedikit SIRAT bersama anda.',
         )}
       />
       <ErrorText text={error} />
       {merch.length > 0 && <MerchShowcase items={merch} width={inner} />}
+      <Text style={{ fontFamily: fonts.sansSemi, fontSize: 11, letterSpacing: 1.6, color: colors.rose, textTransform: 'uppercase', marginTop: space.xl, marginBottom: space.sm }}>
+        {t('3D studio · drag to spin', 'Studio 3D · seret untuk pusing')}
+      </Text>
+      <Merch3D />
+      <View style={{ height: space.xl }} />
       {list.length === 0 && <Empty text={t('Nothing here yet. Check back soon.', 'Belum ada lagi. Datang semula nanti.')} />}
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap }}>
         {list.map((p, i) => (

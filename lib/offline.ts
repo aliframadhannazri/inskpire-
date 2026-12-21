@@ -11,7 +11,7 @@ export const OFFLINE_ISSUE: Issue = {
   title: 'SIRAT',
   description: 'Dari Sirat ke Hakikat',
   cover_url: null,
-  digital_price_cents: 1990,
+  digital_price_cents: 1390,
   preview_pages: 0,
   digital_release_date: null,
   published: true,
