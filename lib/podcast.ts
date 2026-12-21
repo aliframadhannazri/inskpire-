@@ -5,8 +5,8 @@ import type { ImageSourcePropType } from 'react-native';
 // ✏️  HOW TO UPDATE
 //   • Paste the real links into `links` (full https:// addresses). Buttons for
 //     missing links show as "soon".
-//   • For the player to play the video inside the app (web), add the YouTube link;
-//     the video id is read from it automatically.
+//   • The episode video plays inside the app from `video` (an MP4 in assets/podcast/)
+//     with `poster` as its still. Without a video, a YouTube link is embedded instead.
 //   • Fill in `chapters` with the real timestamps (mm:ss or h:mm:ss) and topics.
 //   • Cover art: put an image in assets/podcast/ and set
 //     cover: require('../assets/podcast/ep1.jpg'). Without one, a designed cover is drawn.
@@ -18,12 +18,19 @@ export type Chapter = { time: string; topic: string };
 export type Episode = {
   number: number;
   title: string;
+  /** Bahasa Melayu title and description, shown when the app is in BM. */
+  titleMs?: string;
   status: 'out' | 'upcoming';
   description: string;
+  descriptionMs?: string;
   releaseDate?: string; // e.g. '2026-12-20'
   duration?: string; // e.g. '42 min'
   guests?: string;
   cover?: ImageSourcePropType;
+  /** Episode video bundled with the app, e.g. require('../assets/podcast/episode-1.mp4'). */
+  video?: number;
+  /** Still shown before the video starts. */
+  poster?: ImageSourcePropType;
   links: { youtube?: string; tiktok?: string; spotify?: string };
   chapters: Chapter[];
   placeholder?: boolean;
@@ -43,6 +50,8 @@ export const EPISODES: Episode[] = [
       'In our first episode, the Inkspire team sits down to unpack the pantang larang we grew up hearing, from Malay, Chinese and Indian homes. Are they superstition, or old wisdom in disguise? We share family stories, test a few beliefs against logic, and ask what is worth keeping.',
     duration: undefined, // PLACEHOLDER: e.g. '42 min'
     guests: 'The Inkspire team', // PLACEHOLDER
+    video: require('../assets/podcast/episode-1.mp4'),
+    poster: require('../assets/podcast/episode-1-poster.jpg'),
     links: {
       youtube: '', // PLACEHOLDER: paste the YouTube link
       tiktok: '', // PLACEHOLDER: paste the TikTok link
@@ -62,12 +71,18 @@ export const EPISODES: Episode[] = [
   },
   {
     number: 2,
-    title: 'Title to be announced',
-    status: 'upcoming',
-    description: 'The next conversation in the series. Details coming soon.',
+    title: 'Fear or Protection?',
+    titleMs: 'Takut atau Terlindung?',
+    status: 'out',
+    description:
+      'Were taboos created to scare us, or do they actually exist to protect us? We unpack the hidden meaning behind old warnings.',
+    descriptionMs:
+      'Adakah pantang larang dicipta untuk menakut-nakutkan kita, atau sebenarnya wujud untuk melindungi? Kami kupas sisi tersirat di sebalik larangan lama.',
+    guests: 'The Inkspire team',
+    video: require('../assets/podcast/episode-2.mp4'),
+    poster: require('../assets/podcast/episode-2-poster.jpg'),
     links: {},
     chapters: [],
-    placeholder: true,
   },
   {
     number: 3,
@@ -87,6 +102,11 @@ export function latestEpisode() {
 
 export function upcomingEpisodes() {
   return EPISODES.filter((e) => e.status === 'upcoming').sort((a, b) => a.number - b.number);
+}
+
+/** Every released episode, newest first. */
+export function releasedEpisodes() {
+  return EPISODES.filter((e) => e.status === 'out').sort((a, b) => b.number - a.number);
 }
 
 export function pastEpisodes() {

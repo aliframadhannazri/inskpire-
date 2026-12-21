@@ -1,5 +1,6 @@
 import { router } from 'expo-router';
-import { useState } from 'react';
+import { VideoView, type VideoPlayer } from 'expo-video';
+import { useEffect, useState } from 'react';
 import { Image, Linking, Platform, Pressable, Text, View, ViewStyle } from 'react-native';
 import { colors, fonts, space } from '@/constants/theme';
 import { SHOW, toSeconds, youtubeId, type Episode } from '@/lib/podcast';
@@ -121,8 +122,9 @@ function open(url: string) {
  * Episode player. On the web, a YouTube link plays inside the app. Otherwise it shows the
  * player controls and opens the episode on YouTube / Spotify / TikTok.
  */
-export function PodcastPlayer({ ep }: { ep: Episode }) {
+export function PodcastPlayer({ ep, player }: { ep: Episode; player?: VideoPlayer | null }) {
   const [note, setNote] = useState<string | null>(null);
+  if (ep.video && player) return <PodcastVideo ep={ep} player={player} />;
   const yt = youtubeId(ep.links.youtube);
   const firstLink = ep.links.youtube || ep.links.spotify || ep.links.tiktok;
 
@@ -174,6 +176,58 @@ export function PodcastPlayer({ ep }: { ep: Episode }) {
   );
 }
 
+/** The episode video, played inside the app. Shows the poster until play is pressed. */
+function PodcastVideo({ ep, player }: { ep: Episode; player: VideoPlayer }) {
+  const [started, setStarted] = useState(false);
+  useEffect(() => {
+    const sub = player.addListener('playingChange', ({ isPlaying }) => isPlaying && setStarted(true));
+    return () => sub.remove();
+  }, [player]);
+  return (
+    <View style={{ width: '100%', aspectRatio: 16 / 9, backgroundColor: '#000' }}>
+      <VideoView
+        player={player}
+        style={{ width: '100%', height: '100%' }}
+        contentFit="contain"
+        nativeControls={started}
+        fullscreenOptions={{ enable: true }}
+        allowsPictureInPicture
+      />
+      {!started && (
+        <Pressable
+          accessibilityLabel={`Play Episod ${ep.number}`}
+          onPress={() => {
+            setStarted(true);
+            player.play();
+          }}
+          style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, alignItems: 'center', justifyContent: 'center' }}>
+          {ep.poster && (
+            <Image source={ep.poster} resizeMode="cover" style={{ position: 'absolute', width: '100%', height: '100%' }} />
+          )}
+          <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(28,25,23,0.25)' }} />
+          <View
+            style={{
+              width: 72,
+              height: 72,
+              borderRadius: 36,
+              backgroundColor: colors.gold,
+              alignItems: 'center',
+              justifyContent: 'center',
+              shadowColor: '#000',
+              shadowOpacity: 0.5,
+              shadowRadius: 14,
+            }}>
+            <Text style={{ fontSize: 26, color: colors.plumDeep, marginLeft: 5 }}>▶</Text>
+          </View>
+          <Text style={{ fontFamily: fonts.sansSemi, fontSize: 12, letterSpacing: 2, color: colors.parchment, marginTop: space.md }}>
+            TONTON EPISOD {ep.number}
+          </Text>
+        </Pressable>
+      )}
+    </View>
+  );
+}
+
 /** Watch / listen buttons. Missing links show as "soon". */
 export function PlatformLinks({ ep, dark }: { ep: Episode; dark?: boolean }) {
   const items = [
@@ -205,16 +259,22 @@ export function PlatformLinks({ ep, dark }: { ep: Episode; dark?: boolean }) {
   );
 }
 
-/** Timestamped topics. Tapping one opens YouTube at that moment, when the link is set. */
-export function Chapters({ ep }: { ep: Episode }) {
+/** Timestamped topics. Tapping one jumps the in-app video there, or opens YouTube at that moment. */
+export function Chapters({ ep, player }: { ep: Episode; player?: VideoPlayer | null }) {
   const yt = youtubeId(ep.links.youtube);
+  const local = !!(ep.video && player);
   return (
     <View>
       {ep.chapters.map((c, i) => (
         <Pressable
           key={i}
-          disabled={!yt}
-          onPress={() => yt && open(`https://www.youtube.com/watch?v=${yt}&t=${toSeconds(c.time)}s`)}
+          disabled={!local && !yt}
+          onPress={() => {
+            if (local && player) {
+              player.currentTime = toSeconds(c.time);
+              player.play();
+            } else if (yt) open(`https://www.youtube.com/watch?v=${yt}&t=${toSeconds(c.time)}s`);
+          }}
           style={({ pressed }) => ({
             flexDirection: 'row',
             gap: space.lg,
