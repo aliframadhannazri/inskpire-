@@ -72,7 +72,20 @@ nav .links a{text-decoration:none;opacity:.85}nav .links a:hover{opacity:1;color
 .rlist small{color:#cdb99a;font-size:12px;white-space:nowrap}
 @media(max-width:760px){.reels{grid-template-columns:1fr}.phone{max-width:320px;margin:0 auto}}
 .shop{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
-.item{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;}
+.shop{perspective:900px}.item{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .25s ease;transform-style:preserve-3d}
+#storyGrid{perspective:1000px}.story{transition:transform .25s ease;transform-style:preserve-3d}
+.studio{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.stage3dk{position:relative;aspect-ratio:1/1;max-height:580px;margin-inline:auto;width:100%;border-radius:20px;background:radial-gradient(70% 70% at 50% 40%,#800020,#5E0B15 45%,#2D030B 80%);border:1px solid #c6a15b44;overflow:hidden}
+#merch3d{width:100%;height:100%;display:block;touch-action:none;cursor:grab}#merch3d:active{cursor:grabbing}
+.stage3dk .spin{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;align-items:center;gap:14px;font-size:14px;color:#e9dfcf;pointer-events:none}
+.stage3dk .spin button{pointer-events:auto;width:44px;height:44px;border-radius:50%;border:1.5px solid #c6a15b99;background:#3B0712cc;color:var(--parch);font-size:22px;cursor:pointer}
+.mpick{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.mpick button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #c6a15b88;background:none;color:var(--parch);font:500 15px Inter,sans-serif;cursor:pointer}
+.mpick button[aria-pressed=true]{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.mpick button:focus-visible,.stage3dk .spin button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.mpanel h3{font-size:clamp(26px,3vw,34px);color:var(--gold)}.mpanel p{color:#e2d5c0;max-width:46ch}.mpanel .mprice{font:700 22px Inter,sans-serif;color:var(--parch)}
+@media(max-width:820px){.studio{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.item,.story{transition:none}}
 .item img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
 .item div{padding:16px 18px 20px}.item h3{font:600 17px Inter,sans-serif}.item p{margin:4px 0 0;color:var(--soft);font-size:14px}
 .pod{display:grid;gap:clamp(28px,5vw,64px);grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start}
@@ -184,9 +197,9 @@ footer b{font-family:"Playfair Display",serif;color:var(--parch);letter-spacing:
 
 <header id="top"><div class="wrap"><nav>
  <a class="logo" href="#home"><img src="img/logo-mark.png" alt="" width="34" height="32">INKSPIRE</a>
- <div class="links"><a href="#shorts">Shorts</a><a href="#stories" data-t="n2">Stories</a><a href="#unlock" data-t="n1">Full issue</a><a href="#shop" data-t="n3">Shop</a><a href="#podcast">Podcast</a><a href="#app" data-t="n7">App</a><a href="#about" data-t="n6">About</a><a href="#submit" data-t="n4">Send a story</a></div>
+ <div class="links"><a href="#shorts">Shorts</a><a href="#stories" data-t="n2">Stories</a><a href="#unlock" data-t="n1">Full issue</a><a href="#shop" data-t="n3">Shop</a><a href="#studio">3D</a><a href="#podcast">Podcast</a><a href="#app" data-t="n7">App</a><a href="#about" data-t="n6">About</a><a href="#submit" data-t="n4">Send a story</a></div>
  <div class="lang" role="group" aria-label="Language / Bahasa"><button type="button" data-l="ms" lang="ms">BM</button><button type="button" data-l="en" lang="en">EN</button></div>
- <a class="btn gold buy" href="#unlock" data-t="n5">Unlock · RM19.90</a>
+ <a class="btn gold buy" href="#unlock" data-t="n5">Unlock · RM13.90</a>
 </nav></div></header>
 
 <main>
@@ -224,9 +237,9 @@ footer b{font-family:"Playfair Display",serif;color:var(--parch);letter-spacing:
   <div class="kicker" data-t="u0">SIRAT 01 · Full issue</div>
   <h2 style="margin-top:10px" data-t="u1">Read more: unlock the full issue</h2>
   <p class="sub" data-t="u2">Every story in SIRAT 01, in full: what each pantang larang means, where it comes from, and whether it is real or ritual.</p>
-  <div class="price"><b>RM19.90</b><span data-t="u3">One-time payment · read on the web and in the Inkspire app</span></div>
+  <div class="price"><b>RM13.90</b><span data-t="u3">One-time payment · read on the web and in the Inkspire app</span></div>
   <ul class="perks"><li data-t="u4">25 full stories from the Malay, Chinese and Indian Chronicles, as printed</li><li data-t="u5">Read on your phone or computer, any time</li><li data-t="u6">Published by INKSPIRE — an independent Malaysian culture &amp; folklore magazine</li></ul>
-  <div class="row"><button class="btn gold" type="button" id="unlockBtn" data-t="u7">Unlock for RM19.90</button></div>
+  <div class="row"><button class="btn gold" type="button" id="unlockBtn" data-t="u7">Unlock for RM13.90</button></div>
   <p class="note" id="unlockedNote" hidden></p>
  </div>
 </div></section>
@@ -240,6 +253,24 @@ footer b{font-family:"Playfair Display",serif;color:var(--parch);letter-spacing:
   <div class="sel"><div class="kicker" id="selN"></div><h3 id="selT"></h3><p id="selD"></p><b class="tagp" id="selP"></b><div class="row" style="margin-top:14px"><button type="button" class="btn gold" id="selBuy" data-t="b0">Buy now</button></div></div>
  </div>
  <div class="grid shop" id="shopGrid"></div>
+</div></section>
+
+<section class="band dark" id="studio"><div class="wrap">
+ <div class="kicker" data-t="k0">Merch studio · 3D</div>
+ <h2 style="margin-top:10px" data-t="k1">Turn it over in your hands</h2>
+ <p class="sub" data-t="k2">All five SIRAT pieces, built in 3D. Drag to spin each one and look at it from every side.</p>
+ <div class="studio">
+  <div class="stage3dk"><canvas id="merch3d" aria-label="Rotatable 3D merch model" data-ta="k3"></canvas>
+   <div class="spin"><button type="button" id="kspinL" aria-label="Rotate left" data-ta="k4">‹</button><span data-t="k5">Drag to rotate</span><button type="button" id="kspinR" aria-label="Rotate right" data-ta="k6">›</button></div>
+  </div>
+  <div class="mpanel">
+   <div class="mpick" id="mpick" role="group" aria-label="Choose an item" data-ta="k7"></div>
+   <h3 id="mname"></h3>
+   <p id="mdesc"></p>
+   <p class="mprice" id="mprice"></p>
+   <p class="note" data-t="k8">3D models of the SIRAT merch. The photos are in the shop above.</p>
+  </div>
+ </div>
 </div></section>
 
 
@@ -379,11 +410,11 @@ const READY=["m-bantal", "m-bersiul", "m-sapu-malam", "m-senja", "m-dapur", "m-b
 const MERCH=[
  {i:'m-hoodie',p:'RM89.90',t:['SIRAT Jacket','Jacket SIRAT'],d:['Maroon zip jacket with the INKSPIRE emblem on the chest and the SIRAT moth on the back','Jaket zip maroon dengan lambang INKSPIRE di dada dan rama-rama SIRAT di belakang']},
  {i:'m-mirror',p:'RM29.90',t:['SIRAT Hand Mirror','Cermin Tangan SIRAT'],d:['Antique brass hand mirror adorned with the SIRAT moth','Cermin tangan tembaga antik yang dihiasi rama-rama SIRAT']},
- {i:'m-journal',p:'RM39.90',t:['SIRAT Journaling Book','Buku Jurnal SIRAT'],d:['Record the taboos and folklore passed down in your family','Catat pantang larang dan cerita rakyat yang diwarisi dalam keluarga anda']},
+ {i:'m-journal',p:'RM39.90',t:['SIRAT Diary','Diari SIRAT'],d:['A diary to record the taboos and folklore passed down in your family','Diari untuk mencatat pantang larang dan cerita rakyat yang diwarisi dalam keluarga anda']},
  {i:'m-candle',p:'RM14.90',t:['SIRAT Aromatherapy Candle','Lilin Aromaterapi SIRAT'],d:['Warm aromatherapy scent crafted for late-night reading','Haruman aromaterapi yang hangat untuk bacaan lewat malam']},
- {i:'m-pen',p:'RM59.90',t:['Executive Pen','Eksekutif Pen'],d:['Maroon and gold executive pen presented in a coffin-shaped case','Pen eksekutif maroon dan emas dalam kotak berbentuk keranda']}];
+ {i:'m-pen',p:'RM59.90',t:['INKSPIRE Pen','INKSPIRE Pen'],d:['Maroon and gold INKSPIRE pen, presented in a coffin-shaped case','Pen INKSPIRE maroon dan emas, dalam kotak berbentuk keranda']}];
 const CHAP=[['00:00','Welcome to INKSPIRE PRESENTS','Selamat datang ke INKSPIRE PRESENTS'],['02:30','What counts as pantang larang?','Apa itu pantang larang?'],['08:00','Jangan duduk atas bantal: Malay household rules','Jangan duduk atas bantal: peraturan rumah orang Melayu'],['15:00','No sweeping on Chinese New Year','Larangan menyapu pada Tahun Baru Cina'],['22:00','Nails, scissors and sunset in Indian homes','Kuku, gunting dan senja dalam rumah orang India'],['30:00','Whistling at night: mistik atau logik?','Bersiul waktu malam: mistik atau logik?'],['38:00','Your stories, and what we keep','Kisah anda, dan apa yang patut kita kekalkan']];
-const MS={m5:'Barangan seterusnya',m4:'Seret untuk pusing',m3:'Barangan sebelum',m2:'Paparan cenderamata berputar',b0:'Beli sekarang',a5:'Menghasilkan penerbitan majalah bercetak dan digital yang berkualiti dengan mengetengahkan isu secara terbuka dan beretika bagi meningkatkan kesedaran, mencabar stigma serta menggalakkan pemikiran kritis dalam masyarakat.',a3:'Menjadi sebuah syarikat penerbitan majalah yang berpengaruh dalam membuka perspektif masyarakat melalui penyampaian kandungan yang berani, kreatif dan bermakna.',a4:'Misi',a2:'Visi',a1:'Berani, kreatif, bermakna',a0:'Tentang Inkspire',q4:'Kod QR untuk membuka aplikasi Inkspire',q3:'Buka aplikasi',q2:'Imbas dengan kamera telefon untuk membuka aplikasi Inkspire: shorts, kisah dan kedai, dalam genggaman anda.',q1:'Bawa SIRAT bersama anda',q0:'Aplikasi Inkspire',n7:'Aplikasi',n6:'Tentang',u9:'Kulit depan SIRAT Isu 01',u8:'Pembayaran akan dibuka tidak lama lagi. Laman konsep ini belum menerima bayaran.',u7:'Buka dengan RM19.90',u6:'Diterbitkan oleh INKSPIRE — penerbitan majalah budaya &amp; cerita rakyat Malaysia',u5:'Baca di telefon atau komputer, bila-bila masa',u4:'25 kisah penuh daripada Nukilan Melayu, Cina dan India, seperti yang dicetak',u3:'Bayaran sekali · baca di web dan dalam aplikasi Inkspire',u2:'Setiap kisah dalam SIRAT 01, secara penuh: maksud setiap pantang larang, asal-usulnya, dan sama ada ia benar atau bisikan.',u1:'Baca lagi: buka isu penuh',u0:'SIRAT 01 · Isu penuh',n1:'Isu penuh',n2:'Cerita',n3:'Kedai',n4:'Hantar kisah',n5:'Buka · RM19.90',
+const MS={k0:'Studio cenderamata · 3D',k1:'Belek dari setiap sudut',k2:'Kesemua lima barangan SIRAT, dibina dalam 3D. Seret untuk memusingkan setiap satu dan lihat dari semua sisi.',k3:'Model 3D cenderamata yang boleh dipusing',k4:'Pusing ke kiri',k5:'Seret untuk memusing',k6:'Pusing ke kanan',k7:'Pilih barangan',k8:'Model 3D cenderamata SIRAT. Gambar sebenar ada di kedai di atas.',m5:'Barangan seterusnya',m4:'Seret untuk pusing',m3:'Barangan sebelum',m2:'Paparan cenderamata berputar',b0:'Beli sekarang',a5:'Menghasilkan penerbitan majalah bercetak dan digital yang berkualiti dengan mengetengahkan isu secara terbuka dan beretika bagi meningkatkan kesedaran, mencabar stigma serta menggalakkan pemikiran kritis dalam masyarakat.',a3:'Menjadi sebuah syarikat penerbitan majalah yang berpengaruh dalam membuka perspektif masyarakat melalui penyampaian kandungan yang berani, kreatif dan bermakna.',a4:'Misi',a2:'Visi',a1:'Berani, kreatif, bermakna',a0:'Tentang Inkspire',q4:'Kod QR untuk membuka aplikasi Inkspire',q3:'Buka aplikasi',q2:'Imbas dengan kamera telefon untuk membuka aplikasi Inkspire: shorts, kisah dan kedai, dalam genggaman anda.',q1:'Bawa SIRAT bersama anda',q0:'Aplikasi Inkspire',n7:'Aplikasi',n6:'Tentang',u9:'Kulit depan SIRAT Isu 01',u8:'Pembayaran akan dibuka tidak lama lagi. Laman konsep ini belum menerima bayaran.',u7:'Buka dengan RM13.90',u6:'Diterbitkan oleh INKSPIRE — penerbitan majalah budaya &amp; cerita rakyat Malaysia',u5:'Baca di telefon atau komputer, bila-bila masa',u4:'25 kisah penuh daripada Nukilan Melayu, Cina dan India, seperti yang dicetak',u3:'Bayaran sekali · baca di web dan dalam aplikasi Inkspire',u2:'Setiap kisah dalam SIRAT 01, secara penuh: maksud setiap pantang larang, asal-usulnya, dan sama ada ia benar atau bisikan.',u1:'Baca lagi: buka isu penuh',u0:'SIRAT 01 · Isu penuh',n1:'Isu penuh',n2:'Cerita',n3:'Kedai',n4:'Hantar kisah',n5:'Buka · RM13.90',
 h0:'SIRAT · Isu 01',h1:'Benar atau bisikan?',h2:'SIRAT ialah majalah bercetak Inkspire tentang nukilan budaya Malaysia: kepercayaan Melayu, Cina dan India yang diajar oleh orang tua kita, dan maksud sebenar di sebaliknya.',h3:'▶ Tonton shorts',h4:'Kongsi kisah anda',h5:'Gerakkan kursor anda: rama-rama mengikut cahaya.',h6:'Tatal untuk menonton',
 i0:'Dalam Isu 01',i1:'Selak kesemua 8 halaman',p0:'Selak Isu 01',p1:'Naskhah bercetak ialah nadi Inkspire. Ahli juga boleh membaca setiap halaman dalam talian melalui aplikasi Inkspire.',p2:'Halaman sebelum',p3:'Halaman seterusnya',
 s0:'Tiga nukilan, 25 kisah',s1:'Isu 01 bertanya dari mana datangnya pantang larang kita, dalam rumah Melayu, Cina dan India. Di sini anda dapat pantang larang di sebalik setiap kisah. Jawapannya ada dalam isu penuh.',v0:'SIRAT Shorts',v1:'Bayang di sebalik pantang.',v2:'Setiap pantang, satu bayang. Hidupkan bunyi.',
@@ -418,9 +449,14 @@ const render=()=>{
  document.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>openPay({kind:'merch',i:+b.dataset.buy}));
  $('ring').innerHTML=MERCH.map((m,i)=>`<button type="button" class="panel" data-i="${i}" aria-label="${pick(m.t,k)}, ${m.p}"><img src="img/${m.i}.jpg" alt="" draggable="false"></button>`).join('');
  showSel&&showSel();
+ try{tilt()}catch(e){}
  $('chapters').innerHTML=CHAP.map(c=>`<li><time>${c[0]}</time><span>${c[1+k]}</span></li>`).join('');
 };
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// 3D tilt on the story and shop cards (follows the pointer)
+const tilt=()=>{if(reduce||!matchMedia('(hover: hover)').matches)return;document.querySelectorAll('.item,.story').forEach(el=>{if(el.dataset.tilt)return;el.dataset.tilt=1;
+ el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`rotateY(${x*12}deg) rotateX(${-y*12}deg) translateZ(8px)`});
+ el.addEventListener('pointerleave',()=>el.style.transform='')})};
 try{const saved=localStorage.getItem('inkspire-lang');if(saved==='en'||saved==='ms')lang=saved}catch(e){}
 document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.l;try{localStorage.setItem('inkspire-lang',lang)}catch(e){}render()}));
 render();
@@ -468,7 +504,7 @@ function payText(){if(!order)return;const isI=order.kind==='issue',m=isI?null:ME
  $('payK').textContent=L('Secure checkout · demo','Pembayaran selamat · demo');
  $('payT').textContent=isI?L('Unlock SIRAT 01','Buka SIRAT 01'):pick(m.t,lang==='ms'?1:0);
  $('payWhat').textContent=isI?L('Full issue · 25 stories','Isu penuh · 25 kisah'):L('Merch · 1 item','Cenderamata · 1 barangan');
- $('payAmt').textContent=isI?'RM19.90':m.p;
+ $('payAmt').textContent=isI?'RM13.90':m.p;
  $('tabF').textContent='FPX Online Banking';$('tabC').textContent=L('Debit / Credit Card','Kad Debit / Kredit');
  $('lBank').textContent=L('Choose your bank','Pilih bank anda');
  const cur=$('bank').value;$('bank').innerHTML=`<option value="">${L('Select bank','Pilih bank')}</option>`+BANKS.map(b=>`<option>${b}</option>`).join('');$('bank').value=cur;
@@ -507,7 +543,7 @@ $('payForm').addEventListener('submit',e=>{e.preventDefault();let err='';
 $('unlockBtn').onclick=()=>unlocked?($('stories').scrollIntoView({behavior:reduce?'auto':'smooth'})):openPay({kind:'issue'});
 $('selBuy').onclick=()=>openPay({kind:'merch',i:sel});
 function paintUnlock(k){const b=$('unlockBtn'),n=$('unlockedNote');if(!b)return;
- b.textContent=unlocked?(k?'Baca sekarang':'Read now'):(k?'Buka dengan RM19.90':'Unlock for RM19.90');
+ b.textContent=unlocked?(k?'Baca sekarang':'Read now'):(k?'Buka dengan RM13.90':'Unlock for RM13.90');
  n.hidden=!unlocked;n.innerHTML=unlocked?`<span class="unlocked-badge">✓ ${k?'Dibuka pada peranti ini':'Unlocked on this device'}</span> <button type="button" class="linkb" id="relock">${k?'Kunci semula (demo)':'Lock again (demo)'}</button>`:'';
  const rl=$('relock');if(rl)rl.onclick=()=>{unlocked=false;try{localStorage.removeItem('inkspire-sirat01')}catch(e){}render()}}
 function openReader(v){const s=STORIES.find(x=>x.v===v);if(!s||!unlocked)return;const k=lang==='ms'?1:0;
@@ -610,5 +646,6 @@ requestAnimationFrame(frame);
 }else{canvas.remove()}
 }
 </script>
+<script src="js/studio.js"></script>
 </body>
 </html>
