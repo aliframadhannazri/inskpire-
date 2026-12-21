@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { VideoView, type VideoPlayer } from 'expo-video';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Image, Linking, Platform, Pressable, Text, View, ViewStyle } from 'react-native';
 import { colors, fonts, space } from '@/constants/theme';
 import { SHOW, toSeconds, youtubeId, type Episode } from '@/lib/podcast';
@@ -70,6 +70,7 @@ export function StoryCard({
 
 /** Square cover art for an episode. Uses the uploaded image if there is one, else a designed cover. */
 export function PodcastCover({ ep, size = 160 }: { ep: Episode; size?: number }) {
+  const { t } = useLang();
   if (ep.cover) return <Image source={ep.cover} style={{ width: size, height: size }} />;
   const s = size / 160;
   return (
@@ -107,7 +108,7 @@ export function PodcastCover({ ep, size = 160 }: { ep: Episode; size?: number })
             textAlign: 'center',
             marginTop: 4 * s,
           }}>
-          {ep.status === 'upcoming' ? 'Coming soon' : ep.title}
+          {ep.status === 'upcoming' ? t('Coming soon', 'Akan datang') : t(ep.title, ep.titleMs ?? ep.title)}
         </Text>
       </View>
     </Gradient>
@@ -179,10 +180,6 @@ export function PodcastPlayer({ ep, player }: { ep: Episode; player?: VideoPlaye
 /** The episode video, played inside the app. Shows the poster until play is pressed. */
 function PodcastVideo({ ep, player }: { ep: Episode; player: VideoPlayer }) {
   const [started, setStarted] = useState(false);
-  useEffect(() => {
-    const sub = player.addListener('playingChange', ({ isPlaying }) => isPlaying && setStarted(true));
-    return () => sub.remove();
-  }, [player]);
   return (
     <View style={{ width: '100%', aspectRatio: 16 / 9, backgroundColor: '#000' }}>
       <VideoView

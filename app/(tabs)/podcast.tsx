@@ -18,8 +18,6 @@ export default function Podcast() {
   const [selected, setSelected] = useState(latestEpisode().number);
   const ep = released.find((e) => e.number === selected) ?? latestEpisode();
   const upcoming = upcomingEpisodes();
-  // One player for the episode on screen; switching episodes loads the other video.
-  const player = useVideoPlayer(ep.video ?? null);
   const title = t(ep.title, ep.titleMs ?? ep.title);
 
   return (
@@ -43,7 +41,7 @@ export default function Podcast() {
             </Text>
             {ep.guests ? (
               <Text style={{ fontFamily: fonts.displayItalic, fontSize: 16, color: 'rgba(246,241,231,0.8)', marginTop: space.sm }}>
-                {t('With', 'Bersama')} {ep.guests}
+                {t('With', 'Bersama')} {t(ep.guests, ep.guestsMs ?? ep.guests)}
               </Text>
             ) : null}
             <Text style={{ fontFamily: fonts.sans, fontSize: 15, lineHeight: 24, color: 'rgba(246,241,231,0.85)', marginTop: space.lg, maxWidth: 560 }}>
@@ -60,25 +58,14 @@ export default function Podcast() {
       <Column>
         {/* ── Player ──────────────────────────────── */}
         <SectionHeader kicker={t('Watch & listen', 'Tonton & dengar')} title={`Episod ${ep.number}: ${title}`} />
-        <PodcastPlayer key={ep.number} ep={ep} player={player} />
-        {ep.placeholder && !ep.video && (
-          <PlaceholderNote text="Placeholder: add the YouTube, Spotify and TikTok links in lib/podcast.ts." />
-        )}
-
-        {/* ── Timestamps ──────────────────────────── */}
-        {ep.chapters.length > 0 && (
-          <>
-            <SectionHeader kicker={t('In this episode', 'Dalam episod ini')} title={t('Topics & timestamps', 'Topik & masa')} />
-            <Chapters ep={ep} player={player} />
-          </>
-        )}
+        <NowPlaying key={ep.number} ep={ep} />
 
         {/* ── All episodes: tap one to play it above ── */}
         {released.length > 1 && (
           <>
             <SectionHeader kicker={t('Episodes', 'Episod')} title={t('All episodes', 'Semua episod')} />
             {released.map((e) => (
-              <EpisodeRow key={e.number} e={e} active={e.number === ep.number} onPress={() => { player.pause(); setSelected(e.number); }} />
+              <EpisodeRow key={e.number} e={e} active={e.number === ep.number} onPress={() => setSelected(e.number)} />
             ))}
           </>
         )}
@@ -102,6 +89,27 @@ export default function Podcast() {
         </View>
       </Column>
     </Screen>
+  );
+}
+
+/** Video and timestamps for one episode. Keyed by episode, so switching gives a fresh player
+ *  and the previous one stops. */
+function NowPlaying({ ep }: { ep: Episode }) {
+  const { t } = useLang();
+  const player = useVideoPlayer(ep.video ?? null);
+  return (
+    <>
+      <PodcastPlayer ep={ep} player={player} />
+      {ep.placeholder && !ep.video && (
+        <PlaceholderNote text="Placeholder: add the YouTube, Spotify and TikTok links in lib/podcast.ts." />
+      )}
+      {ep.chapters.length > 0 && (
+        <>
+          <SectionHeader kicker={t('In this episode', 'Dalam episod ini')} title={t('Topics & timestamps', 'Topik & masa')} />
+          <Chapters ep={ep} player={player} />
+        </>
+      )}
+    </>
   );
 }
 

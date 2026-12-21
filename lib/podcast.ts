@@ -26,6 +26,7 @@ export type Episode = {
   releaseDate?: string; // e.g. '2026-12-20'
   duration?: string; // e.g. '42 min'
   guests?: string;
+  guestsMs?: string;
   cover?: ImageSourcePropType;
   /** Episode video bundled with the app, e.g. require('../assets/podcast/episode-1.mp4'). */
   video?: number;
@@ -48,8 +49,11 @@ export const EPISODES: Episode[] = [
     status: 'out',
     description:
       'In our first episode, the Inkspire team sits down to unpack the pantang larang we grew up hearing, from Malay, Chinese and Indian homes. Are they superstition, or old wisdom in disguise? We share family stories, test a few beliefs against logic, and ask what is worth keeping.',
-    duration: undefined, // PLACEHOLDER: e.g. '42 min'
-    guests: 'The Inkspire team', // PLACEHOLDER
+    duration: '29 min',
+    descriptionMs:
+      'Dalam episod pertama, pasukan Inkspire duduk bersama untuk merungkai pantang larang yang kita dengar sejak kecil, dari rumah Melayu, Cina dan India. Karut semata-mata, atau kebijaksanaan lama yang tersembunyi? Kami kongsi kisah keluarga, uji beberapa kepercayaan dengan logik, dan tanya apa yang patut dikekalkan.',
+    guests: 'The Inkspire team',
+    guestsMs: 'Pasukan Inkspire',
     video: require('../assets/podcast/episode-1.mp4'),
     poster: require('../assets/podcast/episode-1-poster.jpg'),
     links: {
@@ -57,17 +61,8 @@ export const EPISODES: Episode[] = [
       tiktok: '', // PLACEHOLDER: paste the TikTok link
       spotify: '', // PLACEHOLDER: paste the Spotify link
     },
-    chapters: [
-      // PLACEHOLDER timestamps: replace with the real ones
-      { time: '00:00', topic: 'Welcome to INKSPIRE PRESENTS' },
-      { time: '02:30', topic: 'What counts as pantang larang?' },
-      { time: '08:00', topic: 'Jangan duduk atas bantal: Malay household rules' },
-      { time: '15:00', topic: 'No sweeping on Chinese New Year' },
-      { time: '22:00', topic: 'Nails, scissors and sunset in Indian homes' },
-      { time: '30:00', topic: 'Whistling at night: mistik atau logik?' },
-      { time: '38:00', topic: 'Your stories, and what we keep' },
-    ],
-    placeholder: true,
+    // Add real timestamps here (mm:ss, as in the edited video); tapping one jumps the player there.
+    chapters: [],
   },
   {
     number: 2,
@@ -79,6 +74,8 @@ export const EPISODES: Episode[] = [
     descriptionMs:
       'Adakah pantang larang dicipta untuk menakut-nakutkan kita, atau sebenarnya wujud untuk melindungi? Kami kupas sisi tersirat di sebalik larangan lama.',
     guests: 'The Inkspire team',
+    guestsMs: 'Pasukan Inkspire',
+    duration: '10 min',
     video: require('../assets/podcast/episode-2.mp4'),
     poster: require('../assets/podcast/episode-2-poster.jpg'),
     links: {},
