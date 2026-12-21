@@ -72,7 +72,16 @@ export default function TabLayout() {
       />
       <Tabs.Screen
         name="shorts"
-        options={{ title: t('Shorts', 'Shorts'), tabBarIcon: icon({ ios: 'play.rectangle', android: 'smart_display', web: 'smart_display' }) }}
+        options={{
+          title: t('Shorts', 'Shorts'),
+          tabBarIcon: icon({ ios: 'play.rectangle', android: 'smart_display', web: 'smart_display' }),
+          // TikTok-style: no header, the video runs edge to edge over a dark tab bar.
+          headerShown: false,
+          tabBarStyle: { backgroundColor: '#000', borderTopColor: '#000', borderTopWidth: 0 },
+          tabBarActiveTintColor: colors.gold,
+          tabBarInactiveTintColor: 'rgba(246,241,231,0.6)',
+          sceneStyle: { backgroundColor: '#000' },
+        }}
       />
       <Tabs.Screen
         name="podcast"
