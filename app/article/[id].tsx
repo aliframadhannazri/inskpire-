@@ -15,15 +15,17 @@ import { useCategoryLabel, useLang } from '@/lib/i18n';
 import { useRatings } from '@/lib/ratings';
 import { extrasFor } from '@/lib/storyExtras';
 import { readingMinutes, storiesFor, storyById, type Story } from '@/lib/stories';
+import { storyDek, storyTitle } from '@/lib/storiesEn';
 
 /** Text article reader: magazine-style layout with a lead paragraph and pull quote. */
 export default function Article() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const s = storyById(id);
+  const { t } = useLang();
   if (!s)
     return (
       <Screen>
-        <Empty text="Story not found." />
+        <Empty text={t('Story not found.', 'Kisah tidak ditemui.')} />
       </Screen>
     );
   return <ArticleBody key={s.id} s={s} />;
@@ -32,12 +34,12 @@ export default function Article() {
 function ArticleBody({ s }: { s: Story }) {
   const reel = SHORTS.find((sh) => sh.storyId === s.id);
   // What the voice reads: headline + intro, the saying, then the body paragraphs.
-  const spoken = useMemo(() => [`${s.title}. ${s.dek}`, `The pantang larang: ${s.saying}`, ...s.paragraphs], [s]);
+  const spoken = useMemo(() => [`${s.title}. ${s.dek}`, `Pantang larang: ${s.saying}`, ...s.paragraphs], [s]);
   const narrator = useNarrator(spoken);
   const reading = narrator.currentPara - 2; // index into s.paragraphs, or negative
   const extras = extrasFor(s.id);
   const { summaries, mine } = useRatings();
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const catLabel = useCategoryLabel();
   const { unlocked } = useDemoUnlock();
   const printed = storyPages(s.id);
@@ -58,8 +60,8 @@ function ArticleBody({ s }: { s: Story }) {
           <RatingLine s={summaries[s.id]} />
         </View>
       </View>
-      <Text style={{ fontFamily: fonts.display, fontSize: 38, lineHeight: 44, color: colors.ink }}>{s.title}</Text>
-      <Text style={{ fontFamily: fonts.displayItalic, fontSize: 19, lineHeight: 28, color: colors.muted, marginTop: space.md }}>{s.dek}</Text>
+      <Text style={{ fontFamily: fonts.display, fontSize: 38, lineHeight: 44, color: colors.ink }}>{storyTitle(s, lang)}</Text>
+      <Text style={{ fontFamily: fonts.displayItalic, fontSize: 19, lineHeight: 28, color: colors.muted, marginTop: space.md }}>{storyDek(s, lang)}</Text>
       <View style={{ borderTopWidth: 1, borderBottomWidth: 1, borderColor: colors.line, paddingVertical: space.md, marginTop: space.xl }}>
         <Text style={{ fontFamily: fonts.sansSemi, fontSize: 11, letterSpacing: 1.6, color: colors.ink, textTransform: 'uppercase' }}>
           {t('Words by', 'Tulisan')} {s.author}
@@ -67,18 +69,23 @@ function ArticleBody({ s }: { s: Story }) {
       </View>
       {s.placeholder && <PlaceholderNote text="Placeholder article. Replace the text in lib/stories.ts." />}
 
-      {reel?.poster != null && <ReelPlayer reel={{ video: reel.video, poster: reel.poster }} title={reel.title} />}
+      {reel?.poster != null && <ReelPlayer reel={{ video: reel.video, poster: reel.poster }} title={t(reel.caption[0], reel.caption[1])} />}
       <VoicePlayer narrator={narrator} />
       <AskStory prompts={extras.prompts} paragraphs={s.paragraphs} />
 
       <Gradient style={{ padding: space.xl, marginTop: space.xl, borderRadius: 16 }}>
-        <Kicker color={colors.gold}>{t('The pantang larang', 'Pantang larang')}</Kicker>
+        <Kicker color={colors.gold}>{t('The taboo · as said in Malay', 'Pantang larang')}</Kicker>
         <Text style={{ fontFamily: fonts.displayItalic, fontSize: 22, lineHeight: 30, color: colors.parchment }}>
           {`“${s.saying}”`}
         </Text>
       </Gradient>
 
-      <Text style={[{ fontFamily: fonts.sans, fontSize: 18, lineHeight: 30, color: colors.ink, marginTop: space.xl }, reading === 0 && hl]}>
+      {lang === 'en' && (
+        <Text style={{ fontFamily: fonts.sansSemi, fontSize: 11, letterSpacing: 1.4, color: colors.muted, textTransform: 'uppercase', marginTop: space.xl }}>
+          The story · in Bahasa Melayu, as printed in SIRAT 01
+        </Text>
+      )}
+      <Text style={[{ fontFamily: fonts.sans, fontSize: 18, lineHeight: 30, color: colors.ink, marginTop: lang === 'en' ? space.sm : space.xl }, reading === 0 && hl]}>
         <Text style={{ fontFamily: fonts.display, fontSize: 44, lineHeight: 30, color: colors.plum }}>{lead.slice(0, capLen)}</Text>
         {lead.slice(capLen)}
       </Text>
@@ -134,6 +141,7 @@ function Para({ text, on }: { text: string; on?: boolean }) {
 /** The story's own pages from the printed magazine, shown once SIRAT 01 is unlocked. */
 function PrintedPages({ pages, title }: { pages: ReturnType<typeof storyPages>; title: string }) {
   const [w, setW] = useState(0);
+  const { t } = useLang();
   return (
     <View style={{ marginTop: space.xl }} onLayout={(e) => setW(e.nativeEvent.layout.width)}>
       <Kicker>{title}</Kicker>
@@ -142,7 +150,7 @@ function PrintedPages({ pages, title }: { pages: ReturnType<typeof storyPages>; 
           <Image
             key={p.page}
             source={p.source}
-            accessibilityLabel={`SIRAT 01, page ${p.page}`}
+            accessibilityLabel={`SIRAT 01, ${t('page', 'halaman')} ${p.page}`}
             style={{ width: w, height: w / PAGE_RATIO, marginTop: space.md, borderRadius: 4, backgroundColor: colors.line }}
             resizeMode="contain"
           />

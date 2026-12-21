@@ -67,7 +67,7 @@ export function UnlockCard({ showCover = true }: { showCover?: boolean }) {
         </Text>
         <Text style={{ fontFamily: fonts.sans, fontSize: 15, lineHeight: 24, color: 'rgba(246,241,231,0.85)', marginTop: space.sm }}>
           {t(
-            'Every story in SIRAT 01, in full: what each pantang larang means, where it comes from, and whether it is mistik or logik.',
+            'Every story in SIRAT 01, in full: what each taboo means, where it comes from, and whether it is myth or logic.',
             'Setiap kisah dalam SIRAT 01, secara penuh: maksud setiap pantang larang, asal-usulnya, dan sama ada ia mistik atau logik.',
           )}
         </Text>

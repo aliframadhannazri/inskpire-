@@ -32,7 +32,7 @@ export default function Podcast() {
           </View>
           <View style={{ flex: wide ? 1 : undefined }}>
             <Text style={{ fontFamily: fonts.sansSemi, fontSize: 12, letterSpacing: 2, color: colors.gold }}>
-              EPISOD {ep.number}
+              {t('EPISODE', 'EPISOD')} {ep.number}
               {ep.duration ? ` · ${ep.duration}` : ''}
               {ep.releaseDate ? ` · ${shortDate(ep.releaseDate)}` : ''}
             </Text>
@@ -57,7 +57,7 @@ export default function Podcast() {
 
       <Column>
         {/* ── Player ──────────────────────────────── */}
-        <SectionHeader kicker={t('Watch & listen', 'Tonton & dengar')} title={`Episod ${ep.number}: ${title}`} />
+        <SectionHeader kicker={t('Watch & listen', 'Tonton & dengar')} title={`${t('Episode', 'Episod')} ${ep.number}: ${title}`} />
         <NowPlaying key={ep.number} ep={ep} />
 
         {/* ── All episodes: tap one to play it above ── */}
@@ -80,12 +80,15 @@ export default function Podcast() {
 
         <View style={{ backgroundColor: colors.goldSoft, padding: space.xl, marginTop: space.xxl, alignItems: 'center' }}>
           <Text style={{ fontFamily: fonts.display, fontSize: 22, color: colors.ink, textAlign: 'center' }}>
-            Mistik atau logik? Tell us yours.
+            {t('Myth or logic? Tell us yours.', 'Mistik atau logik? Kongsikan pendapat anda.')}
           </Text>
           <Text style={{ fontFamily: fonts.sans, fontSize: 14, lineHeight: 22, color: colors.muted, textAlign: 'center', marginTop: space.sm }}>
-            Send us a pantang larang from your family and it could be discussed in a future episode.
+            {t(
+              'Send us a taboo from your family and it could be discussed in a future episode.',
+              'Hantarkan pantang larang daripada keluarga anda, mungkin ia dibincangkan dalam episod akan datang.',
+            )}
           </Text>
-          <Button title="Share a story" onPress={() => router.push('/submit')} style={{ marginTop: space.lg }} />
+          <Button title={t('Share a story', 'Kongsi kisah')} onPress={() => router.push('/submit')} style={{ marginTop: space.lg }} />
         </View>
       </Column>
     </Screen>
@@ -133,7 +136,7 @@ function EpisodeRow({ e, active, onPress }: { e: Episode; active?: boolean; onPr
       <PodcastCover ep={e} size={72} />
       <View style={{ flex: 1 }}>
         <Text style={{ fontFamily: fonts.sansSemi, fontSize: 11, letterSpacing: 1.6, color: colors.gold }}>
-          EPISOD {e.number}
+          {t('EPISODE', 'EPISOD')} {e.number}
           {e.status === 'upcoming'
             ? e.releaseDate
               ? ` · ${shortDate(e.releaseDate)}`

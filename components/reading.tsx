@@ -5,6 +5,14 @@ import { SPEEDS, VOICE_STYLES, type VoiceStyle, useNarrator } from '@/lib/narrat
 import { rateStory, REACTION_TAGS, saveQuizScore, type MyRating, type Summary, type Verdict } from '@/lib/ratings';
 import type { Prompt, QuizQuestion } from '@/lib/storyExtras';
 import { Button, Gradient, Kicker } from './ui';
+import { useLang } from '@/lib/i18n';
+
+const TAG_MS: Record<string, string> = {
+  'Eye-Opening': 'Membuka Mata',
+  Relatable: 'Dekat di Hati',
+  'Well-Researched': 'Kajian Mendalam',
+  Nostalgic: 'Nostalgia',
+};
 
 const faint = 'rgba(246,241,231,0.62)';
 const goldLine = 'rgba(198,161,91,0.4)';
@@ -34,12 +42,13 @@ const mmss = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, 
 
 export function VoicePlayer({ narrator }: { narrator: ReturnType<typeof useNarrator> }) {
   const n = narrator;
+  const { t } = useLang();
   const playing = n.status === 'playing';
   return (
     <View style={{ backgroundColor: colors.plumDeep, padding: space.lg, borderWidth: 1, borderColor: goldLine, marginTop: space.xl }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: space.lg }}>
         <Pressable
-          accessibilityLabel={playing ? 'Pause story' : 'Listen to story'}
+          accessibilityLabel={playing ? t('Pause story', 'Jeda kisah') : t('Listen to story', 'Dengar kisah')}
           onPress={playing ? n.pause : n.play}
           style={({ pressed }) => ({
             width: 52,
@@ -56,21 +65,21 @@ export function VoicePlayer({ narrator }: { narrator: ReturnType<typeof useNarra
         </Pressable>
         <View style={{ flex: 1 }}>
           <Kicker color={colors.gold} style={{ marginBottom: 2 }}>
-            AI voice · Listen to story
+            {t('AI voice · Listen to story', 'Suara AI · Dengar kisah')}
           </Kicker>
           <Text style={{ fontFamily: fonts.sans, fontSize: 12, color: faint }}>
             {n.status === 'idle'
-              ? 'Tap play and we will read this story to you.'
+              ? t('Tap play and we will read this story to you (in Bahasa Melayu).', 'Tekan main dan kami akan bacakan kisah ini untuk anda.')
               : n.status === 'done'
-                ? 'Finished. Tap play to hear it again.'
-                : `${playing ? 'Reading' : 'Paused'} · about ${mmss(n.secondsLeft)} left`}
+                ? t('Finished. Tap play to hear it again.', 'Selesai. Tekan main untuk dengar sekali lagi.')
+                : `${playing ? t('Reading', 'Membaca') : t('Paused', 'Dijeda')} · ${t('about', 'lebih kurang')} ${mmss(n.secondsLeft)} ${t('left', 'lagi')}`}
           </Text>
           <View style={{ height: 3, backgroundColor: 'rgba(246,241,231,0.18)', marginTop: 10 }}>
             <View style={{ width: `${Math.round(n.progress * 100)}%`, height: 3, backgroundColor: colors.gold }} />
           </View>
         </View>
         {n.status !== 'idle' && (
-          <Pressable accessibilityLabel="Start again" onPress={n.restart} hitSlop={8}>
+          <Pressable accessibilityLabel={t('Start again', 'Mula semula')} onPress={n.restart} hitSlop={8}>
             <Text style={{ fontSize: 18, color: colors.gold }}>↺</Text>
           </Pressable>
         )}
@@ -81,10 +90,14 @@ export function VoicePlayer({ narrator }: { narrator: ReturnType<typeof useNarra
         ))}
         <View style={{ width: 1, height: 20, backgroundColor: goldLine, marginHorizontal: 4 }} />
         {(Object.keys(VOICE_STYLES) as VoiceStyle[]).map((k) => (
-          <Pill key={k} dark label={VOICE_STYLES[k].label} on={n.style === k} onPress={() => n.setStyle(k)} />
+          <Pill key={k} dark label={t(VOICE_STYLES[k].label[0], VOICE_STYLES[k].label[1])} on={n.style === k} onPress={() => n.setStyle(k)} />
         ))}
       </View>
-      {n.error && <Text style={{ fontFamily: fonts.sans, fontSize: 12, color: colors.gold, marginTop: space.sm }}>{n.error}</Text>}
+      {n.error && (
+        <Text style={{ fontFamily: fonts.sans, fontSize: 12, color: colors.gold, marginTop: space.sm }}>
+          {t('This device could not play the voice. Try another browser, or check the sound is on.', 'Peranti ini tidak dapat memainkan suara. Cuba pelayar lain, atau pastikan bunyi dihidupkan.')}
+        </Text>
+      )}
     </View>
   );
 }
@@ -100,16 +113,25 @@ const words = (s: string) =>
     .filter((w) => w.length > 2 && !STOP.has(w));
 
 /** Finds the best ready answer or article passage for a typed question. */
-function answerFor(question: string, prompts: Prompt[], paragraphs: string[]): string {
+function answerFor(question: string, prompts: Prompt[], paragraphs: string[], ms: boolean): string {
+  const tr = (en: string, bm: string) => (ms ? bm : en);
   const q = new Set(words(question));
-  if (!q.size) return 'Try asking about the logic, the culture or where the belief comes from.';
-  const score = (t: string) => words(t).filter((w) => q.has(w)).length;
+  if (!q.size) return tr('Try asking about the logic, the culture or where the belief comes from.', 'Cuba tanya tentang logiknya, budayanya atau asal usul kepercayaan ini.');
+  const score = (x: string) => words(x).filter((w) => q.has(w)).length;
   const sources = [
-    ...prompts.map((p) => ({ text: p.answer, s: score(p.label + ' ' + p.answer) + 0.5 })),
-    ...paragraphs.filter((p) => !p.startsWith('This is placeholder')).map((p) => ({ text: `From the article: “${p}”`, s: score(p) })),
+    ...prompts.map((p) => ({
+      text: ms ? p.answerMs ?? p.answer : p.answer,
+      s: score([p.label, p.answer, p.labelMs ?? '', p.answerMs ?? ''].join(' ')) + 0.5,
+    })),
+    ...paragraphs
+      .filter((p) => !p.startsWith('This is placeholder'))
+      .map((p) => ({ text: `${tr('From the article (in Bahasa Melayu)', 'Daripada artikel')}: “${p}”`, s: score(p) })),
   ].sort((a, b) => b.s - a.s);
   if (sources[0].s < 1)
-    return 'I can only answer from this story for now, and I could not find that here. Try one of the suggested questions above.';
+    return tr(
+      'I can only answer from this story for now, and I could not find that here. Try one of the suggested questions above.',
+      'Buat masa ini saya hanya boleh menjawab daripada kisah ini, dan jawapannya tiada di sini. Cuba salah satu soalan cadangan di atas.',
+    );
   return sources[0].text;
 }
 
@@ -117,10 +139,12 @@ export function AskStory({ prompts, paragraphs }: { prompts: Prompt[]; paragraph
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState('');
   const [chat, setChat] = useState<{ q: string; a: string }[]>([]);
+  const { t, lang } = useLang();
+  const ms = lang === 'ms';
   if (!prompts.length) return null;
   const ask = (question: string, answer?: string) => {
     if (!question.trim()) return;
-    setChat((c) => [...c, { q: question, a: answer ?? answerFor(question, prompts, paragraphs) }]);
+    setChat((c) => [...c, { q: question, a: answer ?? answerFor(question, prompts, paragraphs, ms) }]);
     setQ('');
   };
   return (
@@ -129,19 +153,23 @@ export function AskStory({ prompts, paragraphs }: { prompts: Prompt[]; paragraph
         onPress={() => setOpen((o) => !o)}
         style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', padding: space.lg, gap: space.md, opacity: pressed ? 0.7 : 1 })}>
         <Text style={{ fontSize: 16, color: colors.gold }}>✦</Text>
-        <Text style={{ flex: 1, fontFamily: fonts.sansSemi, fontSize: 14, color: colors.ink }}>Ask about this story</Text>
-        <Text style={{ fontFamily: fonts.sansSemi, fontSize: 13, color: colors.plum }}>{open ? 'Close ▴' : 'Open ▾'}</Text>
+        <Text style={{ flex: 1, fontFamily: fonts.sansSemi, fontSize: 14, color: colors.ink }}>{t('Ask about this story', 'Tanya tentang kisah ini')}</Text>
+        <Text style={{ fontFamily: fonts.sansSemi, fontSize: 13, color: colors.plum }}>{open ? t('Close ▴', 'Tutup ▴') : t('Open ▾', 'Buka ▾')}</Text>
       </Pressable>
       {open && (
         <View style={{ paddingHorizontal: space.lg, paddingBottom: space.lg }}>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.sm }}>
             {prompts.map((p) => (
-              <Pill key={p.label} label={p.label} onPress={() => ask(p.label, p.answer)} />
+              <Pill
+                key={p.label}
+                label={ms ? p.labelMs ?? p.label : p.label}
+                onPress={() => ask(ms ? p.labelMs ?? p.label : p.label, ms ? p.answerMs ?? p.answer : p.answer)}
+              />
             ))}
           </View>
           {chat.map((m, i) => (
             <View key={i} style={{ marginTop: space.lg }}>
-              <Text style={{ fontFamily: fonts.sansSemi, fontSize: 13, color: colors.plum }}>You asked: {m.q}</Text>
+              <Text style={{ fontFamily: fonts.sansSemi, fontSize: 13, color: colors.plum }}>{t('You asked', 'Soalan anda')}: {m.q}</Text>
               <Text style={{ fontFamily: fonts.sans, fontSize: 15, lineHeight: 23, color: colors.ink, marginTop: 4 }}>{m.a}</Text>
             </View>
           ))}
@@ -150,14 +178,14 @@ export function AskStory({ prompts, paragraphs }: { prompts: Prompt[]; paragraph
               value={q}
               onChangeText={setQ}
               onSubmitEditing={() => ask(q)}
-              placeholder="Ask a question about this story…"
+              placeholder={t('Ask a question about this story…', 'Tanya soalan tentang kisah ini…')}
               placeholderTextColor="#A39886"
               style={{ flex: 1, borderWidth: 1, borderColor: colors.line, backgroundColor: '#fff', paddingHorizontal: 12, paddingVertical: 10, fontFamily: fonts.sans, fontSize: 14, color: colors.ink }}
             />
-            <Button title="Ask" onPress={() => ask(q)} />
+            <Button title={t('Ask', 'Tanya')} onPress={() => ask(q)} />
           </View>
           <Text style={{ fontFamily: fonts.sans, fontSize: 11, color: colors.muted, marginTop: space.sm }}>
-            Answers come from this article only.
+            {t('Answers come from this article only.', 'Jawapan diambil daripada artikel ini sahaja.')}
           </Text>
         </View>
       )}
@@ -169,6 +197,8 @@ export function AskStory({ prompts, paragraphs }: { prompts: Prompt[]; paragraph
 
 export function StoryQuiz({ storyId, questions }: { storyId: string; questions: QuizQuestion[] }) {
   const [picked, setPicked] = useState<(number | null)[]>(() => questions.map(() => null));
+  const { t, lang } = useLang();
+  const ms = lang === 'ms';
   const answered = picked.filter((p) => p !== null).length;
   const score = picked.reduce<number>((n, p, i) => n + (p === questions[i].answer ? 1 : 0), 0);
   const finished = answered === questions.length;
@@ -184,21 +214,28 @@ export function StoryQuiz({ storyId, questions }: { storyId: string; questions: 
     }
   };
 
-  const badge = score === questions.length ? 'Nukilan Explorer' : score >= questions.length - 1 ? 'Penjaga Cerita' : 'Pencinta Nukilan';
+  const badge =
+    score === questions.length
+      ? t('Chronicle Explorer', 'Penjelajah Nukilan')
+      : score >= questions.length - 1
+        ? t('Story Keeper', 'Penjaga Cerita')
+        : t('Chronicle Lover', 'Pencinta Nukilan');
 
   return (
     <View style={{ marginTop: space.xxl }}>
-      <Kicker>Quick quiz</Kicker>
-      <Text style={{ fontFamily: fonts.display, fontSize: 28, lineHeight: 34, color: colors.ink }}>Mistik atau Logik? Check</Text>
+      <Kicker>{t('Quick quiz', 'Kuiz pantas')}</Kicker>
+      <Text style={{ fontFamily: fonts.display, fontSize: 28, lineHeight: 34, color: colors.ink }}>
+        {t('Myth or logic? Test yourself', 'Mistik atau logik? Uji diri anda')}
+      </Text>
       <Text style={{ fontFamily: fonts.sans, fontSize: 14, color: colors.muted, marginTop: 4 }}>
-        {questions.length} quick questions on what you just read.
+        {t(`${questions.length} quick questions on what you just read.`, `${questions.length} soalan pantas tentang apa yang baru anda baca.`)}
       </Text>
       {questions.map((q, qi) => {
         const p = picked[qi];
         return (
           <View key={qi} style={{ marginTop: space.xl }}>
             <Text style={{ fontFamily: fonts.sansSemi, fontSize: 15, lineHeight: 22, color: colors.ink }}>
-              {qi + 1}. {q.q}
+              {qi + 1}. {ms ? q.qMs ?? q.q : q.q}
             </Text>
             <View style={{ gap: space.sm, marginTop: space.sm }}>
               {q.options.map((o, oi) => {
@@ -221,7 +258,7 @@ export function StoryQuiz({ storyId, questions }: { storyId: string; questions: 
                       gap: space.sm,
                       opacity: pressed ? 0.75 : show && !isRight && p !== oi ? 0.55 : 1,
                     })}>
-                    <Text style={{ fontFamily: fonts.sans, fontSize: 14, lineHeight: 20, color: colors.ink, flex: 1 }}>{o}</Text>
+                    <Text style={{ fontFamily: fonts.sans, fontSize: 14, lineHeight: 20, color: colors.ink, flex: 1 }}>{ms ? q.optionsMs?.[oi] ?? o : o}</Text>
                     {show && isRight && <Text style={{ color: colors.success, fontFamily: fonts.sansBold }}>✓</Text>}
                     {show && p === oi && !isRight && <Text style={{ color: colors.danger, fontFamily: fonts.sansBold }}>✗</Text>}
                   </Pressable>
@@ -230,8 +267,8 @@ export function StoryQuiz({ storyId, questions }: { storyId: string; questions: 
             </View>
             {p !== null && (
               <Text style={{ fontFamily: fonts.sans, fontSize: 13, lineHeight: 19, color: p === q.answer ? colors.success : colors.danger, marginTop: space.sm }}>
-                {p === q.answer ? 'Betul! ' : 'Not quite. '}
-                <Text style={{ color: colors.muted }}>{q.why}</Text>
+                {p === q.answer ? t('Correct! ', 'Betul! ') : t('Not quite. ', 'Kurang tepat. ')}
+                <Text style={{ color: colors.muted }}>{ms ? q.whyMs ?? q.why : q.why}</Text>
               </Text>
             )}
           </View>
@@ -244,11 +281,13 @@ export function StoryQuiz({ storyId, questions }: { storyId: string; questions: 
             {badge}: {score}/{questions.length}
           </Text>
           <Text style={{ fontFamily: fonts.displayItalic, fontSize: 14, color: faint, marginTop: 4, textAlign: 'center' }}>
-            {score === questions.length ? 'Full marks. Your nenek would be proud.' : 'Read it again or try another story.'}
+            {score === questions.length
+              ? t('Full marks. Your grandmother would be proud.', 'Markah penuh. Nenek pasti bangga.')
+              : t('Read it again or try another story.', 'Baca sekali lagi atau cuba kisah lain.')}
           </Text>
           <Pressable onPress={() => setPicked(questions.map(() => null))} style={{ marginTop: space.md }}>
             <Text style={{ fontFamily: fonts.sansSemi, fontSize: 12, letterSpacing: 1.2, color: colors.gold, textTransform: 'uppercase' }}>
-              Try again
+              {t('Try again', 'Cuba lagi')}
             </Text>
           </Pressable>
         </Gradient>
@@ -270,13 +309,14 @@ export function Stars({ value, size = 14, color = colors.gold }: { value: number
 /** "★★★★☆ 4.2 · 12 votes", or "Be the first to rate" when empty. */
 export function RatingLine({ s, light }: { s?: { avg: number; votes: number }; light?: boolean }) {
   const muted = light ? faint : colors.muted;
-  if (!s || !s.votes) return <Text style={{ fontFamily: fonts.sans, fontSize: 11, color: muted }}>No ratings yet</Text>;
+  const { t } = useLang();
+  if (!s || !s.votes) return <Text style={{ fontFamily: fonts.sans, fontSize: 11, color: muted }}>{t('No ratings yet', 'Belum ada penilaian')}</Text>;
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
       <Stars value={s.avg} size={12} />
       <Text style={{ fontFamily: fonts.sansSemi, fontSize: 11, color: light ? colors.parchment : colors.ink }}>{s.avg.toFixed(1)}</Text>
       <Text style={{ fontFamily: fonts.sans, fontSize: 11, color: muted }}>
-        · {s.votes} {s.votes === 1 ? 'vote' : 'votes'}
+        · {s.votes} {s.votes === 1 ? t('vote', 'undian') : t('votes', 'undian')}
       </Text>
     </View>
   );
@@ -288,24 +328,34 @@ export function RateStory({ storyId, summary, mine }: { storyId: string; summary
   const [tags, setTags] = useState<string[]>(mine?.tags ?? []);
   const [comment, setComment] = useState(mine?.comment ?? '');
   const [saving, setSaving] = useState(false);
-  const [msg, setMsg] = useState<string | null>(mine ? (mine.synced ? 'You rated this story. You can change it any time.' : 'Saved on this device.') : null);
+  const { t } = useLang();
+  const [msg, setMsg] = useState<'rated' | 'device' | 'thanks' | 'retry' | null>(mine ? (mine.synced ? 'rated' : 'device') : null);
+  const MSG = {
+    rated: t('You rated this story. You can change it any time.', 'Anda sudah menilai kisah ini. Anda boleh mengubahnya bila-bila masa.'),
+    device: t('Saved on this device.', 'Disimpan pada peranti ini.'),
+    thanks: t('Thank you! Your rating is saved.', 'Terima kasih! Penilaian anda telah disimpan.'),
+    retry: t(
+      'Saved on this device. It will count here, and we will try the server again next time.',
+      'Disimpan pada peranti ini. Ia dikira di sini, dan kami akan cuba hantar ke pelayan sekali lagi nanti.',
+    ),
+  };
 
   const meter = useMemo(() => {
-    const t = (summary?.logik ?? 0) + (summary?.mistik ?? 0);
-    return t ? Math.round(((summary?.logik ?? 0) / t) * 100) : null;
+    const total = (summary?.logik ?? 0) + (summary?.mistik ?? 0);
+    return total ? Math.round(((summary?.logik ?? 0) / total) * 100) : null;
   }, [summary]);
 
   const submit = async () => {
     setSaving(true);
     const ok = await rateStory(storyId, { stars, verdict, tags, comment: comment.trim() });
     setSaving(false);
-    setMsg(ok ? 'Terima kasih! Your rating is saved.' : 'Saved on this device. It will count here, and we will try the server again next time.');
+    setMsg(ok ? 'thanks' : 'retry');
   };
 
   return (
     <View style={{ marginTop: space.xxl, borderTopWidth: 2, borderTopColor: colors.ink, paddingTop: space.lg }}>
-      <Kicker>Reader reaction</Kicker>
-      <Text style={{ fontFamily: fonts.display, fontSize: 28, lineHeight: 34, color: colors.ink }}>Rate this story</Text>
+      <Kicker>{t('Reader reaction', 'Reaksi pembaca')}</Kicker>
+      <Text style={{ fontFamily: fonts.display, fontSize: 28, lineHeight: 34, color: colors.ink }}>{t('Rate this story', 'Nilai kisah ini')}</Text>
       <View style={{ marginTop: space.sm }}>
         <RatingLine s={summary} />
         {meter !== null && (
@@ -315,8 +365,8 @@ export function RateStory({ storyId, summary, mine }: { storyId: string; summary
               <View style={{ flex: meter || 0.001, backgroundColor: colors.gold }} />
             </View>
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 4 }}>
-              <Text style={{ fontFamily: fonts.sansSemi, fontSize: 11, color: colors.plum }}>Mistik {100 - meter}%</Text>
-              <Text style={{ fontFamily: fonts.sansSemi, fontSize: 11, color: '#7A6234' }}>Logik {meter}%</Text>
+              <Text style={{ fontFamily: fonts.sansSemi, fontSize: 11, color: colors.plum }}>{t('Myth', 'Mistik')} {100 - meter}%</Text>
+              <Text style={{ fontFamily: fonts.sansSemi, fontSize: 11, color: '#7A6234' }}>{t('Logic', 'Logik')} {meter}%</Text>
             </View>
           </View>
         )}
@@ -324,25 +374,26 @@ export function RateStory({ storyId, summary, mine }: { storyId: string; summary
 
       <View style={{ flexDirection: 'row', gap: 6, marginTop: space.lg }}>
         {[1, 2, 3, 4, 5].map((i) => (
-          <Pressable key={i} accessibilityLabel={`${i} star${i > 1 ? 's' : ''}`} onPress={() => setStars(i)} hitSlop={4}>
+          <Pressable key={i} accessibilityLabel={`${i} ${t(i > 1 ? 'stars' : 'star', 'bintang')}`} onPress={() => setStars(i)} hitSlop={4}>
             <Text style={{ fontSize: 34, color: i <= stars ? colors.gold : colors.line }}>★</Text>
           </Pressable>
         ))}
       </View>
 
-      <Text style={{ fontFamily: fonts.sansSemi, fontSize: 13, color: colors.ink, marginTop: space.lg }}>Your verdict</Text>
+      <Text style={{ fontFamily: fonts.sansSemi, fontSize: 13, color: colors.ink, marginTop: space.lg }}>{t('Your verdict', 'Pendapat anda')}</Text>
       <View style={{ flexDirection: 'row', gap: space.sm, marginTop: space.sm }}>
-        <Pill label="Mistik" on={verdict === 'mistik'} onPress={() => setVerdict(verdict === 'mistik' ? null : 'mistik')} />
-        <Pill label="Logik" on={verdict === 'logik'} onPress={() => setVerdict(verdict === 'logik' ? null : 'logik')} />
+        <Pill label={t('Myth', 'Mistik')} on={verdict === 'mistik'} onPress={() => setVerdict(verdict === 'mistik' ? null : 'mistik')} />
+        <Pill label={t('Logic', 'Logik')} on={verdict === 'logik'} onPress={() => setVerdict(verdict === 'logik' ? null : 'logik')} />
       </View>
 
-      <Text style={{ fontFamily: fonts.sansSemi, fontSize: 13, color: colors.ink, marginTop: space.lg }}>How did it feel?</Text>
+      <Text style={{ fontFamily: fonts.sansSemi, fontSize: 13, color: colors.ink, marginTop: space.lg }}>{t('How did it feel?', 'Apa rasa anda?')}</Text>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.sm, marginTop: space.sm }}>
-        {REACTION_TAGS.map((t) => {
-          const on = tags.includes(t);
-          const n = summary?.tags?.[t];
+        {REACTION_TAGS.map((tag) => {
+          const on = tags.includes(tag);
+          const n = summary?.tags?.[tag];
+          const label = t(tag, TAG_MS[tag] ?? tag);
           return (
-            <Pill key={t} label={n ? `${t} · ${n}` : t} on={on} onPress={() => setTags(on ? tags.filter((x) => x !== t) : [...tags, t])} />
+            <Pill key={tag} label={n ? `${label} · ${n}` : label} on={on} onPress={() => setTags(on ? tags.filter((x) => x !== tag) : [...tags, tag])} />
           );
         })}
       </View>
@@ -350,7 +401,7 @@ export function RateStory({ storyId, summary, mine }: { storyId: string; summary
       <TextInput
         value={comment}
         onChangeText={setComment}
-        placeholder="A short note for the editors (optional)"
+        placeholder={t('A short note for the editors (optional)', 'Nota ringkas untuk editor (pilihan)')}
         placeholderTextColor="#A39886"
         maxLength={500}
         multiline
@@ -368,10 +419,10 @@ export function RateStory({ storyId, summary, mine }: { storyId: string; summary
         }}
       />
       <Text style={{ fontFamily: fonts.sans, fontSize: 11, color: colors.muted, marginTop: 4 }}>
-        Only the SIRAT editors see comments. No sign-in needed.
+        {t('Only the SIRAT editors see comments. No sign-in needed.', 'Hanya editor SIRAT melihat komen. Tidak perlu log masuk.')}
       </Text>
-      <Button title={mine ? 'Update my rating' : 'Send rating'} onPress={submit} disabled={!stars} loading={saving} style={{ marginTop: space.md, alignSelf: 'flex-start' }} />
-      {msg && <Text style={{ fontFamily: fonts.sansMedium, fontSize: 13, color: colors.success, marginTop: space.sm }}>{msg}</Text>}
+      <Button title={mine ? t('Update my rating', 'Kemas kini penilaian') : t('Send rating', 'Hantar penilaian')} onPress={submit} disabled={!stars} loading={saving} style={{ marginTop: space.md, alignSelf: 'flex-start' }} />
+      {msg && <Text style={{ fontFamily: fonts.sansMedium, fontSize: 13, color: colors.success, marginTop: space.sm }}>{MSG[msg]}</Text>}
     </View>
   );
 }

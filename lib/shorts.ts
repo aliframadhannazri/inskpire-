@@ -95,7 +95,7 @@ export const SHORTS: Short[] = [
     caption: ["Don’t Sing in the Kitchen, or You’ll Marry an Old Man!", "Jangan Menyanyi di Dapur, Nanti Bersuami Tua!"],
     video: require('../assets/shorts/m-dapur.mp4'),
     poster: require('../assets/shorts/m-dapur.jpg'),
-    duration: '0:00',
+    duration: '1:00',
     storyId: 'jangan-menyanyi-di-dapur',
     links: {},
   },

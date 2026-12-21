@@ -61,7 +61,7 @@ export function ShortCard({ s, width = 150, dark }: { s: Short; width?: number; 
         {t(s.label[0], s.label[1])}
       </Text>
       <Text numberOfLines={2} style={{ fontFamily: fonts.displaySemi, fontSize: 14, lineHeight: 19, color: dark ? colors.parchment : colors.ink, marginTop: 2 }}>
-        {s.title}
+        {t(s.caption[0], s.caption[1])}
       </Text>
     </Pressable>
   );
@@ -80,6 +80,7 @@ export function ShortsStrip({ items = SHORTS, width, dark }: { items?: Short[]; 
 
 /** TikTok / Instagram / YouTube buttons. Missing links show as "soon". */
 export function ShortLinks({ s, compact }: { s: Short; compact?: boolean }) {
+  const { t } = useLang();
   const items = [
     { key: 'tiktok', label: 'TikTok', url: s.links.tiktok },
     { key: 'instagram', label: 'Instagram', url: s.links.instagram },
@@ -100,7 +101,7 @@ export function ShortLinks({ s, compact }: { s: Short; compact?: boolean }) {
             opacity: !i.url ? 0.45 : pressed ? 0.7 : 1,
           })}>
           <Text style={{ fontFamily: fonts.sansSemi, fontSize: 11, letterSpacing: 1.1, color: colors.parchment, textTransform: 'uppercase' }}>
-            {compact ? (i.url ? `${i.label} ↗` : i.label) : i.url ? `${i.label} ↗` : `${i.label} · soon`}
+            {compact ? (i.url ? `${i.label} ↗` : i.label) : i.url ? `${i.label} ↗` : `${i.label} · ${t('soon', 'akan datang')}`}
           </Text>
         </Pressable>
       ))}

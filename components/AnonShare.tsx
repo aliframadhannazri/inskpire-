@@ -20,7 +20,7 @@ export function AnonShareCard() {
     <Gradient style={{ padding: space.xl, borderWidth: 1.5, borderColor: 'rgba(198,161,91,0.4)', borderRadius: 16, marginTop: space.xl }}>
       <Kicker color={colors.gold}>{t('Anonymous · No sign-in needed', 'Tanpa nama · Tak perlu log masuk')}</Kicker>
       <Text style={{ fontFamily: fonts.display, fontSize: 26, lineHeight: 32, color: colors.parchment }}>
-        {t('Got a pantang larang story? Tell us, no name needed.', 'Ada kisah pantang larang? Ceritakan, tanpa nama.')}
+        {t('Got a taboo story? Tell us, no name needed.', 'Ada kisah pantang larang? Ceritakan, tanpa nama.')}
       </Text>
       <Text style={{ fontFamily: fonts.sans, fontSize: 14, lineHeight: 22, color: 'rgba(246,241,231,0.82)', marginTop: space.sm }}>
         {t(

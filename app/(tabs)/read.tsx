@@ -25,7 +25,7 @@ export default function Read() {
   const { unlocked } = useDemoUnlock();
   const { width } = useWindowDimensions();
   const wide = width >= 760;
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const { summaries } = useRatings();
   const { data, loading, error } = useQuery(async () => {
     const issues = await orOffline(
@@ -69,7 +69,7 @@ export default function Read() {
           <Kicker>SIRAT · {t('Issue', 'Isu')} {String(current.issue_number).padStart(2, '0')} · {t('Out now', 'Kini di pasaran')}</Kicker>
           <Text style={{ fontFamily: fonts.display, fontSize: 44, lineHeight: 50, color: colors.ink }}>{current.title.replace(/^SIRAT Issue \d+:\s*/i, '')}</Text>
           <Text style={{ fontFamily: fonts.displayItalic, fontSize: 17, lineHeight: 26, color: colors.muted, marginTop: space.sm }}>
-            {current.description}
+            {lang === 'en' && current.description === 'Dari Sirat ke Hakikat' ? 'From Sirat to the truth' : current.description}
           </Text>
           <View style={{ flexDirection: 'row', gap: space.xl, marginTop: space.lg }}>
             <Stat n={String(stories.length)} label={t('Stories', 'Kisah')} />
@@ -91,7 +91,7 @@ export default function Read() {
       </View>
 
       {/* ── Shorts: the free teaser ─────────────────── */}
-      <SectionHeader kicker="SIRAT Shorts" title={t('Shadows behind the taboo.', 'Bayang di sebalik pantang.')} subtitle={t('Every taboo, a shadow. Sound on.', 'Setiap pantang, satu bayang. Hidupkan bunyi.')} action="Shorts" onAction={() => router.push('/shorts')} />
+      <SectionHeader kicker={t('SIRAT Shorts', 'Klip SIRAT')} title={t('Shadows behind the taboo.', 'Bayang di sebalik pantang.')} subtitle={t('Every taboo, a shadow. Sound on.', 'Setiap pantang, satu bayang. Hidupkan bunyi.')} action={t('Shorts', 'Klip')} onAction={() => router.push('/shorts')} />
       <ShortsStrip width={wide ? 180 : 140} />
 
       {/* ── Paywall: no free pages or contents list ─── */}

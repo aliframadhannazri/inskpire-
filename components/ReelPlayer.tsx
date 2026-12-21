@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Image, Pressable, Text, View } from 'react-native';
 import { colors, fonts, space } from '@/constants/theme';
 import { Kicker } from './ui';
+import { useLang } from '@/lib/i18n';
 
 /**
  * Vertical 9:16 promo reel for a story (the Wayang Kulit reels for SIRAT Issue 01).
@@ -18,6 +19,7 @@ export function ReelPlayer({
   width?: number;
 }) {
   const [started, setStarted] = useState(false);
+  const { t } = useLang();
   const player = useVideoPlayer(reel.video, (p) => {
     p.loop = false;
   });
@@ -32,7 +34,7 @@ export function ReelPlayer({
         alignItems: 'center',
       }}>
       <Kicker color={colors.gold} style={{ alignSelf: 'flex-start', marginBottom: 2 }}>
-        Tonton short
+        {t('Watch the short', 'Tonton klip')}
       </Kicker>
       {!!title && (
         <Text
@@ -56,7 +58,7 @@ export function ReelPlayer({
         />
         {!started && (
           <Pressable
-            accessibilityLabel="Play reel"
+            accessibilityLabel={t('Play the short', 'Main klip')}
             onPress={() => {
               setStarted(true);
               player.play();

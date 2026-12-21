@@ -8,8 +8,8 @@ import { AnonShareCard } from '@/components/AnonShare';
 import { Body, Button, Column, Gradient, ErrorText, Kicker, Loading, Rule, Screen, SectionHeader, Title } from '@/components/ui';
 import { colors, fonts, space } from '@/constants/theme';
 import { shortDate } from '@/lib/money';
-import { latestEpisode, SHOW } from '@/lib/podcast';
-import { SERIES, SHORTS } from '@/lib/shorts';
+import { epDescription, epTitle, latestEpisode, SHOW } from '@/lib/podcast';
+import { SHORTS } from '@/lib/shorts';
 import { merchOrder } from '@/lib/merch';
 import { useLang } from '@/lib/i18n';
 import { isConfigured, supabase } from '@/lib/supabase';
@@ -63,12 +63,12 @@ export default function Home() {
       <Gradient style={{ paddingVertical: wide ? 64 : 40 }}>
         <Column style={{ flexDirection: wide ? 'row' : 'column', gap: wide ? 48 : 28, alignItems: wide ? 'center' : 'stretch' }}>
           <View style={{ flex: wide ? 1 : undefined }}>
-            <Kicker color={colors.gold}>SIRAT Shorts</Kicker>
+            <Kicker color={colors.gold}>{t('SIRAT Shorts', 'Klip SIRAT')}</Kicker>
             <Text style={{ fontFamily: fonts.display, fontSize: wide ? 60 : 44, lineHeight: wide ? 66 : 50, color: colors.parchment }}>
               {t('Real or ritual?', 'Benar atau bisikan?')}
             </Text>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.sm, marginTop: space.xl }}>
-              <Button title={t('Watch the shorts', 'Tonton shorts')} variant="gold" onPress={() => openShort(hero.id)} />
+              <Button title={t('Watch the shorts', 'Tonton klip')} variant="gold" onPress={() => openShort(hero.id)} />
               <Button title={t('Unlock SIRAT 01', 'Buka SIRAT 01')} variant="light" onPress={() => router.push('/read')} />
             </View>
           </View>
@@ -82,7 +82,7 @@ export default function Home() {
         <ErrorText text={error} />
 
         {/* ── All the shorts ───────────────────────────── */}
-        <SectionHeader kicker={SERIES.name} title={t('Shadows behind the taboo.', 'Bayang di sebalik pantang.')} subtitle={t('Every taboo, a shadow. Sound on.', 'Setiap pantang, satu bayang. Hidupkan bunyi.')} action={t('All shorts', 'Semua shorts')} onAction={() => router.push('/shorts')} />
+        <SectionHeader kicker={t('SIRAT Shorts', 'Klip SIRAT')} title={t('Shadows behind the taboo.', 'Bayang di sebalik pantang.')} subtitle={t('Every taboo, a shadow. Sound on.', 'Setiap pantang, satu bayang. Hidupkan bunyi.')} action={t('All shorts', 'Semua klip')} onAction={() => router.push('/shorts')} />
         <ShortsStrip items={ordered.slice(1)} width={wide ? 190 : 150} />
 
         {/* ── Paywall: the full stories cost RM13.90 ───── */}
@@ -104,10 +104,10 @@ export default function Home() {
             <PodcastCover ep={ep} size={wide ? 180 : 200} />
           </View>
           <View style={{ flex: wide ? 1 : undefined, justifyContent: 'center' }}>
-            <Kicker color={colors.gold}>{SHOW.name} · Episod {ep.number}</Kicker>
-            <Text style={{ fontFamily: fonts.display, fontSize: 30, lineHeight: 36, color: colors.parchment }}>{ep.title}</Text>
+            <Kicker color={colors.gold}>{SHOW.name} · {t('Episode', 'Episod')} {ep.number}</Kicker>
+            <Text style={{ fontFamily: fonts.display, fontSize: 30, lineHeight: 36, color: colors.parchment }}>{epTitle(ep, t)}</Text>
             <Text numberOfLines={3} style={{ fontFamily: fonts.sans, fontSize: 14, lineHeight: 22, color: 'rgba(246,241,231,0.75)', marginTop: space.sm }}>
-              {ep.description}
+              {epDescription(ep, t)}
             </Text>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: space.md, marginTop: space.lg }}>
               <View style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: colors.gold, alignItems: 'center', justifyContent: 'center' }}>
@@ -138,14 +138,14 @@ export default function Home() {
         <View style={{ alignItems: 'center', paddingHorizontal: space.lg }}>
           <Kicker>{t('Reader submissions · SIRAT 02', 'Kiriman pembaca · SIRAT 02')}</Kicker>
           <Text style={{ fontFamily: fonts.display, fontSize: 30, lineHeight: 36, color: colors.ink, textAlign: 'center' }}>
-            {data?.theme?.title ? themeHeadline(data!.theme!.title) : 'Share your story'}
+            {data?.theme?.title ? themeHeadline(data!.theme!.title) : t('Share your story', 'Kongsi kisah anda')}
           </Text>
           <Text style={{ fontFamily: fonts.displayItalic, fontSize: 16, lineHeight: 24, color: colors.muted, textAlign: 'center', marginTop: space.sm, maxWidth: 520 }}>
-            {data?.theme?.description ?? 'Tell us about a pantang larang that shaped your family.'}
+            {data?.theme?.description ?? t('Tell us about a taboo that shaped your family.', 'Ceritakan pantang larang yang membentuk keluarga anda.')}
           </Text>
           {data?.theme?.deadline && (
             <Body muted style={{ marginTop: space.sm, fontSize: 13 }}>
-              Deadline: {shortDate(data.theme.deadline)}
+              {t('Deadline:', 'Tarikh tutup:')} {shortDate(data.theme.deadline)}
             </Body>
           )}
           <Button title={t('Submit with your name', 'Hantar dengan nama')} variant="secondary" onPress={() => router.push('/submit')} style={{ marginTop: space.lg }} />

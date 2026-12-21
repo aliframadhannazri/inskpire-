@@ -29,7 +29,7 @@ export default function About() {
       <Statement label={t('Mission', 'Misi')} text={MISI[k]} />
 
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.sm, marginTop: space.xl, justifyContent: 'center' }}>
-        <Button title={t('Watch the shorts', 'Tonton shorts')} onPress={() => router.push('/shorts')} />
+        <Button title={t('Watch the shorts', 'Tonton klip')} onPress={() => router.push('/shorts')} />
         <Button title={t('Unlock SIRAT 01', 'Buka SIRAT 01')} variant="secondary" onPress={() => router.push('/read')} />
       </View>
     </Screen>

@@ -5,6 +5,7 @@ import { Image, Linking, Platform, Pressable, Text, View, ViewStyle } from 'reac
 import { colors, fonts, space } from '@/constants/theme';
 import { SHOW, toSeconds, youtubeId, type Episode } from '@/lib/podcast';
 import { readingMinutes, type Story } from '@/lib/stories';
+import { storyDek, storyTitle } from '@/lib/storiesEn';
 import { RatingLine } from './reading';
 import { Gradient, Kicker, Tag } from './ui';
 import { useCategoryLabel, useLang } from '@/lib/i18n';
@@ -29,7 +30,7 @@ export function StoryCard({
   /** Reader rating to show under the teaser (Read tab). */
   rating?: { avg: number; votes: number } | null;
 }) {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const catLabel = useCategoryLabel();
   return (
     <Pressable
@@ -46,14 +47,14 @@ export function StoryCard({
         </Text>
       </View>
       <Text style={{ fontFamily: fonts.display, fontSize: compact ? 19 : 22, lineHeight: compact ? 24 : 28, color: colors.ink }}>
-        {s.title}
+        {storyTitle(s, lang)}
       </Text>
       <Text style={{ fontFamily: fonts.displayItalic, fontSize: 14, lineHeight: 20, color: colors.plum, marginTop: 6 }}>
         “{s.saying}”
       </Text>
       {!compact && (
         <Text numberOfLines={3} style={{ fontFamily: fonts.sans, fontSize: 14, lineHeight: 21, color: colors.muted, marginTop: 6 }}>
-          {s.dek}
+          {storyDek(s, lang)}
         </Text>
       )}
       <Text style={{ fontFamily: fonts.sansSemi, fontSize: 11, letterSpacing: 1.2, color: colors.ink, textTransform: 'uppercase', marginTop: space.sm }}>
@@ -96,7 +97,7 @@ export function PodcastCover({ ep, size = 160 }: { ep: Episode; size?: number })
         <Text style={{ fontFamily: fonts.sansSemi, color: colors.gold, fontSize: 7 * s, letterSpacing: 2 * s }}>{SHOW.name}</Text>
         <Text style={{ color: colors.gold, fontSize: 12 * s, marginVertical: 4 * s }}>✦</Text>
         <Text style={{ fontFamily: fonts.sansSemi, color: colors.parchment, fontSize: 8 * s, letterSpacing: 2 * s }}>
-          EPISOD {ep.number}
+          {t('EPISODE', 'EPISOD')} {ep.number}
         </Text>
         <Text
           numberOfLines={3}
@@ -124,6 +125,7 @@ function open(url: string) {
  * player controls and opens the episode on YouTube / Spotify / TikTok.
  */
 export function PodcastPlayer({ ep, player }: { ep: Episode; player?: VideoPlayer | null }) {
+  const { t } = useLang();
   const [note, setNote] = useState<string | null>(null);
   if (ep.video && player) return <PodcastVideo ep={ep} player={player} />;
   const yt = youtubeId(ep.links.youtube);
@@ -134,7 +136,7 @@ export function PodcastPlayer({ ep, player }: { ep: Episode; player?: VideoPlaye
       <View style={{ width: '100%', aspectRatio: 16 / 9, backgroundColor: '#000' }}>
         <iframe
           src={`https://www.youtube-nocookie.com/embed/${yt}`}
-          title={`${SHOW.name} Episod ${ep.number}`}
+          title={`${SHOW.name} ${t('Episode', 'Episod')} ${ep.number}`}
           style={{ width: '100%', height: '100%', border: 0 }}
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; picture-in-picture"
           allowFullScreen
@@ -146,8 +148,8 @@ export function PodcastPlayer({ ep, player }: { ep: Episode; player?: VideoPlaye
     <View style={{ backgroundColor: colors.plumDeep, padding: space.lg, borderWidth: 1, borderColor: 'rgba(198,161,91,0.35)' }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: space.lg }}>
         <Pressable
-          accessibilityLabel="Play episode"
-          onPress={() => (firstLink ? open(firstLink) : setNote('Episode link not added yet. Paste it into lib/podcast.ts.'))}
+          accessibilityLabel={t('Play episode', 'Main episod')}
+          onPress={() => (firstLink ? open(firstLink) : setNote(t('This episode is coming soon.', 'Episod ini akan datang tidak lama lagi.')))}
           style={({ pressed }) => ({
             width: 56,
             height: 56,
@@ -161,7 +163,7 @@ export function PodcastPlayer({ ep, player }: { ep: Episode; player?: VideoPlaye
         </Pressable>
         <View style={{ flex: 1 }}>
           <Text style={{ fontFamily: fonts.sansSemi, color: colors.parchment, fontSize: 13 }}>
-            Episod {ep.number} · {ep.title}
+            {t('Episode', 'Episod')} {ep.number} · {t(ep.title, ep.titleMs ?? ep.title)}
           </Text>
           <View style={{ height: 3, backgroundColor: 'rgba(246,241,231,0.18)', marginTop: 10 }}>
             <View style={{ width: '0%', height: 3, backgroundColor: colors.gold }} />
@@ -179,6 +181,7 @@ export function PodcastPlayer({ ep, player }: { ep: Episode; player?: VideoPlaye
 
 /** The episode video, played inside the app. Shows the poster until play is pressed. */
 function PodcastVideo({ ep, player }: { ep: Episode; player: VideoPlayer }) {
+  const { t } = useLang();
   const [started, setStarted] = useState(false);
   return (
     <View style={{ width: '100%', aspectRatio: 16 / 9, backgroundColor: '#000' }}>
@@ -192,7 +195,7 @@ function PodcastVideo({ ep, player }: { ep: Episode; player: VideoPlayer }) {
       />
       {!started && (
         <Pressable
-          accessibilityLabel={`Play Episod ${ep.number}`}
+          accessibilityLabel={`${t('Play episode', 'Main episod')} ${ep.number}`}
           onPress={() => {
             setStarted(true);
             player.play();
@@ -217,7 +220,7 @@ function PodcastVideo({ ep, player }: { ep: Episode; player: VideoPlayer }) {
             <Text style={{ fontSize: 26, color: colors.plumDeep, marginLeft: 5 }}>▶</Text>
           </View>
           <Text style={{ fontFamily: fonts.sansSemi, fontSize: 12, letterSpacing: 2, color: colors.parchment, marginTop: space.md }}>
-            TONTON EPISOD {ep.number}
+            {t('WATCH EPISODE', 'TONTON EPISOD')} {ep.number}
           </Text>
         </Pressable>
       )}
@@ -227,6 +230,7 @@ function PodcastVideo({ ep, player }: { ep: Episode; player: VideoPlayer }) {
 
 /** Watch / listen buttons. Missing links show as "soon". */
 export function PlatformLinks({ ep, dark }: { ep: Episode; dark?: boolean }) {
+  const { t } = useLang();
   const items = [
     { key: 'youtube', label: 'YouTube', url: ep.links.youtube },
     { key: 'spotify', label: 'Spotify', url: ep.links.spotify },
@@ -248,7 +252,7 @@ export function PlatformLinks({ ep, dark }: { ep: Episode; dark?: boolean }) {
             opacity: !i.url ? 0.45 : pressed ? 0.7 : 1,
           })}>
           <Text style={{ fontFamily: fonts.sansSemi, fontSize: 12, letterSpacing: 1.2, color: fg, textTransform: 'uppercase' }}>
-            {i.url ? `${i.label} ↗` : `${i.label} · soon`}
+            {i.url ? `${i.label} ↗` : `${i.label} · ${t('soon', 'akan datang')}`}
           </Text>
         </Pressable>
       ))}

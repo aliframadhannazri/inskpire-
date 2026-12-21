@@ -39,16 +39,24 @@ export type Episode = {
 
 export const SHOW = {
   name: 'INKSPIRE PRESENTS',
-  tagline: 'Conversations on Malaysian culture and the pantang larang we grew up with.',
+  tagline: 'Conversations on Malaysian culture and the taboos we grew up with.',
+  taglineMs: 'Perbualan tentang budaya Malaysia dan pantang larang yang kita dengar sejak kecil.',
 };
+
+type T = (en: string, ms: string) => string;
+/** Episode title in the reader's language. */
+export const epTitle = (ep: Episode, t: T) => t(ep.title, ep.titleMs ?? ep.title);
+/** Episode description in the reader's language. */
+export const epDescription = (ep: Episode, t: T) => t(ep.description, ep.descriptionMs ?? ep.description);
 
 export const EPISODES: Episode[] = [
   {
     number: 1,
-    title: 'Mistik atau Logik?',
+    title: 'Myth or Logic?',
+    titleMs: 'Mistik atau Logik?',
     status: 'out',
     description:
-      'In our first episode, the Inkspire team sits down to unpack the pantang larang we grew up hearing, from Malay, Chinese and Indian homes. Are they superstition, or old wisdom in disguise? We share family stories, test a few beliefs against logic, and ask what is worth keeping.',
+      'In our first episode, the Inkspire team sits down to unpack the taboos we grew up hearing, from Malay, Chinese and Indian homes. Are they superstition, or old wisdom in disguise? We share family stories, test a few beliefs against logic, and ask what is worth keeping.',
     duration: '29 min',
     descriptionMs:
       'Dalam episod pertama, pasukan Inkspire duduk bersama untuk merungkai pantang larang yang kita dengar sejak kecil, dari rumah Melayu, Cina dan India. Karut semata-mata, atau kebijaksanaan lama yang tersembunyi? Kami kongsi kisah keluarga, uji beberapa kepercayaan dengan logik, dan tanya apa yang patut dikekalkan.',
@@ -84,8 +92,10 @@ export const EPISODES: Episode[] = [
   {
     number: 3,
     title: 'Title to be announced',
+    titleMs: 'Tajuk akan diumumkan',
     status: 'upcoming',
-    description: 'Have a pantang larang you want us to discuss? Tell us in the Submit tab.',
+    description: 'Is there a taboo you want us to discuss? Tell us in the Submit tab.',
+    descriptionMs: 'Ada pantang larang yang anda mahu kami bincangkan? Kongsikan di tab Kongsi.',
     links: {},
     chapters: [],
     placeholder: true,

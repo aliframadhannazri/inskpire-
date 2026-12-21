@@ -13,7 +13,7 @@ export type MerchInfo = {
 export const MERCH: MerchInfo[] = [
   {
     id: '22222222-0000-0000-0000-000000000005',
-    name: ['SIRAT Jacket', 'Jacket SIRAT'],
+    name: ['SIRAT Jacket', 'Jaket SIRAT'],
     description: [
       'Maroon zip jacket with the INKSPIRE emblem on the chest and the SIRAT moth on the back.',
       'Jaket zip maroon dengan lambang INKSPIRE di dada dan rama-rama SIRAT di belakang.',

@@ -1,3 +1,4 @@
+import { useLang } from '@/lib/i18n';
 import { useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { FlatList, Image, ScrollView, Text, useWindowDimensions, View } from 'react-native';
@@ -19,6 +20,7 @@ import { orOffline } from '@/lib/offline';
 export default function Reader() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { session } = useAuth();
+  const { t } = useLang();
   const { unlocked } = useDemoUnlock();
   const { width, height } = useWindowDimensions();
   const [page, setPage] = useState(1);
@@ -38,7 +40,7 @@ export default function Reader() {
         <UnlockCard />
       </Screen>
     );
-  if (!data?.length) return <Empty text="No pages yet." />;
+  if (!data?.length) return <Empty text={t('No pages yet.', 'Belum ada halaman.')} />;
 
   const mark = session?.user.email ?? '';
 

@@ -51,7 +51,8 @@ export default function TabLayout() {
         tabBarActiveTintColor: colors.rose,
         tabBarInactiveTintColor: '#8C8276',
         tabBarStyle: { backgroundColor: colors.bg, borderTopColor: colors.line, borderTopWidth: 1 },
-        tabBarLabelStyle: { fontFamily: fonts.sansSemi, fontSize: 10, letterSpacing: 0.3, textTransform: 'uppercase' },
+        tabBarLabelStyle: { fontFamily: fonts.sansSemi, fontSize: 10.5, letterSpacing: 0 },
+        tabBarItemStyle: { paddingHorizontal: 0 },
         headerBackground: () => <Gradient kind="header" horizontal style={{ flex: 1 }} />,
         headerStyle: { backgroundColor: colors.rose },
         headerShadowVisible: false,
@@ -73,7 +74,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="shorts"
         options={{
-          title: t('Shorts', 'Shorts'),
+          title: t('Shorts', 'Klip'),
           tabBarIcon: icon({ ios: 'play.rectangle', android: 'smart_display', web: 'smart_display' }),
           // TikTok-style: no header, the video runs edge to edge over a dark tab bar.
           headerShown: false,

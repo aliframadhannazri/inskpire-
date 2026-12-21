@@ -34,7 +34,7 @@ export default function ProductPage() {
   );
 
   if (loading) return <Loading />;
-  if (!raw) return <Screen><ErrorText text={error ?? 'Product not found'} /></Screen>;
+  if (!raw) return <Screen><ErrorText text={error ?? t('Product not found', 'Produk tidak ditemui')} /></Screen>;
   const p = localize(raw, lang === 'en' ? 0 : 1);
 
   const soldOut = p.stock <= 0;
@@ -42,7 +42,7 @@ export default function ProductPage() {
 
   return (
     <Screen style={{ maxWidth: 608 }}>
-      <Stack.Screen options={{ title: p.kind === 'hardcopy' ? 'Magazine' : 'Merch' }} />
+      <Stack.Screen options={{ title: p.kind === 'hardcopy' ? t('Magazine', 'Majalah') : t('Merch', 'Barangan') }} />
       {img ? (
         <Image source={img} style={{ width: side, height: side, marginBottom: space.lg }} />
       ) : (
@@ -51,8 +51,8 @@ export default function ProductPage() {
       <Title>{p.name}</Title>
       <Text style={{ fontSize: 20, fontFamily: fonts.sansMedium, color: colors.rose, marginBottom: 8 }}>{rm(p.price_cents)}</Text>
       <Row style={{ marginBottom: 8 }}>
-        {soldOut ? <Badge label="Sold out" tone="bad" /> : <Badge label="Available" tone="good" />}
-        {p.includes_digital && <Badge label="Includes online edition" tone="good" />}
+        {soldOut ? <Badge label={t('Sold out', 'Habis dijual')} tone="bad" /> : <Badge label={t('Available', 'Ada stok')} tone="good" />}
+        {p.includes_digital && <Badge label={t('Includes online edition', 'Termasuk edisi dalam talian')} tone="good" />}
       </Row>
       <Body>{p.description}</Body>
 

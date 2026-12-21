@@ -8,7 +8,7 @@ import { Gradient } from '@/components/ui';
 import { colors, fonts } from '@/constants/theme';
 import { AuthProvider } from '@/lib/auth';
 import { DemoUnlockProvider } from '@/lib/demoUnlock';
-import { LangProvider } from '@/lib/i18n';
+import { LangProvider, useLang } from '@/lib/i18n';
 
 export { ErrorBoundary } from 'expo-router';
 
@@ -47,36 +47,44 @@ export default function RootLayout() {
     <AuthProvider>
     <DemoUnlockProvider>
       <ThemeProvider value={theme}>
-          <Stack
-            screenOptions={{
-              headerTintColor: colors.parchment,
-              headerTitleStyle: { color: colors.parchment, fontFamily: fonts.displaySemi },
-              headerBackground: () => <Gradient kind="header" horizontal style={{ flex: 1 }} />,
-              headerStyle: { backgroundColor: colors.rose },
-              headerShadowVisible: false,
-              contentStyle: { backgroundColor: colors.bg },
-            }}>
-            <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-            <Stack.Screen name="about" options={{ title: 'Inkspire' }} />
-            <Stack.Screen name="sign-in" options={{ title: 'Sign in', presentation: 'modal' }} />
-            <Stack.Screen name="product/[id]" options={{ title: '' }} />
-            <Stack.Screen name="issue/[id]" options={{ title: '' }} />
-            <Stack.Screen name="article/[id]" options={{ title: '' }} />
-            <Stack.Screen name="reader/[id]" options={{ title: 'Reading', headerStyle: { backgroundColor: colors.plumDeep }, headerTintColor: colors.parchment, headerTitleStyle: { color: colors.parchment, fontFamily: fonts.displaySemi } }} />
-            <Stack.Screen name="submissions/[id]" options={{ title: 'My story' }} />
-            <Stack.Screen name="guidelines" options={{ title: 'Submission guidelines' }} />
-            <Stack.Screen name="admin/index" options={{ title: 'Admin' }} />
-            <Stack.Screen name="admin/products" options={{ title: 'Products' }} />
-            <Stack.Screen name="admin/product-edit" options={{ title: 'Edit product' }} />
-            <Stack.Screen name="admin/issues" options={{ title: 'Magazine issues' }} />
-            <Stack.Screen name="admin/issue-edit" options={{ title: 'Edit issue' }} />
-            <Stack.Screen name="admin/submissions" options={{ title: 'Submissions' }} />
-            <Stack.Screen name="admin/submission-review" options={{ title: 'Review story' }} />
-            <Stack.Screen name="admin/settings" options={{ title: 'Store settings' }} />
-          </Stack>
+          <AppStack />
       </ThemeProvider>
     </DemoUnlockProvider>
     </AuthProvider>
     </LangProvider>
+  );
+}
+
+/** The screen stack. Its own component so the header titles can follow the BM / EN switch. */
+function AppStack() {
+  const { t } = useLang();
+  return (
+      <Stack
+        screenOptions={{
+          headerTintColor: colors.parchment,
+          headerTitleStyle: { color: colors.parchment, fontFamily: fonts.displaySemi },
+          headerBackground: () => <Gradient kind="header" horizontal style={{ flex: 1 }} />,
+          headerStyle: { backgroundColor: colors.rose },
+          headerShadowVisible: false,
+          contentStyle: { backgroundColor: colors.bg },
+        }}>
+        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <Stack.Screen name="about" options={{ title: 'Inkspire' }} />
+        <Stack.Screen name="sign-in" options={{ title: t('Sign in', 'Log masuk'), presentation: 'modal' }} />
+        <Stack.Screen name="product/[id]" options={{ title: '' }} />
+        <Stack.Screen name="issue/[id]" options={{ title: '' }} />
+        <Stack.Screen name="article/[id]" options={{ title: '' }} />
+        <Stack.Screen name="reader/[id]" options={{ title: t('Reading', 'Membaca'), headerStyle: { backgroundColor: colors.plumDeep }, headerTintColor: colors.parchment, headerTitleStyle: { color: colors.parchment, fontFamily: fonts.displaySemi } }} />
+        <Stack.Screen name="submissions/[id]" options={{ title: t('My story', 'Kisah saya') }} />
+        <Stack.Screen name="guidelines" options={{ title: t('Submission guidelines', 'Garis panduan penghantaran') }} />
+        <Stack.Screen name="admin/index" options={{ title: 'Admin' }} />
+        <Stack.Screen name="admin/products" options={{ title: 'Products' }} />
+        <Stack.Screen name="admin/product-edit" options={{ title: 'Edit product' }} />
+        <Stack.Screen name="admin/issues" options={{ title: 'Magazine issues' }} />
+        <Stack.Screen name="admin/issue-edit" options={{ title: 'Edit issue' }} />
+        <Stack.Screen name="admin/submissions" options={{ title: 'Submissions' }} />
+        <Stack.Screen name="admin/submission-review" options={{ title: 'Review story' }} />
+        <Stack.Screen name="admin/settings" options={{ title: 'Store settings' }} />
+      </Stack>
   );
 }

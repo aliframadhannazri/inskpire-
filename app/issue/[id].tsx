@@ -11,12 +11,14 @@ import { shortDate } from '@/lib/money';
 import { supabase } from '@/lib/supabase';
 import type { Issue } from '@/lib/types';
 import { must, useQuery } from '@/lib/useQuery';
+import { useLang } from '@/lib/i18n';
 import { OFFLINE_ISSUE, orOffline } from '@/lib/offline';
 
 export default function IssuePage() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { session } = useAuth();
   const { unlocked } = useDemoUnlock();
+  const { t } = useLang();
   const { data, loading, error } = useQuery(async () => {
     const issue = await orOffline(async () => must<Issue>(await supabase.from('issues').select('*').eq('id', id).single()), OFFLINE_ISSUE);
     // No free pages: the full issue unlocks for RM13.90 (see components/Unlock.tsx).
@@ -25,7 +27,7 @@ export default function IssuePage() {
   }, [id, session?.user.id]);
 
   if (loading) return <Loading />;
-  if (!data) return <Screen><ErrorText text={error ?? 'Issue not found'} /></Screen>;
+  if (!data) return <Screen><ErrorText text={error ?? t('Issue not found', 'Isu tidak ditemui')} /></Screen>;
   const { issue } = data;
   const owned = data.owned || demoOwns(unlocked, issue.id);
   const notYet = issue.digital_release_date && new Date(issue.digital_release_date) > new Date();
@@ -41,23 +43,25 @@ export default function IssuePage() {
           )}
         </View>
       </View>
-      <Body muted>Issue {issue.issue_number}</Body>
+      <Body muted>{t('Issue', 'Isu')} {issue.issue_number}</Body>
       <Title>{issue.title}</Title>
       <Body>{issue.description}</Body>
 
       <View style={{ marginTop: 16 }}>
         {owned ? (
           <>
-            <Badge label="In your library" tone="good" />
-            <Button title="Read now" onPress={() => router.push(`/reader/${issue.id}`)} style={{ marginTop: 10 }} />
+            <Badge label={t('In your library', 'Dalam koleksi anda')} tone="good" />
+            <Button title={t('Read now', 'Baca sekarang')} onPress={() => router.push(`/reader/${issue.id}`)} style={{ marginTop: 10 }} />
           </>
         ) : notYet ? (
           <Card>
             <Body>
-              The online edition opens on {shortDate(issue.digital_release_date)}. Until then, the hardcopy is available
-              in the Shop.
+              {t(
+                `The online edition opens on ${shortDate(issue.digital_release_date)}. Until then, the hardcopy is available in the Shop.`,
+                `Edisi dalam talian dibuka pada ${shortDate(issue.digital_release_date, 'ms')}. Sementara itu, naskhah bercetak boleh didapati di Kedai.`,
+              )}
             </Body>
-            <Button title="Get the hardcopy" variant="secondary" onPress={() => router.push('/shop')} />
+            <Button title={t('Get the hardcopy', 'Dapatkan naskhah bercetak')} variant="secondary" onPress={() => router.push('/shop')} />
           </Card>
         ) : (
           <UnlockCard showCover={false} />
