@@ -282,7 +282,7 @@ export function StoryQuiz({ storyId, questions }: { storyId: string; questions: 
           </Text>
           <Text style={{ fontFamily: fonts.displayItalic, fontSize: 14, color: faint, marginTop: 4, textAlign: 'center' }}>
             {score === questions.length
-              ? t('Full marks. Your grandmother would be proud.', 'Markah penuh. Nenek pasti bangga.')
+              ? t('Full marks.', 'Markah penuh.')
               : t('Read it again or try another story.', 'Baca sekali lagi atau cuba kisah lain.')}
           </Text>
           <Pressable onPress={() => setPicked(questions.map(() => null))} style={{ marginTop: space.md }}>

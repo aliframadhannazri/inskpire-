@@ -4,10 +4,10 @@ if(window.THREE&&cv){
 const T=THREE,GOLD='#d4b06a',MAR='#5a1424';
 const ITEMS=[
  {id:'hoodie',p:'RM89.90',n:['SIRAT Jacket','Jaket SIRAT'],d:['Maroon zip jacket with the INKSPIRE emblem on the chest and the SIRAT moth on the back. Spin it round to see the back print.','Jaket zip maroon dengan lambang INKSPIRE di dada dan rama-rama SIRAT di belakang. Pusingkan untuk melihat cetakan belakang.']},
- {id:'mirror',p:'RM29.90',n:['SIRAT Hand Mirror','Cermin Tangan SIRAT'],d:['Antique brass hand mirror with the SIRAT moth crowning the frame.','Cermin tangan tembaga antik dengan rama-rama SIRAT di puncak bingkainya.']},
+ {id:'mirror',p:'RM29.90',n:['SIRAT Hand Mirror','Cermin Tangan SIRAT'],d:['Antique brass hand mirror with the SIRAT moth on the frame.','Cermin tangan tembaga antik dengan rama-rama SIRAT di puncak bingkainya.']},
  {id:'book',p:'RM39.90',n:['SIRAT Diary','Diari SIRAT'],d:['Maroon hardcover diary with the gold-foiled moth and a ribbon marker, for the taboos and folklore passed down in your family.','Diari kulit keras maroon dengan rama-rama emas dan reben penanda, untuk mencatat pantang larang dan cerita rakyat keluarga anda.']},
- {id:'candle',p:'RM14.90',n:['SIRAT Aromatherapy Candle','Lilin Aromaterapi SIRAT'],d:['Warm aromatherapy scent in deep red glass with a gold lid, crafted for late-night reading.','Haruman aromaterapi yang hangat dalam gelas merah pekat berpenutup emas, untuk bacaan lewat malam.']},
- {id:'pen',p:'RM59.90',n:['INKSPIRE Pen','INKSPIRE Pen'],d:['Maroon and gold INKSPIRE pen, presented in a coffin-shaped case.','Pen INKSPIRE maroon dan emas, dalam kotak berbentuk keranda.']}
+ {id:'candle',p:'RM14.90',n:['SIRAT Aromatherapy Candle','Lilin Aromaterapi SIRAT'],d:['Aromatherapy candle in deep red glass with a gold lid.','Lilin aromaterapi dalam gelas merah pekat berpenutup emas.']},
+ {id:'pen',p:'RM59.90',n:['INKSPIRE Pen','INKSPIRE Pen'],d:['Maroon and gold INKSPIRE pen in a coffin-shaped case.','Pen INKSPIRE maroon dan emas, dalam kotak berbentuk keranda.']}
 ];
 let cur=0,k=document.documentElement.lang==='ms'?1:0;
 const rnd=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});

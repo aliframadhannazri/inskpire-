@@ -35,11 +35,11 @@ export default function Shop() {
   return (
     <Screen>
       <PageHead
-        kicker={t('The Inkspire Studio · Lookbook', 'Studio Inkspire · Katalog')}
-        title={t('Objects for slow reading', 'Barangan untuk bacaan santai')}
+        kicker={t('SIRAT merch', 'Barangan SIRAT')}
+        title={t('Five pieces from SIRAT 01', 'Lima barangan SIRAT 01')}
         intro={t(
-          'Small things made alongside SIRAT: for keeping a diary, for writing by candlelight, for carrying a little of SIRAT with you.',
-          'Barangan kecil yang dibuat bersama SIRAT: untuk menulis diari, menulis di bawah cahaya lilin, dan membawa sedikit SIRAT bersama anda.',
+          'A jacket, a hand mirror, a diary, a candle and a pen, designed alongside the issue.',
+          'Jaket, cermin tangan, diari, lilin dan pen, direka bersama isu ini.',
         )}
       />
       <ErrorText text={error} />

@@ -56,10 +56,10 @@ export const EPISODES: Episode[] = [
     titleMs: 'Mistik atau Logik?',
     status: 'out',
     description:
-      'In our first episode, the Inkspire team sits down to unpack the taboos we grew up hearing, from Malay, Chinese and Indian homes. Are they superstition, or old wisdom in disguise? We share family stories, test a few beliefs against logic, and ask what is worth keeping.',
+      'The Inkspire team talks through the taboos we heard growing up in Malay, Chinese and Indian homes, shares family stories, and tests a few of them against logic.',
     duration: '29 min',
     descriptionMs:
-      'Dalam episod pertama, pasukan Inkspire duduk bersama untuk merungkai pantang larang yang kita dengar sejak kecil, dari rumah Melayu, Cina dan India. Karut semata-mata, atau kebijaksanaan lama yang tersembunyi? Kami kongsi kisah keluarga, uji beberapa kepercayaan dengan logik, dan tanya apa yang patut dikekalkan.',
+      'Pasukan Inkspire berbual tentang pantang larang yang kita dengar sejak kecil di rumah Melayu, Cina dan India, berkongsi kisah keluarga, dan menguji beberapa daripadanya dengan logik.',
     guests: 'The Inkspire team',
     guestsMs: 'Pasukan Inkspire',
     video: require('../assets/podcast/episode-1.mp4'),

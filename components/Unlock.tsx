@@ -67,8 +67,8 @@ export function UnlockCard({ showCover = true }: { showCover?: boolean }) {
         </Text>
         <Text style={{ fontFamily: fonts.sans, fontSize: 15, lineHeight: 24, color: 'rgba(246,241,231,0.85)', marginTop: space.sm }}>
           {t(
-            'Every story in SIRAT 01, in full: what each taboo means, where it comes from, and whether it is myth or logic.',
-            'Setiap kisah dalam SIRAT 01, secara penuh: maksud setiap pantang larang, asal-usulnya, dan sama ada ia mistik atau logik.',
+            'Where each taboo comes from, and what the writers found when they asked.',
+            'Asal-usul setiap pantang larang, dan apa yang ditemui penulis apabila mereka bertanya.',
           )}
         </Text>
         <View style={{ marginTop: space.md, gap: 6 }}>
@@ -76,8 +76,8 @@ export function UnlockCard({ showCover = true }: { showCover?: boolean }) {
             t(`${n} full stories across the Malay, Chinese and Indian Chronicles`, `${n} kisah penuh daripada Nukilan Melayu, Cina dan India`),
             t('Read on your phone or computer, any time', 'Baca di telefon atau komputer, bila-bila masa'),
             t(
-              'Published by INKSPIRE — an independent Malaysian culture & folklore magazine',
-              'Diterbitkan oleh INKSPIRE — penerbitan majalah budaya & cerita rakyat Malaysia',
+              'Published by INKSPIRE, an independent Malaysian culture & folklore magazine',
+              'Diterbitkan oleh INKSPIRE, penerbitan majalah budaya & cerita rakyat Malaysia',
             ),
           ].map((line) => (
             <Text key={line} style={{ fontFamily: fonts.sansMedium, fontSize: 14, color: colors.parchment }}>

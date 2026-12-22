@@ -124,7 +124,7 @@ export default function Home() {
         {/* ── Merch strip ──────────────────────────────── */}
         {merch.length > 0 && (
           <>
-            <SectionHeader kicker={t('The Inkspire Studio · now in 3D', 'Studio Inkspire · kini dalam 3D')} title={t('Made for readers', 'Dibuat untuk pembaca')} action={t('Spin in 3D', 'Pusing 3D')} onAction={() => router.push('/shop')} />
+            <SectionHeader kicker={t('SIRAT merch · 3D', 'Barangan SIRAT · 3D')} title={t('In the shop', 'Di kedai')} action={t('Spin in 3D', 'Pusing 3D')} onAction={() => router.push('/shop')} />
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: space.lg }}>
               {merch.map((p, i) => (
                 <ProductCard key={p.id} p={p} index={i} width={wide ? 200 : 160} />
