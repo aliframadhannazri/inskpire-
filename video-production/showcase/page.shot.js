@@ -1,0 +1,3 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+for(const[n,w,h]of[['d',1200,675],['m',390,844]]){const p=await b.newPage({viewport:{width:w,height:h}});p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('file:///home/user/promo/showcase/index.html');await p.waitForFunction('window.__ready');
+for(const[i,q]of[0,.2,.36,.5,.62,1].entries()){await p.evaluate(q=>scrollTo(0,q*(document.documentElement.scrollHeight-innerHeight)),q);await p.waitForTimeout(2200);await p.screenshot({path:`/tmp/look/pg_${n}${i}.png`})}console.log(n,await p.evaluate('document.documentElement.scrollWidth'));await p.close()}await b.close()})()

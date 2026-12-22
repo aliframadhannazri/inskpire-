@@ -1,0 +1,24 @@
+// INKSPIRE pantang larang motifs. Custom vector set, 400x400, no text.
+// Every motif is built on the same ring (r=110 at 200,200): the ring is the film's through-line.
+export const P={burgundy:'#4A0E17',crimson:'#8B1E2F',plum:'#1F0D1D',maroon:'#5C1624',beige:'#EDE3D2'};
+const S=(a,b,w=6)=>`fill="none" stroke="${a}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"`;
+const ring=(f,w=7)=>`<circle cx="200" cy="200" r="110" ${S(f,0,w)}/>`;
+const rays=(f,n,r1,r2,w=5)=>Array.from({length:n},(_,i)=>{const a=i/n*Math.PI*2,l=i%2?r2:r2-16;return`<line x1="${200+r1*Math.cos(a)}" y1="${200+r1*Math.sin(a)}" x2="${200+l*Math.cos(a)}" y2="${200+l*Math.sin(a)}" ${S(f,0,w)}/>`}).join('');
+export const MOTIFS={
+ // f = ink colour, g = ground colour, a = accent
+ bersiul:(f,g,a)=>`${ring(f)}<path d="M96 262C40 214 62 100 160 78S342 116 334 214 250 336 178 326 92 268 128 226" ${S(a,0,30)}/><path d="M96 262C40 214 62 100 160 78S342 116 334 214 250 336 178 326 92 268 128 226" ${S(g,0,5)} stroke-dasharray="2 20"/><path d="M118 238c-6-26 14-46 36-44 20 2 28 22 18 38-12 18-40 26-54 6z" fill="${a}"/><circle cx="150" cy="212" r="5" fill="${g}"/><path d="M172 214l24-8m-10 3l12 8" ${S(a,0,4)}/><path d="M218 186c16-8 30-8 44 0M224 210c12-6 24-6 34 0" ${S(f,0,5)}/>`,
+ bantal:(f,g,a)=>`${ring(f)}<path d="M92 176c30 16 186 16 216 0 18 40 18 80 0 122-34-16-182-16-216 0-18-42-18-82 0-122z" fill="${a}"/><path d="M92 176c30 16 186 16 216 0 18 40 18 80 0 122-34-16-182-16-216 0-18-42-18-82 0-122z" ${S(f)}/><path d="M124 210c30 10 60 12 76 12m76-12c-20 8-40 11-56 12M124 266c24-8 50-10 70-10" ${S(f,0,4)}/><path d="M200 150v-44m-22 20l22-22 22 22" ${S(f)}/>`,
+ sapu:(f,g,a)=>`<circle cx="200" cy="170" r="110" fill="${f}"/><circle cx="238" cy="146" r="96" fill="${g}"/><path d="M296 60L176 262" ${S(f,0,9)}/><path d="M160 246l38 24-44 82-86-52z" fill="${a}"/><path d="M168 262l-70 48m84-38l-54 62m-8-88l-44 28" ${S(g,0,4)}/><circle cx="214" cy="338" r="15" ${S(f)}/><circle cx="262" cy="318" r="12" ${S(f)}/><circle cx="302" cy="344" r="9" ${S(f)}/>`,
+ senja:(f,g,a)=>`<path d="M90 230a110 110 0 01220 0z" fill="${a}"/><path d="M40 230h320M70 258h260M110 286h180M150 314h100" ${S(f)}/><path d="M176 230v-54l40-34 40 34v54z" fill="${g}"/><path d="M168 180l48-42 48 42" ${S(f)}/><path d="M206 230v-30h20v30" ${S(f,0,4)}/><path d="M92 110c10-12 20-12 26 0 6-12 16-12 26 0M280 84c8-10 16-10 21 0 5-10 13-10 21 0" ${S(f,0,4)}/>`,
+ angka4:(f,g,a)=>`<circle cx="200" cy="200" r="110" fill="${a}"/>${ring(f)}<path d="M224 270V130L148 232h106" ${S(f,0,16)}/><path d="M60 330h280" ${S(f,0,4)}/>`,
+ jam:(f,g,a)=>`${ring(f,9)}${Array.from({length:12},(_,i)=>{const t=i/12*Math.PI*2;return`<line x1="${200+88*Math.sin(t)}" y1="${200-88*Math.cos(t)}" x2="${200+97*Math.sin(t)}" y2="${200-97*Math.cos(t)}" ${S(f,0,5)}/>`}).join('')}<path d="M200 200V128M200 200l46 28" ${S(f,0,9)}/><path d="M200 90c-50-60-96-20-60 0 18 8 44 4 60 0 50-60 96-20 60 0-18 8-44 4-60 0z" fill="${a}"/><path d="M200 90l-34 34m34-34l34 34" ${S(a,0,10)}/><path d="M200 310v44" ${S(a,0,16)}/>`,
+ cermin:(f,g,a)=>`<ellipse cx="200" cy="180" rx="96" ry="130" fill="${a}"/><ellipse cx="200" cy="180" rx="96" ry="130" ${S(f,0,9)}/><ellipse cx="200" cy="180" rx="78" ry="111" ${S(f,0,3)}/><path d="M150 230c0-38 20-54 50-54s50 16 50 54" ${S(f,0,6)}/><circle cx="200" cy="138" r="26" ${S(f,0,6)}/><path d="M200 310v50m-56 0h112" ${S(f,0,9)}/><path d="M172 44c8-22 48-22 56 0" ${S(f)}/>`,
+ gerhana:(f,g,a)=>`${rays(a,24,124,172)}<circle cx="200" cy="200" r="110" fill="${f}"/><circle cx="214" cy="194" r="104" fill="${g}"/>`,
+ kuku:(f,g,a)=>`<circle cx="200" cy="200" r="110" fill="${a}"/><circle cx="232" cy="176" r="92" fill="${g}"/><path d="M124 330l118-118M160 350l96-128" ${S(f,0,10)}/><circle cx="112" cy="342" r="20" ${S(f,0,8)}/><circle cx="146" cy="366" r="20" ${S(f,0,8)}/><path d="M276 250c16 8 22 22 18 40" ${S(f,0,6)}/>`,
+ daun:(f,g,a)=>`${ring(f)}<path d="M70 286C70 150 190 70 336 84 340 220 236 330 100 316z" fill="${a}"/><path d="M70 286C70 150 190 70 336 84 340 220 236 330 100 316M56 346C120 250 210 170 336 84" ${S(f)}/><path d="M150 244l-20-60m62 24l-14-70m58 38l-4-62M150 244l70 14m-28-50l78 6m-36-38l74-6" ${S(f,0,4)}/>`,
+};
+export const CARDS=[
+ ['bersiul','Nukilan Melayu','Jangan bersiul\ndalam rumah'],['jam','Nukilan Cina','Jangan hadiahkan\njam'],['gerhana','Nukilan India','Gerhana?\nJangan keluar'],
+ ['bantal','Nukilan Melayu','Jangan duduk\natas bantal'],['angka4','Nukilan Cina','Angka\nempat'],['daun','Nukilan India','Lipat daun,\njaga adab'],
+ ['sapu','Nukilan Melayu','Jangan sapu\nwaktu malam'],['cermin','Nukilan Cina','Cermin\nmenghadap katil'],['kuku','Nukilan India','Jangan potong kuku\nwaktu malam'],['senja','Nukilan Melayu','Dah senja,\nmasuk rumah']];
+export const svg=(id,f,g,a)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="800" height="800">${MOTIFS[id](f,g,a)}</svg>`;

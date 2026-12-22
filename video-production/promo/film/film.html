@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ms"><head><meta charset="utf-8"><title>SIRAT 01 promo</title>
+<style>
+@font-face{font-family:Playfair;font-weight:500;src:url(assets/playfair-display-latin-500-normal.woff2)}
+@font-face{font-family:Playfair;font-weight:500;font-style:italic;src:url(assets/playfair-display-latin-500-italic.woff2)}
+@font-face{font-family:Playfair;font-weight:700;src:url(assets/playfair-display-latin-700-normal.woff2)}
+@font-face{font-family:InterV;font-weight:500;src:url(assets/inter-latin-500-normal.woff2)}
+@font-face{font-family:InterV;font-weight:600;src:url(assets/inter-latin-600-normal.woff2)}
+:root{--bur:#4A0E17;--cri:#8B1E2F;--plu:#1F0D1D;--mar:#5C1624;--bei:#EDE3D2}
+*{box-sizing:border-box;margin:0}
+html,body{background:var(--plu)}
+#root{position:relative;width:@W@px;height:@H@px;overflow:hidden;background:var(--plu);font-family:InterV;color:var(--bei)}
+.scene,.full{position:absolute;inset:0;overflow:hidden}
+video.full{width:100%;height:100%;object-fit:cover}
+.bm{font-family:Playfair;font-weight:500;letter-spacing:-.028em;line-height:1.02;white-space:nowrap}
+.en{font-family:InterV;font-weight:500;letter-spacing:-.01em;line-height:1.3;white-space:nowrap}
+.ln{display:block;overflow:hidden;padding:.06em .08em .16em 0;margin-bottom:-.16em}.ln>span{display:inline-block}
+.abs{position:absolute}
+.veil{position:absolute;inset:0}
+svg{overflow:visible}
+.pho{position:absolute;left:-2%;top:-2%;width:104%;height:104%;object-fit:cover}
+.ph{position:absolute;border-radius:62px;background:#120810;padding:14px;box-shadow:0 0 0 2px rgba(237,227,210,.35),0 50px 90px rgba(20,4,10,.55)}
+.sc{position:relative;width:100%;height:100%;border-radius:49px;overflow:hidden;background:#1F0D1D}
+.sc img,.sc video{position:absolute;left:0;width:100%;display:block}
+.crop{position:absolute;left:0;width:100%;overflow:hidden}
+.tap{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(237,227,210,.9);border:3px solid var(--bur)}
+#grain img{position:absolute;inset:0;width:100%;height:100%;object-fit:none;opacity:0}
+/* aspect: wide */
+.h .txt{left:130px}.h .bm{font-size:128px}.h .en{font-size:46px;margin-top:26px}.h .big{font-size:250px}
+/* aspect: tall. text stays in x120-888, y288-1248 */
+.v .txt{left:120px}.v .bm{font-size:98px}.v .en{font-size:43px;margin-top:20px}.v .big{font-size:180px}
+</style></head>
+<body>
+<div id="root" class="@O@" data-composition-id="main" data-start="0" data-duration="35" data-width="@W@" data-height="@H@">
+
+<div id="shk" style="position:absolute;inset:0"><div id="cam" style="position:absolute;inset:0">
+<!-- 1 HOOK 0-2.5 -->
+<div id="s1" class="scene clip" data-start="0" data-duration="2.5" data-track-index="0" style="z-index:2;background:var(--bur)">
+  <div id="s1flood" class="veil" style="background:var(--bei)"></div>
+  <div id="eyeW" class="abs" style="@eye@"><svg id="eye" viewBox="0 0 1000 1000" width="100%" height="100%">
+    <defs><clipPath id="lids"><path id="lidp" d="M40 500Q500 90 960 500Q500 910 40 500Z"/></clipPath></defs>
+    <g clip-path="url(#lids)"><rect x="0" y="0" width="1000" height="1000" fill="#EDE3D2" id="sclera"/><g id="iris"><circle cx="500" cy="500" r="200" fill="#8B1E2F"/><g id="fib" stroke="#5C1624" stroke-width="7">@fib@</g><circle cx="500" cy="500" r="200" fill="none" stroke="#4A0E17" stroke-width="16"/><circle id="pupil" cx="500" cy="500" r="92" fill="#1F0D1D"/><circle cx="560" cy="440" r="26" fill="#EDE3D2"/></g></g>
+    <path id="lido" d="M40 500Q500 90 960 500Q500 910 40 500Z" fill="none" stroke="#EDE3D2" stroke-width="16"/>
+    <g id="meas" stroke="#4A0E17" fill="none" stroke-width="6"><circle cx="500" cy="500" r="292" stroke-dasharray="3 27.6"/><path d="M500 130V300M500 700V870M130 500H300M700 500H870"/><path d="M500 500L700 300H905" id="lead"/></g>
+  </svg></div>
+  <div id="w1" class="abs bm" style="@w1@">Mistik</div>
+  <div id="w2" class="abs bm" style="@w2@">atau</div>
+  <div id="w3" class="abs bm" style="@w3@">Logik?</div>
+  <div id="w4" class="abs en" style="@w4@">Myth or logic?</div>
+</div>
+
+<!-- 2 SIRAT 01 2.5-5 -->
+<video id="va" class="full clip" muted playsinline src="assets/a_@O@.mp4" data-start="2.5" data-duration="2.5" data-track-index="0" style="z-index:1"></video>
+<div id="s2" class="scene clip" data-start="2.5" data-duration="2.5" data-track-index="1" style="z-index:3">
+  <div class="abs txt" style="@t2@"><div class="bm"><span class="ln"><span class="r2">Isu pertama</span></span><span class="ln"><span class="r2">SIRAT.</span></span></div><div class="en" id="e2">The first issue is here.</div></div>
+</div>
+
+<!-- 3 VIGNETTES 5-12.5 -->
+@vig@
+
+<!-- 4 PAGES 12.5-15 -->
+<video id="vb" class="full clip" muted playsinline src="assets/b_@O@.mp4" data-start="12.5" data-duration="2.5" data-track-index="0" style="z-index:1"></video>
+<div id="s4" class="scene clip" data-start="12.5" data-duration="2.5" data-track-index="1" style="z-index:3">
+  <div class="veil" style="background:@scrim@"></div>
+  <div class="abs txt" style="@t4@"><div class="bm" id="b4">@b4@</div><div class="en" id="e4">25 stories of Malaysian taboos.</div></div>
+</div>
+
+<!-- 5 APP 15-20.625 -->
+<div id="s5" class="scene" style="z-index:2;visibility:hidden;background:var(--bei)">
+  <div id="g5b" class="veil" style="background:var(--plu)"></div><div id="g5c" class="veil" style="background:var(--cri)"></div>
+  <svg class="abs" id="r5" style="@r5@" viewBox="0 0 400 400"><circle cx="200" cy="200" r="190" fill="none" stroke="#8B1E2F" stroke-width="5" id="r5c"/></svg>
+  <div id="phW" class="abs" style="@ph@"><div class="ph" style="inset:0"><div class="sc">
+    <div id="scA" class="veil"><img src="assets/Baca.png" style="top:0"><div class="crop" style="top:@hd@px;height:@bd@px"><img id="bA" src="assets/Baca_body.png" style="top:0"></div></div>
+    <div id="scB" class="veil"><video id="klip" muted playsinline class="clip" src="assets/klip.mp4" data-start="16.875" data-duration="1.875" data-track-index="2" style="top:0"></video></div>
+    <div id="scC" class="veil"><img src="assets/Podcast.png" style="top:0"><div class="crop" style="top:@hd@px;height:@bd@px"><img id="bC" src="assets/Podcast_body.png" style="top:0"></div></div>
+  </div><div id="tap5" class="tap"></div></div></div>
+  <div class="abs txt" style="@t5@;color:var(--bur)" id="tA"><div class="bm big">Baca.</div><div class="en">Read every story.</div></div>
+  <div class="abs txt" style="@t5@;color:var(--bei)" id="tB"><div class="bm big">Tonton.</div><div class="en">Watch the shorts.</div></div>
+  <div class="abs txt" style="@t5@;color:var(--bei)" id="tC"><div class="bm big">Dengar.</div><div class="en">Listen to the podcast.</div></div>
+</div>
+
+<!-- 6 CARD FIELD 20.625-24.375 -->
+<video id="vc" class="full clip" muted playsinline src="assets/c_@O@.mp4" data-start="20.625" data-duration="3.75" data-track-index="0" style="z-index:1"></video>
+<div id="s6" class="scene clip" data-start="20.625" data-duration="3.75" data-track-index="1" style="z-index:3">
+  <div class="veil" id="scr6" style="background:@scrim@"></div>
+  <div class="abs txt" style="@t4@" id="t6"><div class="bm">@b6@</div><div class="en">Who started these rules?</div></div>
+</div>
+
+<!-- 7 SHARE 24.375-27.5 -->
+<div id="s7" class="scene clip" data-start="24.375" data-duration="3.125" data-track-index="0" style="z-index:2;background:var(--plu)">
+  <div class="veil" id="fam"><img id="f1" class="pho" src="assets/f1_@O@.jpg"><img id="f4" class="pho" src="assets/f4_@O@.jpg"><img id="f3" class="pho" src="assets/f3_@O@.jpg"><img id="f2" class="pho" src="assets/f2_@O@.jpg"><img id="f5" class="pho" src="assets/f5_@O@.jpg"></div><div class="veil" style="background:@pscrim@"></div>
+  <div class="abs txt" style="@t7@"><div class="bm">@b7@</div><div class="en" id="e7">Got a family taboo? Tell us yours.</div></div>
+  <div id="kc" class="abs" style="@kc@"><img src="assets/kcard.png" style="width:100%;display:block;clip-path:inset(1.2% 1.2% 1.6% 1.2% round 40px)"></div>
+  <div id="tap7" class="tap" style="@tp7@"></div>
+  <div id="fl7" class="abs" style="@fl7@;border-radius:50%;background:var(--bur)"></div>
+</div>
+
+<!-- 8 CTA 27.5-35 -->
+<video id="vd" class="full clip" muted playsinline src="assets/d_@O@.mp4" data-start="27.5" data-duration="2.5" data-track-index="0" style="z-index:1"></video>
+<div id="s8" class="scene clip" data-start="27.5" data-duration="2.5" data-track-index="1" style="z-index:3">
+  <div class="abs txt" style="@t8@"><div class="bm" style="font-weight:700;@s8@" id="b8">SIRAT 01</div><div class="en" id="e8" style="font-family:Playfair;font-style:italic;@s8e@">Dari Sirat ke Hakikat</div></div>
+</div>
+<div id="s9" class="scene clip" data-start="30" data-duration="5" data-track-index="0" style="z-index:4">
+  <div id="g9" class="veil" style="background:var(--bei)"></div>
+  <svg class="abs" id="r9" style="@r9@" viewBox="0 0 400 400"><circle id="r9c" cx="200" cy="200" r="190" fill="none" stroke="#8B1E2F" stroke-width="3" transform="rotate(-90 200 200)"/></svg>
+  <img id="logo" class="abs" src="assets/logo.png" style="@logo@">
+  <div class="abs" style="left:0;right:0;text-align:center;top:@y9@px;color:var(--bur)">
+    <div class="bm" id="b9" style="font-size:@f9@px">Mistik atau Logik?</div>
+    <div class="en" id="e9" style="margin-top:14px">@e9@</div>
+    <div id="btn" style="display:inline-block;margin-top:38px;background:var(--bur);color:var(--bei);border-radius:99px;padding:24px 54px;font-weight:600;font-size:40px">Baca SIRAT 01</div>
+    <div id="url" style="margin-top:26px;font-weight:600;font-size:@fu@px">sirat-inkspire.netlify.app</div>
+  </div>
+</div>
+
+</div></div>
+<div id="flash" class="veil" style="z-index:8;background:var(--bei);opacity:0;pointer-events:none"></div>
+<!-- film texture: light leaks and grain -->
+<div id="tex" class="scene clip" data-start="0" data-duration="35" data-track-index="5" style="z-index:9;pointer-events:none">
+  <div id="lk1" class="abs" style="left:-30%;top:-40%;width:90%;height:150%;background:radial-gradient(closest-side,rgba(237,227,210,.75),rgba(139,30,47,.55) 45%,rgba(139,30,47,0));mix-blend-mode:screen"></div>
+  <div id="lk2" class="abs" style="right:-30%;bottom:-40%;width:90%;height:150%;background:radial-gradient(closest-side,rgba(237,227,210,.6),rgba(139,30,47,.6) 40%,rgba(139,30,47,0));mix-blend-mode:screen"></div>
+  <div id="grain" class="veil" data-layout-ignore style="mix-blend-mode:overlay;opacity:.13"><div id="gA" class="abs" style="inset:-300px;background:url(assets/g1.png)"></div></div>
+</div>
+<audio id="mix" src="assets/mix.wav" data-start="0" data-duration="35" data-track-index="8" data-volume="1"></audio>
+</div>
+<script src="assets/gsap.min.js"></script>
+<script>
+const V=@V@,tl=gsap.timeline({paused:true}),q=s=>document.querySelector(s);
+const ft=(s,a,b,d,at,e='power4.out')=>tl.fromTo(s,a,{...b,duration:d,ease:e},at);
+const lines=(s,at,st=.09)=>ft(s,{yPercent:115},{yPercent:0,stagger:st},.62,at,'expo.out');
+const sharp=(s,at)=>ft(s,{opacity:0,filter:'blur(10px)'},{opacity:1,filter:'blur(0px)'},.3,at);
+const B=.625;
+/* 1 hook */
+const lid=(o)=>{const k=410*o;return`M40 500Q500 ${500-k} 960 500Q500 ${500+k} 40 500Z`};
+const eo={o:.32};const setLid=()=>{q('#lidp').setAttribute('d',lid(eo.o));q('#lido').setAttribute('d',lid(eo.o))};setLid();
+tl.fromTo(eo,{o:.32},{o:1,duration:.42,ease:'expo.out',onUpdate:setLid},0);
+tl.to(eo,{o:.02,duration:.09,ease:'power2.in',onUpdate:setLid},1.13).to(eo,{o:1.08,duration:.3,ease:'expo.out',onUpdate:setLid},1.25);
+ft('#iris',{x:-150,y:20},{x:-150},.01,0);tl.to('#iris',{x:130,y:-10,duration:.34,ease:'power3.inOut'},.5).to('#iris',{x:0,y:0,duration:.01},1.24);
+ft('#fib',{rotation:0,svgOrigin:'500 500'},{rotation:70},2.5,0,'none');
+ft('#pupil',{attr:{r:120}},{attr:{r:70}},.5,.05);tl.to('#pupil',{attr:{r:104},duration:.2},1.27);
+ft('#s1flood',{opacity:0},{opacity:1},.02,1.23,'none');tl.fromTo('#lido',{attr:{stroke:'#EDE3D2'}},{attr:{stroke:'#4A0E17'},duration:.02},1.23);
+ft('#meas',{opacity:0,rotation:-40,svgOrigin:'500 500'},{opacity:1,rotation:0},.45,1.27,'expo.out');
+tl.fromTo('#w1',{color:'#EDE3D2'},{color:'#8B1E2F',duration:.02,immediateRender:true},1.23);
+ft('#w2',{opacity:0,filter:'blur(12px)'},{opacity:1,filter:'blur(0px)'},.2,B);tl.fromTo('#w2',{color:'#EDE3D2'},{color:'#8B1E2F',duration:.02},1.23);
+ft('#w3',{opacity:0,scale:1.5,transformOrigin:'50% 60%'},{opacity:1,scale:1},.24,1.25,'power4.out');sharp('#w4',1.6);
+tl.to('#eyeW',{scale:V?17:15,duration:.42,ease:'power3.in'},2.08);tl.to(['#w1','#w2','#w3','#w4'],{opacity:0,filter:'blur(14px)',duration:.16},2.16);
+/* 2 */
+lines('.r2',2.95,.1);sharp('#e2',3.5);tl.to(['.r2','#e2'],{opacity:0,filter:'blur(10px)',duration:.18},4.78);
+/* 3 vignettes: every ground opens from the ring of the one before */
+const cx=@cx@,cy=@cy@;
+[['v1',5],['v2',6.875],['v3',8.75],['v4',10.625]].forEach(([id,t],i)=>{
+  const R=V?1500:1750,o=t+B-.12; // beat 1: the photograph hits. beat 2: the drawing opens out of it.
+  tl.fromTo('#'+id+' .pho',{scale:1.32,rotation:i%2?-2.4:2.4},{scale:1.06,rotation:0,duration:.34,ease:'expo.out'},t).to('#'+id+' .pho',{scale:1.16,duration:.4,ease:'power2.in'},t+.34);
+  tl.fromTo('#'+id+' .gnd',{clipPath:`circle(0px at ${cx[i]}px ${cy}px)`},{clipPath:`circle(${R}px at ${cx[i]}px ${cy}px)`,duration:.36,ease:'power3.inOut'},o);
+  lines('#'+id+' .ln>span',t+.02,.06);sharp('#'+id+' .en',t+.36);
+  if(id==='v3')tl.fromTo('#v3 .txt',{color:'#EDE3D2'},{color:'#4A0E17',duration:.05,ease:'none'},o+(V?.12:.2));
+});
+{const a=gsap.timeline(),z=5.0,af=(s,f,b,d,at,e='power4.out')=>a.fromTo(s,f,{...b,duration:d,ease:e},at);
+/* v1 whistle, snake */
+af('#v1 .ring',{scale:.2,svgOrigin:'200 200'},{scale:1},.5,5.05,'back.out(1.4)');
+af('#sn1',{strokeDashoffset:1000},{strokeDashoffset:0},.95,5.3,'power2.inOut');af('#sn2',{opacity:0},{opacity:1},.2,6.15);
+af('#snh',{scale:0,svgOrigin:'140 236'},{scale:1},.3,6.12,'back.out(1.6)');af('#tong',{scaleX:0,svgOrigin:'172 214'},{scaleX:1},.1,6.4);a.to('#tong',{scaleX:.2,svgOrigin:'172 214',duration:.08},6.56).to('#tong',{scaleX:1,svgOrigin:'172 214',duration:.08},6.66);
+af('#lips',{scale:.4,svgOrigin:'232 200',opacity:0},{scale:1,opacity:1},.25,5.12);a.to('#lips',{scale:0,svgOrigin:'232 200',duration:.18},6.0);
+af('.wv',{opacity:0,x:-14},{opacity:1,x:0,stagger:.09},.22,5.3);a.to('.wv',{opacity:0,x:26,stagger:.05,duration:.25},5.72);
+a.timeScale(1.42);tl.add(a,z+B-.08-z/1.42)}
+{const a=gsap.timeline(),z=6.875,af=(s,f,b,d,at,e='power4.out')=>a.fromTo(s,f,{...b,duration:d,ease:e},at);
+/* v2 broom, coins */
+af('#moon',{scale:.3,svgOrigin:'200 170'},{scale:1},.5,6.92,'back.out(1.3)');af('#bite',{x:-130,y:-10},{x:0,y:0},.7,7.0,'power3.out');
+a.fromTo('#broom',{rotation:-34,svgOrigin:'296 60',opacity:0},{rotation:-34,svgOrigin:'296 60',opacity:1,duration:.12},7.2);
+[[7.3,16],[7.62,-30],[7.94,20],[8.26,-24],[8.5,0]].forEach(([t,r])=>a.to('#broom',{rotation:r,svgOrigin:'296 60',duration:.3,ease:'power2.inOut'},t));
+document.querySelectorAll('.coin').forEach((c,i)=>{const t=7.48+i*.16;a.fromTo(c,{x:-150+i*18,y:0,opacity:0,rotation:0},{x:0,opacity:1,rotation:200,duration:.42,ease:'power2.out'},t).to(c,{x:260+i*34,y:-90-i*46,rotation:760,duration:.62,ease:'power2.in'},t+.46)});
+a.timeScale(1.42);tl.add(a,z+B-.08-z/1.42)}
+{const a=gsap.timeline(),z=8.75,af=(s,f,b,d,at,e='power4.out')=>a.fromTo(s,f,{...b,duration:d,ease:e},at);
+/* v3 clock */
+af('#clk',{scale:.3,svgOrigin:'200 200'},{scale:1},.5,8.8,'back.out(1.3)');af('#hm',{rotation:-1080,svgOrigin:'200 200'},{rotation:0},1.0,8.95,'power3.inOut');af('#hh',{rotation:-300,svgOrigin:'200 200'},{rotation:0},1.0,8.95,'power3.inOut');
+af('#rib',{strokeDashoffset:300},{strokeDashoffset:0},.4,9.75,'power2.out');af('#bow',{scale:0,svgOrigin:'200 92'},{scale:1},.36,9.98,'back.out(1.8)');
+[10.2,10.32,10.44].forEach((t,i)=>a.to('#clkA',{rotation:[4,-4,0][i],svgOrigin:'200 200',duration:.1},t));
+a.timeScale(1.42);tl.add(a,z+B-.08-z/1.42)}
+{const a=gsap.timeline(),z=10.625,af=(s,f,b,d,at,e='power4.out')=>a.fromTo(s,f,{...b,duration:d,ease:e},at);
+/* v4 eclipse */
+af('#sun',{scale:.3,svgOrigin:'200 200'},{scale:1},.5,10.67,'back.out(1.2)');af('#mn',{x:-300,y:70},{x:0,y:0},1.1,10.8,'power2.out');
+af('.ry',{strokeDashoffset:60},{strokeDashoffset:0,stagger:.012},.4,11.55);af('#rys',{rotation:-16,svgOrigin:'200 200'},{rotation:6},1.9,10.625,'none');
+a.timeScale(1.42);tl.add(a,z+B-.08-z/1.42)}
+tl.to('#v4art',{scale:9,duration:.4,ease:'power3.in',svgOrigin:'200 200'},12.12);tl.to('#v4 .txt',{opacity:0,filter:'blur(12px)',duration:.18},12.14);
+/* 4 pages */
+ft('#b4',{clipPath:'inset(-10% 100% -20% 0)'},{clipPath:'inset(-10% -2% -20% 0)'},.6,12.75,'power3.out');sharp('#e4',13.3);tl.to(['#b4','#e4'],{opacity:0,filter:'blur(10px)',duration:.18},14.8);
+/* 5 app */
+tl.set('#s5',{autoAlpha:1},15).set('#s5',{autoAlpha:0},20.625);
+const P=@pw@,k=P/390;
+ft('#phW',{y:V?1500:1200,rotation:V?0:5},{y:0,rotation:0},.6,14.96,'expo.out');ft('#r5',{scale:.2},{scale:1},.8,15.05,'expo.out');
+gsap.set(['#g5b','#g5c','#scB','#scC','#tB','#tC'],{opacity:0});
+ft('#tA .big',{yPercent:60,opacity:0},{yPercent:0,opacity:1},.4,15.2,'expo.out');sharp('#tA .en',15.5);
+tl.fromTo('#bA',{y:0},{y:-690*k,duration:.95,ease:'power3.inOut'},15.7);
+const sw=(t,a,b,ta,tb,g,x)=>{tl.fromTo('#tap5',{x:x*P+14,y:(818/844)*@ps@+14,scale:1.7,opacity:0},{scale:.8,opacity:1,duration:.16,ease:'power2.in',immediateRender:false},t-.18).to('#tap5',{scale:1.5,opacity:0,duration:.22},t);
+ tl.to(b,{opacity:1,duration:.05,ease:'none'},t);tl.to(ta,{opacity:0,filter:'blur(10px)',duration:.14},t-.1);tl.to(tb,{opacity:1,duration:.02},t);tl.to(g,{opacity:1,duration:.22,ease:'power2.inOut'},t-.04);
+ ft(tb+' .big',{scale:1.25,opacity:0,filter:'blur(14px)',transformOrigin:'0 60%'},{scale:1,opacity:1,filter:'blur(0px)'},.26,t+.03);sharp(tb+' .en',t+.35);ft('#r5',{rotation:0},{rotation:0},.01,t);tl.to('#r5',{scale:1.12,duration:.12},t).to('#r5',{scale:1,duration:.4,ease:'power3.out'},t+.12)};
+gsap.set('#tap5',{opacity:0,left:0,top:0});
+sw(16.875,'#scA','#scB','#tA','#tB','#g5b',.36);sw(18.75,'#scB','#scC','#tB','#tC','#g5c',.5);
+tl.to('#r5c',{attr:{stroke:'#EDE3D2'},duration:.1},16.875);
+tl.fromTo('#bC',{y:0},{y:-560*k,duration:.8,ease:'power3.inOut'},19.35);
+tl.to('#phW',{y:V?-1600:-1250,duration:.38,ease:'power3.in'},20.28);tl.to(['#tC','#r5'],{opacity:0,filter:'blur(12px)',duration:.2},20.38);
+/* 6 */
+ft('#t6 .bm',{opacity:0,filter:'blur(14px)'},{opacity:1,filter:'blur(0px)'},.3,21.35);sharp('#t6 .en',21.8);tl.to(['#t6','#scr6'],{opacity:0,duration:.25},23.6);
+/* 7 share */
+[['#f1',24.375],['#f4',25],['#f3',25.625],['#f2',26.25],['#f5',26.875]].forEach(([f,t],i,A)=>{tl.fromTo(f,{opacity:0},{opacity:1,duration:.001,ease:'none'},t);tl.fromTo(f,{scale:1.24,rotation:i%2?-1.6:1.6},{scale:1.04,rotation:0,duration:.6,ease:'expo.out'},t)});
+lines('#s7 .ln>span',24.42,.07);sharp('#e7',24.85);ft('#kc',{x:V?0:900,y:V?900:0,rotation:V?3:4},{x:0,y:0,rotation:0},.65,24.55,'expo.out');
+ft('#tap7',{x:320,y:300,opacity:0},{x:0,y:0,opacity:1},.55,25.95,'power3.inOut');tl.to('#tap7',{scale:.7,duration:.1},26.5).to('#kc',{scale:.975,duration:.1},26.5).to('#tap7',{scale:1,duration:.14},26.62).to('#kc',{scale:1,duration:.14},26.62);
+ft('#fl7',{scale:0},{scale:1},.5,26.98,'power3.in');
+/* 8 */
+ft('#b8',{x:V?0:160,opacity:0,filter:'blur(16px)'},{x:0,opacity:1,filter:'blur(0px)'},.4,27.95,'expo.out');sharp('#e8',28.45);
+/* 9 */
+ft('#g9',{clipPath:`circle(0px at ${cxl()}px ${@ly@}px)`},{clipPath:`circle(${V?1700:1900}px at ${cxl()}px ${@ly@}px)`},.5,29.98,'power3.inOut');function cxl(){return @W@/2}
+gsap.set('#r9c',{strokeDasharray:1194});ft('#r9c',{strokeDashoffset:1194},{strokeDashoffset:0},.7,30.15,'power3.inOut');tl.to('#r9',{scale:1.25,opacity:0,duration:.4,ease:'power2.in'},30.8);
+ft('#logo',{clipPath:'inset(100% 0 0 0)'},{clipPath:'inset(0% 0 0 0)'},.75,30.5,'power3.inOut');
+ft('#b9',{opacity:0,filter:'blur(12px)'},{opacity:1,filter:'blur(0px)'},.3,31.25);sharp('#e9',31.75);
+ft('#btn',{scale:.4,opacity:0},{scale:1,opacity:1},.4,32.2,'back.out(1.5)');sharp('#url',32.5);tl.to('#btn',{scale:1.06,duration:.12},33.12).to('#btn',{scale:1,duration:.3},33.24);
+/* camera: every hit in the soundtrack moves the frame */
+const hit=(t,p,fl)=>{tl.fromTo('#cam',{scale:1+.085*p},{scale:1,duration:.42,ease:'expo.out',immediateRender:false},t);
+ [[-1,.6],[.8,-.9],[-.55,.5],[.3,-.25],[0,0]].forEach(([x,y],i)=>tl.to('#shk',{x:x*17*p,y:y*13*p,duration:.045,ease:'none'},t+i*.045));
+ if(fl)tl.fromTo('#flash',{opacity:fl},{opacity:0,duration:.2,ease:'power2.out',immediateRender:false},t)};
+[[1.25,1,0],[2.5,1,.7],[5,1,.5],[6.875,.9,0],[8.75,.9,0],[10.625,.9,0],[12.5,1.1,.6],[15,.8,0],[16.875,.8,0],[18.75,.8,0],[20.625,1.1,.6],[24.375,1,0],[25,.7,0],[25.625,.7,0],[26.25,.7,0],[27.5,1.2,.75],[30,.6,0]].forEach(h=>hit(...h));
+[[5,4],[6.875,4],[8.75,4],[10.625,4]].forEach(([t])=>tl.fromTo('#cam',{scale:1.05},{scale:1,duration:.3,ease:'expo.out',immediateRender:false},t+B));
+for(let t=15.625;t<20.5;t+=B)if(![16.875,18.75].includes(+t.toFixed(3)))tl.fromTo('#cam',{scale:1.022},{scale:1,duration:.34,ease:'power3.out',immediateRender:false},t);
+/* texture */
+gsap.set(['#lk1','#lk2'],{opacity:0});
+[[0,.45,'#lk1'],[2.38,.8,'#lk2'],[4.85,.6,'#lk1'],[12.38,.85,'#lk2'],[14.85,.5,'#lk1'],[20.45,.8,'#lk1'],[24.2,.55,'#lk2'],[27.35,.7,'#lk1'],[29.85,.5,'#lk2']].forEach(([t,o,s],i)=>{tl.fromTo(s,{x:i%2?-160:160,opacity:0},{opacity:o,x:0,duration:.16,ease:'power2.out',immediateRender:false},t).to(s,{x:i%2?220:-220,opacity:0,duration:.75,ease:'power2.out'},t+.16)});
+for(let i=0,s=7;i<35*12;i++){s=(s*16807)%2147483647;const x=(s%280)-140;s=(s*16807)%2147483647;tl.set('#gA',{x,y:(s%280)-140},i/12)}
+window.__timelines=window.__timelines||{};window.__timelines['main']=tl;
+</script></body></html>

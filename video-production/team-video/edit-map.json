@@ -1,0 +1,56 @@
+{
+ "source": "drive-clip.mov, 7877 frames, 30 fps, 1920x1080",
+ "rule": "Frames outside these ranges and the whole soundtrack stay as they are.",
+ "beat_grid": "frame = 912.5 + 23.79 k",
+ "parts": [
+  {
+   "file": "a.mp4",
+   "first": 469,
+   "last": 886,
+   "frames": 418,
+   "what": "INKSPIRE logo intro"
+  },
+  {
+   "file": "b.mp4",
+   "first": 887,
+   "last": 1850,
+   "frames": 964,
+   "what": "Editorial poem"
+  },
+  {
+   "file": "c.mp4",
+   "first": 2365,
+   "last": 3359,
+   "frames": 995,
+   "what": "Kreatif poem"
+  },
+  {
+   "file": "d.mp4",
+   "first": 3890,
+   "last": 4907,
+   "frames": 1018,
+   "what": "IMC poem"
+  },
+  {
+   "file": "e1.mp4",
+   "first": 5885,
+   "last": 6359,
+   "frames": 475,
+   "what": "page tunnel"
+  },
+  {
+   "file": "e2.mp4",
+   "first": 6646,
+   "last": 6693,
+   "frames": 48,
+   "what": "logo and page corridor"
+  },
+  {
+   "file": "e3.mp4",
+   "first": 6788,
+   "last": 6835,
+   "frames": 48,
+   "what": "page wall"
+  }
+ ]
+}

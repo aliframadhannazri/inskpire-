@@ -1,0 +1,18 @@
+{"title":"SIRAT 01 promo","duration_s":35,"fps":30,"bpm":96,"beat_s":0.625,"formats":{"wide":"1920x1080","tall":"1080x1920"},
+"palette":{"burgundy":"#4A0E17","crimson":"#8B1E2F","midnight_plum":"#1F0D1D","maroon":"#5C1624","warm_beige":"#EDE3D2"},
+"type":{"display":"Playfair Display","support":"Inter"},
+"scenes":[
+{"in":0,"out":2.5,"picture":"A drawn eye snaps open, looks across, blinks on the hit and opens on beige","bm":"Mistik atau Logik?","en":"Myth or logic?","sound":"low pulse, stab at 1.25"},
+{"in":2.5,"out":5,"picture":"3D SIRAT 01 cover swings in inside a ring","bm":"Isu pertama SIRAT.","en":"The first issue is here.","sound":"impact at 2.5"},
+{"in":5,"out":6.875,"picture":"Photo of a boy whistling; the ring opens into a snake","bm":"Jangan bersiul dalam rumah.","en":"Don't whistle indoors.","sound":"whistle, impact"},
+{"in":6.875,"out":8.75,"picture":"Photo of brooms; a moon, a broom and coins swept away","bm":"Jangan sapu waktu malam.","en":"Don't sweep at night.","sound":"sweep strokes, coins"},
+{"in":8.75,"out":10.625,"picture":"Photo of gifted watches; a clock is tied with a ribbon","bm":"Jangan hadiahkan jam.","en":"Never gift a clock.","sound":"ticking"},
+{"in":10.625,"out":12.5,"picture":"Photo of an expecting family; the moon covers the sun","bm":"Mengandung? Jangan keluar waktu gerhana.","en":"Expecting? Stay in during an eclipse.","sound":"low swell"},
+{"in":12.5,"out":15,"picture":"3D magazine pages turn","bm":"25 kisah pantang larang.","en":"25 stories of Malaysian taboos.","sound":"page turns"},
+{"in":15,"out":16.875,"picture":"App, Read tab","bm":"Baca.","en":"Read every story.","sound":"tap on each switch"},
+{"in":16.875,"out":18.75,"picture":"App, Klip tab playing a real short","bm":"Tonton.","en":"Watch the shorts.","sound":"tap"},
+{"in":18.75,"out":20.625,"picture":"App, Podcast tab","bm":"Dengar.","en":"Listen to the podcast.","sound":"tap"},
+{"in":20.625,"out":24.375,"picture":"Camera flies through 3D pantang cards to the cover","bm":"Siapa yang mula melarang?","en":"Who started these rules?","sound":"break, then rise"},
+{"in":24.375,"out":27.5,"picture":"Family photos cut on every beat; the app's story card is tapped","bm":"Kongsi kisah keluarga anda.","en":"Got a family taboo? Tell us yours.","sound":"full beat"},
+{"in":27.5,"out":30,"picture":"3D cover returns","bm":"SIRAT 01. Dari Sirat ke Hakikat","en":"","sound":"biggest impact"},
+{"in":30,"out":35,"picture":"Logo, question, button, address","bm":"Mistik atau Logik? Baca 25 kisahnya, jawab sendiri. [Baca SIRAT 01] sirat-inkspire.netlify.app","en":"Read all 25 and answer it yourself.","sound":"last hit, ring out"}]}
