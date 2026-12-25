@@ -45,7 +45,7 @@ export class Checkout {
     });
     watch('unlocked', (unlocked) => {
       $('span', button).innerHTML = unlocked
-        ? bi({ ms: 'Edisi penuh sudah dibuka. Pilih kisah', en: 'Your issue is unlocked. Pick a story' })
+        ? bi({ ms: 'Edisi penuh sudah dibuka. Pilih nukilan', en: 'Your issue is unlocked. Pick a chronicle' })
         : bi({ ms: 'Buka Edisi Penuh • RM13.90', en: 'Read Full Issue • RM13.90' });
     });
   }
@@ -68,9 +68,9 @@ export class Checkout {
     const done = $('[data-step-name="done"]', this.dialog);
     $('h2', done).innerHTML = issue ? bi({ ms: 'Edisi penuh kini terbuka', en: 'Issue 01 is unlocked' }) : bi({ ms: 'Tempahan demo selesai', en: 'Demo order complete' });
     $('p', done).innerHTML = issue
-      ? bi({ ms: 'Kesemua 25 kisah kini boleh dibaca pada peranti ini.', en: 'All 25 stories can now be read on this device.' })
+      ? bi({ ms: 'Kesemua 25 nukilan kini boleh dibaca pada peranti ini.', en: 'All 25 chronicles can now be read on this device.' })
       : bi({ ms: 'Tiada caj dikenakan dan tiada barang akan dihantar.', en: 'You were not charged and nothing will be shipped.' });
-    $('[data-done] span', done).innerHTML = issue ? bi({ ms: 'Pilih kisah', en: 'Pick a story' }) : bi({ ms: 'Selesai', en: 'Done' });
+    $('[data-done] span', done).innerHTML = issue ? bi({ ms: 'Pilih nukilan', en: 'Pick a chronicle' }) : bi({ ms: 'Selesai', en: 'Done' });
     this.step('done');
     if (issue) set('unlocked', true);
   }

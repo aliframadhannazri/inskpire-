@@ -1,97 +1,5 @@
 import type { Bilingual, House, MerchId } from '../types';
 
-export interface Beat {
-  /** Story id. Also names the shadow texture and the short. */
-  story: string;
-  line: Bilingual;
-}
-
-export interface Chamber {
-  house: House;
-  beats: [Beat, Beat, Beat];
-}
-
-export const CHAMBERS: [Chamber, Chamber, Chamber] = [
-  {
-    house: 'malay',
-    beats: [
-      {
-        story: 'm-bersiul',
-        line: {
-          ms: 'Baru separuh lagu, nenek sudah menjeling ke arah pintu.',
-          en: 'Half a tune in, and grandmother is already looking at the door.',
-        },
-      },
-      {
-        story: 'm-sapu-malam',
-        line: {
-          ms: 'Penyapu disandarkan semula. Habuk boleh tunggu pagi.',
-          en: 'The broom goes back against the wall. The dust can wait for morning.',
-        },
-      },
-      {
-        story: 'm-senja',
-        line: {
-          ms: 'Azan belum habis, selipar sudah berderet di tangga.',
-          en: 'Before the azan ends, the slippers are lined up on the steps.',
-        },
-      },
-    ],
-  },
-  {
-    house: 'chinese',
-    beats: [
-      {
-        story: 'c-angka-4',
-        line: {
-          ms: 'Butang lif melompat dari 3 ke 5. Tiada siapa bertanya.',
-          en: 'The lift buttons jump from 3 to 5. Nobody asks why.',
-        },
-      },
-      {
-        story: 'c-jam-tangan',
-        line: {
-          ms: 'Kotaknya cantik. Yang menerima tetap mencari syiling seringgit.',
-          en: 'The box is beautiful. The person opening it still looks for a one-ringgit coin.',
-        },
-      },
-      {
-        story: 'c-cermin',
-        line: {
-          ms: 'Pukul tiga pagi, sesuatu di hujung katil bergerak serentak dengan kita.',
-          en: 'Three in the morning, and something at the foot of the bed moves when you do.',
-        },
-      },
-    ],
-  },
-  {
-    house: 'indian',
-    beats: [
-      {
-        story: 'i-gerhana',
-        line: {
-          ms: 'Siang bertukar senja. Ibu mengandung dipanggil masuk dahulu.',
-          en: 'Day turns to dusk. The expectant mother is called inside first.',
-        },
-      },
-      {
-        story: 'i-daun-pisang',
-        line: {
-          ms: 'Nasi sudah habis. Satu lipatan lagi sebelum bangun.',
-          en: 'The rice is finished. One more fold before you leave the table.',
-        },
-      },
-      {
-        story: 'i-mata-jahat',
-        line: {
-          ms: '“Comelnya dia.” Ibunya senyum, lalu menyentuh titik hitam di dahi.',
-          en: '“What a lovely baby.” The mother smiles, and touches the black dot on the forehead.',
-        },
-      },
-    ],
-  },
-];
-
 export const HOUSES: Record<House, Bilingual> = {
   malay: { ms: 'Nukilan Melayu', en: 'Malay Chronicles' },
   chinese: { ms: 'Nukilan Cina', en: 'Chinese Chronicles' },
@@ -166,6 +74,14 @@ export const MERCH: Merch[] = [
     price: 'RM29.90',
     image: 'img/mirror.webp',
   },
+];
+
+/** Filter tabs over the 25 chronicles. */
+export const FILTERS: [House | 'all', Bilingual][] = [
+  ['all', { ms: 'Semua', en: 'All' }],
+  ['malay', { ms: 'Nukilan Melayu', en: 'Malay' }],
+  ['chinese', { ms: 'Nukilan Cina', en: 'Chinese' }],
+  ['indian', { ms: 'Nukilan India', en: 'Indian' }],
 ];
 
 /** The printed magazine, at one price across Malaysia. */

@@ -42,3 +42,17 @@ dialog[open] { animation: rise 460ms var(--out); }
 .pay-step p { margin-block: 12px 24px; }
 .pay-step .pay-demo, .pay-step .pay-price { margin-top: 0; }
 .pay-step .pay-demo { margin-bottom: 0; }
+
+/* Before the issue is unlocked the reader opens as a preview. */
+.reader.is-preview { height: fit-content; max-height: 94dvh; }
+.is-preview .reader-pages { grid-template-columns: 4fr 7fr; gap: 32px; padding: 28px; align-items: center; }
+.is-preview .reader-pages img { aspect-ratio: 9 / 13; object-fit: cover; background: var(--obsidian); }
+.preview-house { font-weight: 600; color: var(--oxblood); }
+.preview blockquote { margin: 14px 0 20px; font: 500 clamp(1.7rem, 3vw, 2.5rem) / 1.16 var(--serif); text-wrap: balance; }
+.preview p { line-height: 1.6; max-width: 30em; }
+.preview-do { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; margin-top: 26px; }
+.preview-do .btn { min-height: 54px; padding: 0 26px; }
+@media (max-width: 620px) {
+  .is-preview .reader-pages { grid-template-columns: 1fr; gap: 20px; padding: 20px; }
+  .is-preview .reader-pages img { max-height: 34dvh; object-position: 50% 40%; }
+}

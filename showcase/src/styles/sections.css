@@ -14,7 +14,6 @@
 
 /* The collection: every object stands on one gold shelf line. */
 .shelf { background: var(--obsidian); }
-.shelf-head p { margin-top: 18px; font-size: var(--t-lead); line-height: 1.6; max-width: 33em; }
 .shelf-row { margin-top: clamp(40px, 8vh, 96px); display: grid; grid-template-columns: repeat(12, 1fr); gap: 0 clamp(24px, 3.4vw, 56px); }
 .ware { grid-column: span 4; grid-row: span 4; display: grid; grid-template-rows: subgrid; }
 .ware:nth-child(n + 3) { margin-top: clamp(64px, 11vh, 128px); }
@@ -28,20 +27,34 @@
 .ware-buy strong { font: 500 1.5rem/1 var(--serif); }
 .ware-buy .link { color: var(--gold); font-weight: 600; }
 
-.offer { position: relative; background: var(--oxblood); padding: clamp(72px, 12vh, 150px) var(--gutter); display: grid; grid-template-columns: 6fr 7fr; gap: 40px clamp(32px, 5vw, 88px); align-items: center; }
-.offer-pics .turn { height: clamp(420px, 76vh, 760px); }
-.offer h2 { font-size: var(--t-display); max-width: 11em; }
-.offer-text > p { font-size: var(--t-lead); line-height: 1.6; margin-top: 22px; max-width: 33em; }
-.offer dl { display: flex; flex-wrap: wrap; gap: 18px 56px; margin: 30px 0 34px; }
-.offer dt { font-size: 0.95rem; max-width: 19em; }
-.offer dl > div { display: flex; flex-direction: column; justify-content: space-between; }
-.offer dd { margin: 8px 0 0; font: 500 2.2rem/1 var(--serif); }
-.offer-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 34px; }
-.offer-acts .link { font-weight: 600; }
-.gift { display: grid; grid-template-columns: minmax(150px, 230px) 1fr; gap: 28px; align-items: center; margin-top: 44px; padding-top: 32px; border-top: 1px solid rgb(197 160 89 / 0.55); }
-.gift .turn { height: 150px; }
-.gift h3 { font-size: 1.45rem; }
-.gift p { margin-top: 8px; line-height: 1.6; max-width: 34em; }
+/* The publication has a stage of its own, so nobody reads the magazine as merchandise. */
+.editions { position: relative; background: var(--oxblood); padding: clamp(80px, 13vh, 168px) var(--gutter); }
+.tier-head { display: grid; grid-template-columns: 7fr 5fr; align-items: end; gap: 20px clamp(24px, 5vw, 80px); }
+.tier-head h2 { font-size: var(--t-display); }
+.tier-head p { font-size: var(--t-lead); line-height: 1.6; max-width: 33em; }
+.editions-row { margin-top: clamp(40px, 8vh, 88px); display: grid; grid-template-columns: 8fr 4fr; gap: clamp(32px, 5vw, 88px); }
+.edition .turn { height: clamp(380px, 62vh, 620px); }
+.edition-now { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 3vw, 56px); align-items: center; }
+.edition h3 { font-size: clamp(2rem, 3.2vw, 3.3rem); line-height: 1.08; }
+.edition p { margin-top: 14px; line-height: 1.6; max-width: 30em; }
+.edition .edition-kind { font-weight: 600; margin-top: 10px; }
+.edition dl { display: flex; flex-wrap: wrap; gap: 16px 40px; margin: 26px 0 28px; }
+.edition dt { font-size: 0.95rem; }
+.edition dd { margin: 6px 0 0; font: 500 2.2rem/1 var(--serif); }
+.edition-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 30px; }
+.edition .btn { min-height: 56px; padding: 0 32px; }
+.edition .link { font-weight: 600; }
+.edition small { display: block; margin-top: 20px; font-size: 0.9rem; line-height: 1.5; }
+.edition-next { display: grid; grid-template-rows: 1fr auto; background: var(--plum); padding: clamp(20px, 2vw, 32px); }
+.edition-next .turn { height: auto; min-height: 260px; }
+.edition-next h3 { font-size: clamp(1.6rem, 2vw, 2.1rem); margin-top: 20px; }
+.edition-next .edition-kind { color: var(--gold); display: flex; align-items: center; gap: 10px; }
+.edition-kind svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.edition-next .link { margin-top: 10px; }
+.gift { display: grid; grid-template-columns: minmax(180px, 3fr) 9fr; gap: clamp(24px, 4vw, 72px); align-items: center; margin-top: clamp(44px, 8vh, 88px); padding-block: 26px; border-block: 1px solid rgb(197 160 89 / 0.6); }
+.gift .turn { height: clamp(150px, 14vw, 200px); }
+.gift h3 { font-size: var(--t-title); }
+.gift p { margin-top: 10px; font-size: var(--t-lead); line-height: 1.55; max-width: 46em; }
 
 /* A piece you can turn: the photo holds the place until its 3D model is ready. */
 .turn { position: relative; margin: 0; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; }
@@ -50,7 +63,6 @@
 .turn canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 500ms; }
 .turn.is-3d canvas { opacity: 1; }
 .turn.is-3d img { opacity: 0; }
-.offer .btn { min-height: 56px; padding: 0 32px; }
 
 .shorts { background: var(--plum); padding-inline: 0; }
 .shorts-head { padding: 0 var(--gutter); display: grid; grid-template-columns: 7fr 5fr; align-items: end; gap: 24px; }
@@ -74,6 +86,7 @@
 .contents { margin-top: clamp(32px, 6vh, 64px); border-top: 2px solid var(--plum); }
 .entry { display: grid; grid-template-columns: 5fr 4fr 2fr auto; gap: 8px 28px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid rgb(20 10 20 / 0.24); transition: opacity 260ms, padding 420ms var(--out); }
 .entry h3 { font-size: clamp(1.18rem, 1.6vw, 1.6rem); line-height: 1.16; }
+.entry h3 button { text-align: left; font: inherit; line-height: inherit; }
 .entry q { quotes: none; color: var(--oxblood); line-height: 1.4; }
 .entry-by { font-size: 0.95rem; }
 .entry-do { display: flex; gap: 18px; justify-content: flex-end; min-width: 220px; }
@@ -134,8 +147,11 @@
 .foot-end { grid-column: 1 / -1; margin-top: clamp(32px, 7vh, 80px); display: flex; justify-content: space-between; align-items: center; font-size: 0.95rem; }
 
 @media (max-width: 1080px) {
+  .editions-row { grid-template-columns: 1fr; }
+  .edition-next { grid-template-columns: 1fr 1fr; grid-template-rows: none; gap: 24px; align-items: center; }
   .entry { grid-template-columns: 1fr auto; }
-  .entry h3, .entry q { grid-column: 1 / -1; }
+  .entry h3, .entry h3 button { text-align: left; font: inherit; line-height: inherit; }
+.entry q { grid-column: 1 / -1; }
   .entry-do { min-width: 0; }
 }
 @media (max-width: 820px) {
@@ -147,8 +163,10 @@
   .shelf-row .ware:nth-child(n + 2) { margin-top: 64px; }
   .ware figure, .ware:nth-child(-n + 2) figure { height: min(82vw, 400px); }
   .ware h3 { font-size: 1.6rem; margin-top: 20px; }
-  .offer { grid-template-columns: 1fr; padding-top: 56px; }
-  .offer-pics .turn { height: min(118vw, 62vh); }
+  .tier-head, .editions-row, .edition-now { grid-template-columns: 1fr; }
+  .edition .turn { height: min(118vw, 62vh); }
+  .edition-next { grid-template-columns: 1fr; }
+  .edition-next .turn { height: min(92vw, 48vh); }
   .gift { grid-template-columns: 1fr; gap: 18px; }
   .gift .turn { height: 170px; }
   .shorts-head, .listen, .about, .whisper, .foot { grid-template-columns: 1fr; }

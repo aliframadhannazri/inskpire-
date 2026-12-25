@@ -74,11 +74,8 @@ const pageEdge = (vertical: boolean): Texture => {
 
 // ---- the magazine ----------------------------------------------------------
 
-const magazine: Build = async () => {
-  const [front, back] = await Promise.all([loadTexture('page-1.webp', true), loadTexture('page-72.webp', true)]);
+const bind = (front: MeshPhysicalMaterial, back: MeshPhysicalMaterial): Group => {
   const [w, h, t] = [2.1, 2.97, 0.13];
-  const paper = (map: Texture) =>
-    new MeshPhysicalMaterial({ map, roughness: 0.42, clearcoat: 0.28, clearcoatRoughness: 0.3, envMapIntensity: 0.65 });
   const side = new MeshStandardMaterial({ map: pageEdge(true), color: '#efe4cd', roughness: 0.9 });
   const cap = new MeshStandardMaterial({ map: pageEdge(false), color: '#efe4cd', roughness: 0.9 });
   const spine = new MeshPhysicalMaterial({ color: '#2a0a10', roughness: 0.45, clearcoat: 0.3 });
@@ -86,14 +83,54 @@ const magazine: Build = async () => {
   // Pages sit a hair inside the cover, as they do once a perfect-bound issue is trimmed.
   const block = new Mesh(new BoxGeometry(w - 0.012, h - 0.012, t - 0.016), [side, side, cap, cap, side, side]);
   const sheet = new BoxGeometry(w, h, 0.008);
-  const cover = new Mesh(sheet, [side, spine, spine, spine, paper(front), spine]);
+  const cover = new Mesh(sheet, [side, spine, spine, spine, front, spine]);
   cover.position.z = t / 2 - 0.004;
-  const rear = new Mesh(sheet, [spine, side, spine, spine, spine, paper(back)]);
+  const rear = new Mesh(sheet, [spine, side, spine, spine, spine, back]);
   rear.position.z = -t / 2 + 0.004;
   const binding = new Mesh(new BoxGeometry(0.01, h, t), spine);
   binding.position.x = -w / 2;
   group.add(block, cover, rear, binding);
   return group;
+};
+
+const coated = (map: Texture | null, color = '#ffffff') =>
+  new MeshPhysicalMaterial({ map, color, roughness: 0.42, clearcoat: 0.28, clearcoatRoughness: 0.3, envMapIntensity: 0.65 });
+
+const magazine: Build = async () => {
+  const [front, back] = await Promise.all([loadTexture('page-1.webp', true), loadTexture('page-72.webp', true)]);
+  return bind(coated(front), coated(back));
+};
+
+/** The issue still to come: a dark cover that gives away nothing but the moth, in foil. */
+const next: Build = async () => {
+  const [moth] = await Promise.all([loadImage('tex/moth.svg'), document.fonts.load('500 200px "Playfair Display"')]);
+  const [w, h] = [840, 1188];
+  const [foil, f] = canvas(w, h);
+  f.drawImage(moth, 90, 470, 660, (660 * moth.naturalHeight) / moth.naturalWidth);
+  f.textAlign = 'center';
+  f.font = '500 208px "Playfair Display", serif';
+  f.fillText('SIRAT', w / 2, 300);
+  f.font = '500 60px "Playfair Display", serif';
+  f.fillText('02', w / 2, 1060);
+  f.globalCompositeOperation = 'source-in';
+  f.fillStyle = '#c5a059';
+  f.fillRect(0, 0, w, h);
+  const [colour, c] = canvas(w, h);
+  c.fillStyle = '#1c0d18';
+  c.fillRect(0, 0, w, h);
+  c.drawImage(foil, 0, 0);
+  // Green is roughness, blue is metalness.
+  const [surface, s] = canvas(w, h);
+  s.fillStyle = 'rgb(0 150 0)';
+  s.fillRect(0, 0, w, h);
+  f.fillStyle = 'rgb(0 70 255)';
+  f.fillRect(0, 0, w, h);
+  s.drawImage(foil, 0, 0);
+  const cover = coated(canvasTexture(colour, true));
+  cover.roughnessMap = cover.metalnessMap = canvasTexture(surface);
+  cover.roughness = cover.metalness = 1;
+  cover.envMapIntensity = 1;
+  return bind(cover, coated(null, '#1c0d18'));
 };
 
 // ---- moth pin --------------------------------------------------------------
@@ -635,5 +672,5 @@ const mirror: Build = async (columns) => {
   return group;
 };
 
-export const BUILDERS = { magazine, pin, diary, candle, pen, jacket, mirror } satisfies Record<string, Build>;
+export const BUILDERS = { magazine, next, pin, diary, candle, pen, jacket, mirror } satisfies Record<string, Build>;
 export type ModelId = keyof typeof BUILDERS;

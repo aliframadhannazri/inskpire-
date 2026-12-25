@@ -5,7 +5,6 @@ import { Checkout } from './ui/checkout';
 import { Cursor } from './ui/cursor';
 import { $, $$ } from './ui/dom';
 import { initHero } from './ui/hero';
-import { initHouses } from './ui/houses';
 import { initLanguage, relabel } from './ui/i18n';
 import { frameMagnets, magnetise } from './ui/magnetic';
 import { initMerch } from './ui/merch';
@@ -18,7 +17,6 @@ const scroll = new Scroll();
 const player = new Player();
 const checkout = new Checkout(scroll);
 const hero = initHero();
-const syncHouses = initHouses(scroll, player);
 initMerch(checkout);
 initStories(player, scroll);
 const syncBar = initBar(scroll);
@@ -39,7 +37,6 @@ const loop = (now: number): void => {
   const y = scroll.raf(now);
   if (y !== seen) {
     seen = y;
-    syncHouses();
     syncBar(y);
   }
   hero.frame(y, stage?.openness ?? 0);
@@ -66,10 +63,8 @@ const startStage = async (): Promise<void> => {
     const { Stage } = await import('./three/Stage');
     const next = new Stage({
       canvas: $<HTMLCanvasElement>('#world'),
-      hero: $('#top'),
       heroText: $('.hero-tag'),
       feature: $('#feature'),
-      chambers: [$('#malay'), $('#chinese'), $('#indian')],
       bookPad: $('.book-pad'),
     });
     await next.load();
@@ -100,7 +95,7 @@ const startVitrine = (): void => {
       })
       .catch((error) => console.warn('The collection stays as still pictures.', error));
   }, { rootMargin: '150% 0px' });
-  near.observe($('#shop'));
   near.observe($('#collection'));
+  near.observe($('#merch'));
 };
 startVitrine();

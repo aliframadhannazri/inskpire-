@@ -7,6 +7,7 @@ import { BUILDERS, type ModelId } from './models';
 /** How each piece is first shown: its size, the height it is seen from and its resting turn. */
 const VIEW: Record<ModelId, { width: number; height: number; tilt: number; yaw: number }> = {
   magazine: { width: 2.5, height: 3.1, tilt: 0.06, yaw: -0.42 },
+  next: { width: 2.5, height: 3.1, tilt: 0.06, yaw: 0.42 },
   pin: { width: 2.62, height: 1.62, tilt: 0.05, yaw: 0.3 },
   diary: { width: 2.5, height: 3.45, tilt: 0.16, yaw: 0.5 },
   candle: { width: 3.1, height: 2.5, tilt: 0.24, yaw: 0 },
