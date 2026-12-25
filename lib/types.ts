@@ -102,6 +102,15 @@ export const SUBMISSION_STATUS_LABEL: Record<SubmissionStatus, string> = {
   withdrawn: 'Withdrawn',
 };
 
+export const SUBMISSION_STATUS_LABEL_MS: Record<SubmissionStatus, string> = {
+  received: 'Diterima',
+  in_review: 'Dalam semakan',
+  shortlisted: 'Disenarai pendek',
+  selected: 'Terpilih',
+  not_selected: 'Tidak terpilih kali ini',
+  withdrawn: 'Ditarik balik',
+};
+
 export function statusTone(s: OrderStatus) {
   if (s === 'pending_payment') return 'warn' as const;
   if (s === 'cancelled') return 'bad' as const;

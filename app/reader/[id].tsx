@@ -1,10 +1,16 @@
+import { useLang } from '@/lib/i18n';
 import { useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { FlatList, Image, ScrollView, Text, useWindowDimensions, View } from 'react-native';
-import { Empty, ErrorText, Loading } from '@/components/ui';
+import { UnlockCard } from '@/components/Unlock';
+import { Empty, ErrorText, Loading, Screen } from '@/components/ui';
 import { useAuth } from '@/lib/auth';
-import { loadPages } from '@/lib/issues';
+import { demoOwns, useDemoUnlock } from '@/lib/demoUnlock';
+import { loadPages, ownedIssueIds } from '@/lib/issues';
+import { isMockIssue } from '@/lib/mockIssue';
+import { SIRAT01_PAGES } from '@/lib/siratPages';
 import { useQuery } from '@/lib/useQuery';
+import { orOffline } from '@/lib/offline';
 
 /**
  * In-app reader for a bought issue. Pages are short-lived signed links from a
@@ -14,13 +20,27 @@ import { useQuery } from '@/lib/useQuery';
 export default function Reader() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { session } = useAuth();
+  const { t } = useLang();
+  const { unlocked } = useDemoUnlock();
   const { width, height } = useWindowDimensions();
   const [page, setPage] = useState(1);
-  const { data, loading, error } = useQuery(() => loadPages(id), [id]);
+  // Pages only load for someone who has unlocked the issue.
+  const { data, loading, error } = useQuery(async () => {
+    const owned = demoOwns(unlocked, id) || (await orOffline(async () => (await ownedIssueIds(session?.user.id)).has(id), false));
+    if (!owned) return null;
+    // Uploaded pages if the database has them, else the bundled SIRAT 01 pages.
+    return await orOffline(() => loadPages(id), isMockIssue(id) ? SIRAT01_PAGES : []);
+  }, [id, session?.user.id, unlocked]);
 
   if (loading) return <Loading />;
   if (error) return <ErrorText text={error} />;
-  if (!data?.length) return <Empty text="No pages yet." />;
+  if (data === null)
+    return (
+      <Screen>
+        <UnlockCard />
+      </Screen>
+    );
+  if (!data?.length) return <Empty text={t('No pages yet.', 'Belum ada halaman.')} />;
 
   const mark = session?.user.email ?? '';
 
@@ -57,7 +77,7 @@ export default function Reader() {
         )}
       />
       <Text style={{ color: '#aaa', textAlign: 'center', padding: 10 }}>
-        Page {page} of {data.length}
+        Page {data[page - 1]?.page ?? page} · {page} / {data.length}
       </Text>
     </View>
   );
