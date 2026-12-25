@@ -10,12 +10,14 @@ interface Dot {
   ink: string;
 }
 
+const CRIMSON = '220 38 38';
 const GOLD = '197 160 89';
 const OXBLOOD = '94 11 21';
 /** Gold everywhere except on gold itself and on pale paper, where it would vanish. */
 const inkFor = (el: Element): string => {
+  if (el.closest('.room')) return CRIMSON;
   if (el.closest('.btn-gold, .btn-parchment, .flip')) return OXBLOOD;
-  if (el.closest('.btn-oxblood')) return GOLD;
+  if (el.closest('.btn-oxblood, .btn-crimson, .segment-chinese')) return GOLD;
   return el.closest('[data-tone="light"]') ? OXBLOOD : GOLD;
 };
 
@@ -75,7 +77,7 @@ export class Cursor {
       document.documentElement.classList.add('has-cursor');
     }
     const el = e.target as Element;
-    const inDialog = Boolean(el.closest?.('dialog'));
+    const inDialog = Boolean(el.closest?.('dialog:not(.room)'));
     this.pen.style.visibility = inDialog ? 'hidden' : 'visible';
     const over = !inDialog && Boolean(el.closest?.(PAPER));
     if (over) {

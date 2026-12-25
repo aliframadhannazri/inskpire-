@@ -1,55 +1,50 @@
-import { FILTERS, HOUSES } from '../data/content';
+import { FILTERS, HOUSES, ISSUE } from '../data/content';
 import { STORIES, storyById } from '../data/stories';
 import { get, watch } from '../state/store';
+import type { Checkout } from './checkout';
 import { $, $$, closable } from './dom';
-import { bi, t } from './i18n';
+import { bi } from './i18n';
+import { enterRoom } from './issue';
 import type { Player } from './player';
-import type { Scroll } from './scroll';
 
 /**
- * Opens a chronicle. Its pages show once the issue is unlocked; until then the
- * reader sees the saying, who wrote about it and where it sits in the issue.
+ * Opens a chronicle: at its page in the reading room once the issue is
+ * unlocked, and until then as a preview with the saying, the writer and where
+ * it sits in the issue.
  */
-const reader = (player: Player, scroll: Scroll): ((id: string) => void) => {
+const opener = (player: Player, checkout: Checkout): ((id: string) => void) => {
   const dialog = $<HTMLDialogElement>('#reader');
   const body = $('.reader-pages', dialog);
   closable(dialog);
-  let current = '';
+  let current = STORIES[0];
   body.addEventListener('click', (e) => {
     const go = (e.target as Element).closest<HTMLElement>('[data-go]')?.dataset.go;
     if (!go) return;
     dialog.close();
-    if (go === 'watch') player.open(current);
-    // The page stays locked until the dialog has finished closing.
-    else requestAnimationFrame(() => requestAnimationFrame(() => scroll.to($('#unlock'))));
+    if (go === 'watch') player.open(current.id);
+    else checkout.open({ kind: 'issue', ...ISSUE }, current.pages[0]);
   });
   return (id) => {
-    current = id;
-    const story = storyById(id);
-    const unlocked = get('unlocked');
+    const story = (current = storyById(id));
     const from = story.pages[0];
-    dialog.classList.toggle('is-preview', !unlocked);
+    if (get('unlocked')) return void enterRoom(from);
     $('h2', dialog).innerHTML = bi(story.title);
     $('p', dialog).innerHTML = bi({ ms: `Oleh ${story.writer}`, en: `By ${story.writer}` });
-    body.innerHTML = unlocked
-      ? story.pages
-          .map((n) => `<img src="issue/p${n}.jpg" alt="${t({ ms: 'Halaman', en: 'Page' })} ${n}" width="1000" height="1415" loading="lazy">`)
-          .join('')
-      : `<img src="shorts/${id}.jpg" alt="" width="540" height="960">
-        <div class="preview">
-          <p class="preview-house">${bi(HOUSES[story.house])}</p>
-          <blockquote>${bi(story.saying)}</blockquote>
-          <p>${bi({ ms: `Baca kupasan penuh bermula di halaman ${from} dalam SIRAT Isu 01.`, en: `Read the full piece from page ${from} of SIRAT Issue 01.` })}</p>
-          <div class="preview-do"><button type="button" class="btn btn-oxblood" data-go="unlock"><span>${bi({ ms: 'Buka Edisi Penuh • RM13.90', en: 'Read Full Issue • RM13.90' })}</span></button>
-          <button type="button" class="link" data-go="watch">${bi({ ms: 'Tonton klip', en: 'Watch the reel' })}</button></div>
-        </div>`;
+    body.innerHTML = `<img src="shorts/${id}.jpg" alt="" width="540" height="960">
+      <div class="preview">
+        <p class="preview-house">${bi(HOUSES[story.house])}</p>
+        <blockquote>${bi(story.saying)}</blockquote>
+        <p>${bi({ ms: `Baca kupasan penuh bermula di halaman ${from} dalam SIRAT Isu 01.`, en: `Read the full piece from page ${from} of SIRAT Issue 01.` })}</p>
+        <div class="preview-do"><button type="button" class="btn btn-oxblood" data-go="unlock"><span>${bi({ ms: 'Buka Edisi Penuh • RM13.90', en: 'Read Full Issue • RM13.90' })}</span></button>
+        <button type="button" class="link" data-go="watch">${bi({ ms: 'Tonton klip', en: 'Watch the reel' })}</button></div>
+      </div>`;
     dialog.showModal();
     dialog.scrollTop = 0;
   };
 };
 
-export const initStories = (player: Player, scroll: Scroll): void => {
-  const read = reader(player, scroll);
+export const initStories = (player: Player, checkout: Checkout): void => {
+  const read = opener(player, checkout);
 
   // ---- contents page
   const list = $('.contents');
@@ -66,20 +61,15 @@ export const initStories = (player: Player, scroll: Scroll): void => {
   watch('unlocked', (unlocked) =>
     $$('.entry-read', list).forEach((b) => (b.innerHTML = unlocked ? bi({ ms: 'Baca nukilan', en: 'Read in full' }) : bi({ ms: 'Pratonton', en: 'Preview' }))),
   );
-  const feature = $('.feature');
-  watch('unlocked', (unlocked) => {
-    $('[data-do="read"]', feature).innerHTML = `<span>${bi(unlocked ? { ms: 'Baca nukilan penuh', en: 'Read the full story' } : { ms: 'Buka Edisi Penuh', en: 'Read Full Issue' })}</span>`;
-  });
   const act = (e: Event): void => {
     const button = (e.target as Element).closest<HTMLElement>('[data-do]');
     const id = button?.closest<HTMLElement>('[data-id]')?.dataset.id;
     if (!button || !id) return;
     if (button.dataset.do === 'watch') player.open(id);
-    else if (get('unlocked') || button.closest('.entry')) read(id);
-    else scroll.to($('#unlock'));
+    else read(id);
   };
   list.addEventListener('click', act);
-  feature.addEventListener('click', act);
+  $('.feature').addEventListener('click', act);
 
   const filters = $('.filters');
   filters.innerHTML = FILTERS.map(([k, label], i) => `<button type="button" data-filter="${k}" aria-pressed="${i === 0}">${bi(label)}</button>`).join('');

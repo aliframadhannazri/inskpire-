@@ -17,6 +17,10 @@
   --obsidian: #0a0a0c;
   --parchment: #e8dec8;
   --gold: #c5a059;
+  --ink: #09090b;
+  --white: #f5f2eb;
+  --burgundy: #4a040e;
+  --crimson: #b91c1c;
 
   --serif: 'Playfair Display', 'Bodoni 72', 'Didot', Georgia, serif;
   --sans: 'Plus Jakarta Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
@@ -118,6 +122,7 @@ html[data-lang='en'] .bi > [lang='ms'] {
 .btn:active { scale: 0.98; }
 .btn-gold { --fill: var(--gold); --flood: var(--parchment); --over: var(--obsidian); color: var(--obsidian); }
 .btn-oxblood { --fill: var(--oxblood); --flood: var(--plum); --over: var(--parchment); color: var(--parchment); }
+.btn-crimson { --fill: var(--crimson); --flood: var(--ink); --over: #fff; color: #fff; }
 .btn-parchment { --fill: var(--parchment); --flood: var(--gold); --over: var(--obsidian); color: var(--obsidian); }
 
 .link {

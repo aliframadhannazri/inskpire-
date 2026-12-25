@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>SIRAT Isu 01 | INKSPIRE</title>
   <meta name="description" content="SIRAT Isu 01 menyelongkar pantang larang Melayu, Cina dan India di Malaysia. Selak majalahnya dalam 3D, baca 25 nukilan dan tonton Lensa SIRAT.">
-  <meta name="theme-color" content="#140A14">
+  <meta name="theme-color" content="#09090B">
   <meta property="og:title" content="SIRAT Isu 01 | INKSPIRE">
   <meta property="og:description" content="Hakikat atau firasat? 25 pantang larang masyarakat Melayu, Cina dan India.">
   <meta property="og:type" content="website">
@@ -13,7 +13,7 @@
   <link rel="icon" type="image/png" href="./img/logo-mark.png">
   <link rel="preload" href="./fonts/playfair-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <style>html,body{background:#140A14}</style>
+  <style>html,body{background:#09090B}</style>
   <script>
     // Set the saved language before first paint so nothing swaps in front of the reader.
     try { if (localStorage.getItem('inkspire-lang') === 'en') { document.documentElement.dataset.lang = document.documentElement.lang = 'en'; } } catch (e) {}
@@ -32,14 +32,14 @@
     <a href="#stories">{{Nukilan||Chronicles}}</a>
     <a href="#podcast">{{Siniar||Podcast}}</a>
     <a href="#about">{{Tentang Kami||About Us}}</a>
-    <a class="btn btn-gold menu-buy" href="#unlock"><span>{{Buka Edisi Penuh • RM13.90||Read Full Issue • RM13.90}}</span></a>
+    <button type="button" class="btn btn-gold menu-buy" data-open-issue><span></span></button>
   </nav>
   <div class="bar-lang" role="group" aria-label="Bahasa / Language">
     <button type="button" data-set-lang="ms" aria-label="Bahasa Melayu">BM</button>
     <button type="button" data-set-lang="en" aria-label="English">EN</button>
     <i aria-hidden="true"></i>
   </div>
-  <a class="btn btn-gold bar-buy" href="#unlock" data-magnetic><span>{{Buka Edisi Penuh • RM13.90||Read Full Issue • RM13.90}}</span></a>
+  <button type="button" class="btn btn-gold bar-buy" data-open-issue data-magnetic><span></span></button>
   <button class="bar-menu" type="button" aria-controls="menu" aria-expanded="false" data-label-ms="Buka menu" data-label-en="Open menu"><i></i><i></i></button>
 </header>
 
@@ -73,8 +73,49 @@
       <h3>{{Membongkar Logik &amp; Adab di Sebalik Pantang Orang Lama||Uncovering the Practical Logic Behind an Everyday Taboo}}</h3>
       <p>{{Hampir setiap rumah di Malaysia pernah mendengar larangan ini. Adakah ia benar-benar menutup pintu rezeki, atau sekadar kebijaksanaan orang terdahulu menjaga keselamatan dan kebersihan di rumah yang gelap?||Almost every Malaysian household grew up with this warning. Does sweeping after dusk truly chase away good fortune, or was it practical ancestral wisdom for dimly lit homes?}}</p>
       <p class="feature-by">{{Oleh Norazurin, halaman 19||By Norazurin, page 19}}</p>
-      <div class="feature-do"><button type="button" class="btn btn-oxblood" data-do="read" data-magnetic></button><button type="button" class="link" data-do="watch">{{Tonton klip||Watch the reel}}</button></div>
+      <div class="feature-do"><button type="button" class="btn btn-crimson" data-do="read" data-magnetic><span>{{Baca nukilan penuh||Read the full story}}</span></button><button type="button" class="link" data-watch="m-sapu-malam">{{Tonton klip||Watch the reel}}</button></div>
     </div>
+  </section>
+
+  <section class="segments" id="segments" data-set="segments" data-tone="dark" data-label-ms="Tiga segmen budaya" data-label-en="Three cultural segments">
+    <article class="segment segment-malay">
+      <div class="segment-pic"><img src="./shorts/m-bersiul.jpg" alt="" width="540" height="960" loading="lazy"></div>
+      <div class="segment-text">
+        <p class="segment-name">{{Segmen Melayu||Malay Segment}}</p>
+        <h3>{{Jangan Bersiul dalam Rumah, Ular Mungkin Menanti…||Don’t Whistle Indoors, a Snake May Be Waiting…}}</h3>
+        <q>{{“Jangan bersiul dalam rumah, nanti ular masuk!”||“Don’t whistle in the house, you’ll call the snakes in!”}}</q>
+        <p class="segment-by">{{Oleh Nurul Izzah||By Nurul Izzah}}</p>
+        <button type="button" class="btn" data-watch="m-bersiul" data-magnetic><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>{{Tonton||Watch}}</span></button>
+      </div>
+    </article>
+    <article class="segment segment-chinese">
+      <div class="segment-pic"><img src="./shorts/c-cermin.jpg" alt="" width="540" height="960" loading="lazy"></div>
+      <div class="segment-text">
+        <p class="segment-name">{{Segmen Cina||Chinese Segment}}</p>
+        <h3>{{Misteri Feng Shui di Sebalik Cermin yang Menghadap Katil||The Feng Shui Mystery of the Mirror Facing the Bed}}</h3>
+        <q>{{“Jangan letakkan cermin menghadap katil. Pukul tiga pagi, sesuatu bergerak serentak dengan kita.”||“Never place a mirror facing the bed. At 3 a.m., something at the foot of the bed moves with you.”}}</q>
+        <p class="segment-by">{{Oleh Noor Nasrin||By Noor Nasrin}}</p>
+        <button type="button" class="btn" data-watch="c-cermin" data-magnetic><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>{{Tonton||Watch}}</span></button>
+      </div>
+    </article>
+    <article class="segment segment-indian">
+      <div class="segment-pic"><img src="./shorts/i-mata-jahat.jpg" alt="" width="540" height="960" loading="lazy"></div>
+      <div class="segment-text">
+        <p class="segment-name">{{Segmen India||Indian Segment}}</p>
+        <h3>{{Mata Jahat: Bila Pandangan Membawa Padah||The Evil Eye: When a Glance Brings Harm}}</h3>
+        <q>{{“Titik hitam di dahi bayi. Untuk apa? Melindungi si kecil daripada pandangan yang tidak disedari.”||“A black dot on a baby’s forehead—warding off unseen envy and the evil eye.”}}</q>
+        <p class="segment-by">{{Oleh Aisyah Humaira||By Aisyah Humaira}}</p>
+        <button type="button" class="btn" data-watch="i-mata-jahat" data-magnetic><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>{{Tonton||Watch}}</span></button>
+      </div>
+    </article>
+  </section>
+
+  <section class="index" id="stories" data-set="stories" data-tone="dark">
+    <div class="index-head">
+      <h2>{{Nukilan||Chronicles}}</h2>
+      <div class="filters" role="group" data-label-ms="Tapis nukilan" data-label-en="Filter chronicles"></div>
+    </div>
+    <ol class="contents"></ol>
   </section>
 
   <section class="editions" id="collection" data-set="collection" data-tone="dark">
@@ -95,12 +136,19 @@
           </dl>
           <div class="edition-acts">
             <button type="button" class="btn btn-parchment" id="buy-print" data-magnetic><span>{{Dapatkan Sekarang||Order Now}}</span></button>
-            <a class="link" href="#unlock">{{Buka Edisi Penuh • RM13.90||Read Full Issue • RM13.90}}</a>
+            <button type="button" class="link" data-open-issue></button>
           </div>
           <small>{{Harga naskhah sama di Semenanjung, Sabah dan Sarawak.||Same hardcopy price in Peninsular Malaysia, Sabah and Sarawak.}}</small>
         </div>
       </article>
-      <article class="edition edition-next edition-next" data-tilt>
+      <aside class="gift">
+        <figure class="turn" data-model="pin" data-ink tabindex="0" role="img" data-label-ms="Pin enamel rama-rama SIRAT, boleh dipusing" data-label-en="SIRAT moth enamel pin, can be turned around"><img src="./img/pin.webp" alt="" loading="lazy"></figure>
+        <div>
+          <h3>{{Edisi Terhad 100 Pembeli Terawal||First 100 Readers Exclusive}}</h3>
+          <p>{{Dengan setiap pembelian buku hardcopy SIRAT, anda akan menerima Pin Enamel Rama-rama SIRAT secara percuma—lambang warisan eksklusif buat 100 pemilik pertama sahaja.||Every purchase of the SIRAT hardcover print edition comes with a complimentary SIRAT Moth Enamel Pin—a collector’s emblem reserved strictly for our first 100 readers.}}</p>
+        </div>
+      </aside>
+      <article class="edition edition-next" data-tilt>
         <figure class="turn" data-model="next" data-ink tabindex="0" role="img" data-label-ms="Kulit SIRAT Isu 02 yang masih dirahsiakan" data-label-en="The cover of SIRAT Issue 02, still under wraps"><img src="./img/next.webp" alt="" loading="lazy"></figure>
         <div class="edition-text">
           <h3>{{SIRAT, Isu 02||SIRAT, Issue 02}}</h3>
@@ -117,16 +165,9 @@
         </div>
       </article>
     </div>
-    <aside class="gift">
-      <figure class="turn" data-model="pin" data-ink tabindex="0" role="img" data-label-ms="Pin enamel rama-rama SIRAT, boleh dipusing" data-label-en="SIRAT moth enamel pin, can be turned around"><img src="./img/pin.webp" alt="" loading="lazy"></figure>
-      <div>
-        <h3>{{Edisi Terhad 100 Pembeli Terawal||First 100 Readers Exclusive}}</h3>
-        <p>{{Dengan setiap pembelian buku hardcopy SIRAT, anda akan menerima Pin Enamel Rama-rama SIRAT secara percuma—lambang warisan eksklusif buat 100 pemilik pertama sahaja.||Every purchase of the SIRAT hardcover print edition comes with a complimentary SIRAT Moth Enamel Pin—a collector’s emblem reserved strictly for our first 100 readers.}}</p>
-      </div>
-    </aside>
   </section>
 
-  <section class="shelf" id="merch" data-set="merch" data-tone="dark">
+  <section class="shelf" id="merch" data-set="merch" data-tone="light">
     <header class="tier-head">
       <h2>{{Koleksi Pendamping SIRAT||SIRAT Companion Collectibles}}</h2>
       <p>{{Objek pilihan yang lahir daripada kisah-kisah dalam majalah ini. Seret mana-mana satu untuk memusingkannya.||Objects drawn from the stories in the magazine. Drag any of them to turn it around.}}</p>
@@ -136,34 +177,13 @@
 
   <section class="shorts" id="shorts" data-set="shorts" data-tone="dark">
     <div class="shorts-head">
-      <h2>{{Bayang di sebalik pantang.||Shadows behind the taboo.}}</h2>
+      <h2>{{Lensa||Reels}}</h2>
       <div class="shorts-side">
-        <p>{{Setiap pantang, satu bayang. Hidupkan bunyi.||Every taboo, a shadow. Sound on.}}</p>
+        <p>{{Satu klip bagi setiap 25 nukilan. Hidupkan bunyi.||One reel for each of the 25 chronicles. Sound on.}}</p>
         <button type="button" class="sound" id="sound" aria-pressed="false"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span></span></button>
       </div>
     </div>
     <div class="reel" tabindex="0" data-ink data-label-ms="Lensa SIRAT" data-label-en="SIRAT reels"></div>
-  </section>
-
-  <section class="index" id="stories" data-set="stories" data-tone="dark">
-    <div class="index-head">
-      <h2>{{Nukilan||Chronicles}}</h2>
-      <div class="filters" role="group" data-label-ms="Tapis nukilan" data-label-en="Filter chronicles"></div>
-    </div>
-    <ol class="contents"></ol>
-  </section>
-
-  <section class="unlock" id="unlock" data-set="unlock" data-tone="dark">
-    <div class="unlock-in">
-      <h2>{{Baca kesemua 25 nukilan||Read all 25 chronicles}}</h2>
-      <p>{{Dari mana datangnya setiap pantang larang, dan apa yang terbongkar apabila penulis kami mula bertanya. Setiap halaman seperti edisi cetak, terus di telefon atau komputer anda.||Where each taboo began, and what our writers uncovered once they started asking. Every page as it appears in print, on your phone or computer.}}</p>
-      <div class="unlock-buy">
-        <strong>RM13.90</strong>
-        <span>{{Sekali bayar, tanpa langganan||Pay once, no subscription}}</span>
-        <button type="button" class="btn btn-parchment" id="buy-issue" data-magnetic><span></span></button>
-      </div>
-      <p class="unlock-by">{{Diterbitkan oleh INKSPIRE, penerbitan majalah budaya dan cerita rakyat Malaysia.||Published by INKSPIRE, an independent Malaysian culture and folklore magazine.}}</p>
-    </div>
   </section>
 
   <section class="listen" id="podcast" data-set="podcast" data-tone="dark">
@@ -192,17 +212,18 @@
     </div>
   </section>
 
-  <section class="about" id="about" data-set="about" data-tone="dark">
-    <figure class="turn emblem" data-model="emblem" aria-hidden="true"></figure>
-    <i class="frame" aria-hidden="true"></i>
-    <div class="about-vision">
+  <section class="about" id="about" data-set="about">
+    <div class="about-vision" data-tone="dark">
+      <i class="frame" aria-hidden="true"></i>
       <h2>{{Visi||Vision}}</h2>
       <p>{{Menjadi sebuah syarikat penerbitan majalah yang berpengaruh dalam membuka perspektif masyarakat melalui penyampaian kandungan yang berani, kreatif dan bermakna.||To be an influential magazine publisher that opens up society’s perspectives through bold, creative and meaningful content.}}</p>
     </div>
-    <div class="about-mission">
+    <div class="about-mission" data-tone="light">
+      <i class="frame" aria-hidden="true"></i>
       <h2>{{Misi||Mission}}</h2>
       <p>{{Menghasilkan penerbitan majalah bercetak dan digital yang berkualiti dengan mengetengahkan isu secara terbuka dan beretika bagi meningkatkan kesedaran, mencabar stigma serta menggalakkan pemikiran kritis dalam masyarakat.||To publish quality print and digital magazines that raise issues openly and ethically, to build awareness, challenge stigma and encourage critical thinking in society.}}</p>
     </div>
+    <figure class="turn emblem" data-model="emblem" aria-hidden="true"></figure>
   </section>
 
   <section class="whisper" id="submit" data-set="submit" data-tone="dark">
@@ -245,6 +266,34 @@
 <dialog class="reader" id="reader" data-label-ms="Nukilan" data-label-en="Chronicle">
   <header><div><h2></h2><p></p></div><button type="button" class="round" data-close data-label-ms="Tutup" data-label-en="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
   <div class="reader-pages"></div>
+</dialog>
+
+<dialog class="room" id="room" data-label-ms="Bilik Baca SIRAT Isu 01" data-label-en="SIRAT Issue 01 Reading Room">
+  <canvas id="room-book" aria-hidden="true" data-ink></canvas>
+  <div class="room-flat" hidden></div>
+  <p class="room-hint" aria-hidden="true">{{Tarik hujung halaman untuk menyelak||Drag a page corner to turn it}}</p>
+  <div class="room-top">
+    <button type="button" class="room-text" data-room="chapters" aria-expanded="false" aria-controls="room-chapters">{{Bab||Chapters}}</button>
+    <button type="button" class="room-text" data-room="text" aria-expanded="false" aria-controls="room-text">{{Teks||Text}}</button>
+    <span></span>
+    <button type="button" class="round" data-room="out" data-label-ms="Zum keluar" data-label-en="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+    <button type="button" class="round" data-room="in" data-label-ms="Zum masuk" data-label-en="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+    <button type="button" class="round" data-close data-label-ms="Keluar dari bilik baca" data-label-en="Leave the reading room"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <nav class="room-panel" id="room-chapters" data-label-ms="Bab" data-label-en="Chapters" hidden></nav>
+  <section class="room-panel room-script" id="room-text" data-label-ms="Teks halaman ini" data-label-en="Text of these pages" tabindex="-1"></section>
+  <div class="narrator" role="group" data-label-ms="Pencerita buku audio" data-label-en="Audiobook narrator">
+    <div class="narrator-play">
+      <button type="button" class="round" data-room="prev" data-label-ms="Halaman sebelum" data-label-en="Previous page"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" class="round narrator-go" data-room="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5l11 7-11 7z"/><path class="i-pause" d="M8 5v14M16 5v14"/></svg></button>
+      <button type="button" class="round" data-room="next" data-label-ms="Halaman seterusnya" data-label-en="Next page"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <p class="narrator-at"></p>
+    </div>
+    <fieldset class="pick" data-pick="lang"><legend>{{Bahasa||Language}}</legend><label><input type="radio" name="voice-lang" value="ms"><span>BM</span></label><label><input type="radio" name="voice-lang" value="en"><span>EN</span></label></fieldset>
+    <fieldset class="pick" data-pick="voice"><legend>{{Suara||Voice}}</legend><label><input type="radio" name="voice-kind" value="female"><span>{{Perempuan||Female}}</span></label><label><input type="radio" name="voice-kind" value="male"><span>{{Lelaki||Male}}</span></label></fieldset>
+    <fieldset class="pick" data-pick="rate"><legend>{{Kelajuan||Speed}}</legend><label><input type="radio" name="voice-rate" value="0.85"><span>0.85x</span></label><label><input type="radio" name="voice-rate" value="1"><span>1.0x</span></label><label><input type="radio" name="voice-rate" value="1.25"><span>1.25x</span></label></fieldset>
+    <p class="narrator-note" role="status"></p>
+  </div>
 </dialog>
 
 <dialog class="pay" id="pay" data-label-ms="Pembayaran demo" data-label-en="Demo checkout">

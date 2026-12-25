@@ -98,7 +98,7 @@ uniform vec2 uSize, uPointer;
 uniform float uAspect, uTime, uSeam, uSway;
 uniform vec3 uDeep[2], uMid[2], uGlow[2];
 uniform vec4 uLamp[2], uGun[2], uFar[2], uPrinceAt[2], uDancerAt[2];
-uniform float uSolid[2], uSmoke[2];
+uniform float uSolid[2], uSmoke[2], uMotif[2];
 varying vec2 vUv;
 
 /** How much of the lamp a puppet stops. The textures hold distance to the cut edge. */
@@ -116,13 +116,108 @@ float puppet(sampler2D map, vec2 q, vec4 at, float flip, float phase, float soft
   return smoothstep(.5 - soft, .5 + soft, texture2D(map, uv).r) * inside * at.w;
 }
 
-vec4 cloth(vec2 q, vec3 deep, vec3 mid, vec3 glow, vec4 lamp, vec4 gun, vec4 far, vec4 pr, vec4 da, float solid, float smoke){
+/**
+ * How far the cloth is pushed towards the light (above 0) or the dark (below 0)
+ * by the section's motif. l is the lamp, d the distance from it in its own reach.
+ */
+float motif(float kind, vec2 q, vec2 l, float d){
+  vec2 p = q - l;
+  if (kind < .5) return 0.;
+  if (kind < 1.5) {
+    // Three carved panes, thrown long across the paper by a low sun.
+    p = mat2(.96, .2, -.42, .9) * (q - vec2(uAspect * .16, .02) - uPointer * .02);
+    float win = 0.;
+    for (int i = 0; i < 3; i++) {
+      vec2 c = p - vec2(float(i - 1) * .44, 0.);
+      float pane = smoothstep(.2, .185, abs(c.x)) * smoothstep(.56, .53, abs(c.y));
+      vec2 g = abs(fract(vec2(c.x + c.y, c.x - c.y) * 6.5) - .5);
+      float cut = smoothstep(.03, .07, min(.5 - g.x, .5 - g.y)) * smoothstep(.1, .13, length(g));
+      win += pane * mix(1., cut, step(-.16, c.y));
+    }
+    float leaves = texture2D(uCloud, q * .7 + vec2(uTime * .006, sin(uTime * .2) * .01)).r;
+    return win * smoothstep(.3, .62, leaves) - .16;
+  }
+  if (kind < 2.5) {
+    // Kawung: four seeds to a cell, a dot where they meet.
+    vec2 g = (q + uPointer * .008) * 7.;
+    vec2 c = abs(fract(g) - .5);
+    vec2 a = vec2(c.x + c.y, c.x - c.y) * .7071;
+    float seed = length((a - vec2(.35, 0.)) / vec2(.31, .15));
+    float line = smoothstep(.1, .02, abs(seed - 1.)) + smoothstep(.45, .3, seed) * .5;
+    line += smoothstep(.055, .035, length(c));
+    float wear = texture2D(uCloud, q * .9).g;
+    return line * (.16 + .5 * smoothstep(1.7, .2, d)) * smoothstep(.2, .7, wear);
+  }
+  if (kind < 3.5) {
+    // Folds hang straight and gather a little towards the floor.
+    float x = q.x * (1. + (q.y + .5) * .06) + (texture2D(uCloud, vec2(q.x * .3, q.y * .12 + uTime * .004)).r - .5) * .12;
+    float fold = sin(x * 34. + sin(x * 11.) * 1.6);
+    float fine = sin(x * 96. + q.y * 2.);
+    return fold * .42 + fine * .06 - .16;
+  }
+  if (kind < 4.5) {
+    // Songket: diamonds within diamonds, in thread a shade darker than the cloth.
+    vec2 g = vec2(q.x * 9., q.y * 9.);
+    vec2 c = abs(fract(g + vec2(step(1., mod(g.y, 2.)) * .5, 0.)) - .5);
+    float m = c.x + c.y;
+    float t = smoothstep(.03, .0, abs(m - .44)) + smoothstep(.03, .0, abs(m - .3)) * .7 + smoothstep(.1, .07, m);
+    return -t * .3 * smoothstep(-.1, .9, abs(q.x) / uAspect * 2.);
+  }
+  if (kind < 5.5) {
+    // Rings leave the speaker, thinning as they go.
+    float r = length(p);
+    float rough = texture2D(uCloud, vec2(atan(p.y, p.x) * .32, uTime * .02)).r;
+    float ring = pow(.5 + .5 * sin(r * 62. - uTime * 1.5), 5.);
+    return ring * (.25 + rough) * exp(-r * 2.1) * .95;
+  }
+  if (kind < 6.5) {
+    float a = atan(p.y, p.x) + uTime * .02;
+    float r = length(p);
+    float ray = smoothstep(-.12, .12, sin(a * 24.)) - .5;
+    float petal = smoothstep(.012, 0., abs(r - .4 - .035 * abs(sin(a * 12.)))) + smoothstep(.01, 0., abs(r - .47 - .02 * abs(sin(a * 24.))));
+    return ray * .34 * smoothstep(.1, .5, r) + petal * .5;
+  }
+  if (kind < 7.5) {
+    // A full moon behind slow cloud.
+    float r = length(p);
+    float disc = smoothstep(.172, .168, r);
+    float face = .62 + .5 * texture2D(uCloud, p * 1.7 + .2).r - .3 * smoothstep(.4, .7, texture2D(uCloud, p * 3.1).g);
+    float drift = texture2D(uCloud, vec2(q.x * .22 - uTime * .006, q.y * .75)).r * .6 + texture2D(uCloud, vec2(q.x * .5 - uTime * .01, q.y * 1.6)).g * .4;
+    float veil = smoothstep(.44, .66, drift);
+    float halo = exp(-r * 4.6) * .34;
+    return disc * face * (1. - veil * .8) + halo * (1. - disc) + veil * exp(-r * 2.4) * .2;
+  }
+  // Seven blades, breathing.
+  float open = .24 + .035 * sin(uTime * .35) + uSway * .02;
+  float best = -1.;
+  float second = -1.;
+  float which = 0.;
+  for (int i = 0; i < 7; i++) {
+    float a = float(i) * .8976 + .3 + uTime * .015;
+    float h = dot(p, vec2(cos(a), sin(a)));
+    if (h > best) { second = best; best = h; which = float(i); }
+    else if (h > second) second = h;
+  }
+  float a = which * .8976 + .3 + uTime * .015;
+  float along = dot(p, vec2(-sin(a), cos(a)));
+  float blade = smoothstep(open - .002, open + .002, best);
+  // Each blade lies over the next, so it is bright at one edge and dark at the other.
+  float sheen = .1 - .5 * along - .55 * (best - open);
+  float rim = smoothstep(.006, 0., abs(best - open)) + smoothstep(.004, 0., best - second) * .3;
+  return blade * (clamp(sheen, -.3, .34) - .1) + rim * .6;
+}
+
+vec4 cloth(float kind, vec2 q, vec3 deep, vec3 mid, vec3 glow, vec4 lamp, vec4 gun, vec4 far, vec4 pr, vec4 da, float solid, float smoke){
   vec2 l = lamp.xy + uPointer * vec2(.1, .06);
   float flicker = .95 + .05 * texture2D(uCloud, vec2(uTime * .19, .3)).r + .05 * (texture2D(uCloud, vec2(.7, uTime * .07)).g - .5);
   float d = length((q - l) * vec2(.82, 1.)) / lamp.z;
   float pool = exp(-d * d * 1.5) * lamp.w * flicker;
   vec3 lit = mix(deep, mid, smoothstep(2.1, .1, d));
   lit = mix(lit, glow, pool);
+  float m = motif(kind, q, l, d);
+  lit = m > 0. ? mix(lit, glow, min(m, 1.)) : mix(lit, deep, min(-m, 1.));
+  // Pale sets are paper, not a stage: their edges stay light.
+  float pale = smoothstep(.55, .8, mid.g);
   vec3 dark = deep * mix(.42, .5, pool);
 
   float s0 = puppet(uGunungan, q, far, 1., 1.7, .24, .5);
@@ -144,10 +239,10 @@ vec4 cloth(vec2 q, vec3 deep, vec3 mid, vec3 glow, vec4 lamp, vec4 gun, vec4 far
   float weave = sin(px.x * 2.1) * sin(px.y * 2.1);
   float slub = texture2D(uCloud, px / vec2(900., 46.)).a + texture2D(uCloud, px / vec2(46., 900.)).b - 1.;
   float mottle = texture2D(uCloud, px / 620.).r - .5;
-  col *= 1. + weave * .035 + slub * .15 + mottle * .32;
+  col *= 1. + (weave * .035 + slub * .15 + mottle * .32) * (1. - pale * .72);
 
   float edge = length((vUv - .5) * vec2(1.05, 1.));
-  col = mix(col, deep * .45, smoothstep(.42, .86, edge) * .8);
+  col = mix(col, deep * mix(.45, .97, pale), smoothstep(.42, .86, edge) * .8);
   return vec4(col, solid);
 }
 
@@ -155,11 +250,12 @@ void main(){
   vec2 q = vec2((vUv.x - .5) * uAspect, vUv.y - .5);
   float y = 1. - vUv.y;
   vec4 c = y < uSeam
-    ? cloth(q, uDeep[0], uMid[0], uGlow[0], uLamp[0], uGun[0], uFar[0], uPrinceAt[0], uDancerAt[0], uSolid[0], uSmoke[0])
-    : cloth(q, uDeep[1], uMid[1], uGlow[1], uLamp[1], uGun[1], uFar[1], uPrinceAt[1], uDancerAt[1], uSolid[1], uSmoke[1]);
+    ? cloth(uMotif[0], q, uDeep[0], uMid[0], uGlow[0], uLamp[0], uGun[0], uFar[0], uPrinceAt[0], uDancerAt[0], uSolid[0], uSmoke[0])
+    : cloth(uMotif[1], q, uDeep[1], uMid[1], uGlow[1], uLamp[1], uGun[1], uFar[1], uPrinceAt[1], uDancerAt[1], uSolid[1], uSmoke[1]);
   // The cloth darkens into the frame where two sections meet.
   float fold = smoothstep(0., .11, abs(y - uSeam));
-  c.rgb *= mix(.16, 1., fold);
+  float light = smoothstep(.55, .8, y < uSeam ? uMid[0].g : uMid[1].g);
+  c.rgb *= mix(mix(.16, .8, light), 1., fold);
   // A touch of dither, so the long dark gradients don't band.
   c.rgb += (fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715)))) - .5) / 255.;
   gl_FragColor = c;

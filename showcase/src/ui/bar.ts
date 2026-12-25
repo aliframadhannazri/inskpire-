@@ -41,7 +41,12 @@ export const initBar = (scroll: Scroll): ((y: number) => void) => {
     last = y;
     const middle = innerHeight / 2;
     let current: HTMLAnchorElement | null = null;
-    for (const [a, target] of targets) if (target.getBoundingClientRect().top <= middle) current = a;
+    let nearest = -Infinity;
+    // The menu isn't in page order, so the last section passed has to be looked for.
+    for (const [a, target] of targets) {
+      const { top } = target.getBoundingClientRect();
+      if (top <= middle && top > nearest) [nearest, current] = [top, a];
+    }
     links.forEach((a) => (a === current ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
   };
 };

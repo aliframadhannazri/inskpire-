@@ -1,8 +1,8 @@
-import { get, set, watch } from '../state/store';
+import { set } from '../state/store';
 import type { Bilingual } from '../types';
 import { $, $$, closable } from './dom';
 import { bi } from './i18n';
-import type { Scroll } from './scroll';
+import { enterRoom } from './issue';
 
 interface Order {
   kind: 'issue' | 'merch';
@@ -21,8 +21,10 @@ export class Checkout {
   private readonly form = $<HTMLFormElement>('form', this.dialog);
   private order: Order | null = null;
   private timer = 0;
+  /** Where the reading room should open once the issue is paid for. */
+  private page: number | undefined;
 
-  constructor(scroll: Scroll) {
+  constructor() {
     closable(this.dialog);
     this.dialog.addEventListener('close', () => clearTimeout(this.timer));
     this.form.addEventListener('change', () => {
@@ -35,23 +37,13 @@ export class Checkout {
     });
     $('[data-done]', this.dialog).addEventListener('click', () => {
       this.dialog.close();
-      if (this.order?.kind === 'issue') scroll.to($('#stories'));
-    });
-
-    const button = $('#buy-issue');
-    button.addEventListener('click', () => {
-      if (get('unlocked')) scroll.to($('#stories'));
-      else this.open({ kind: 'issue', name: { ms: 'SIRAT Isu 01, edisi penuh', en: 'SIRAT Issue 01, full issue' }, price: 'RM13.90' });
-    });
-    watch('unlocked', (unlocked) => {
-      $('span', button).innerHTML = unlocked
-        ? bi({ ms: 'Edisi penuh sudah dibuka. Pilih nukilan', en: 'Your issue is unlocked. Pick a chronicle' })
-        : bi({ ms: 'Buka Edisi Penuh • RM13.90', en: 'Read Full Issue • RM13.90' });
+      if (this.order?.kind === 'issue') void enterRoom(this.page);
     });
   }
 
-  open(order: Order): void {
+  open(order: Order, page?: number): void {
     this.order = order;
+    this.page = page;
     $('[data-step-name="form"] h2', this.dialog).innerHTML = bi(order.name);
     $('.pay-price', this.dialog).textContent = order.price;
     this.step('form');
@@ -68,9 +60,9 @@ export class Checkout {
     const done = $('[data-step-name="done"]', this.dialog);
     $('h2', done).innerHTML = issue ? bi({ ms: 'Edisi penuh kini terbuka', en: 'Issue 01 is unlocked' }) : bi({ ms: 'Tempahan demo selesai', en: 'Demo order complete' });
     $('p', done).innerHTML = issue
-      ? bi({ ms: 'Kesemua 25 nukilan kini boleh dibaca pada peranti ini.', en: 'All 25 chronicles can now be read on this device.' })
+      ? bi({ ms: 'Kesemua 72 halaman menanti di Bilik Baca, dan boleh dibacakan kepada anda.', en: 'All 72 pages are waiting in the Reading Room, and can be read aloud to you.' })
       : bi({ ms: 'Tiada caj dikenakan dan tiada barang akan dihantar.', en: 'You were not charged and nothing will be shipped.' });
-    $('[data-done] span', done).innerHTML = issue ? bi({ ms: 'Pilih nukilan', en: 'Pick a chronicle' }) : bi({ ms: 'Selesai', en: 'Done' });
+    $('[data-done] span', done).innerHTML = issue ? bi({ ms: 'Masuk Bilik Baca', en: 'Enter the Reading Room' }) : bi({ ms: 'Selesai', en: 'Done' });
     this.step('done');
     if (issue) set('unlocked', true);
   }

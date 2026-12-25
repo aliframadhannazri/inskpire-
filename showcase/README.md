@@ -24,7 +24,13 @@ npm run build    # writes dist/, which is what Netlify serves
 
 ## The shadow theatre behind the page
 
-- `src/three/Backdrop.ts` draws one lit cloth behind every section on the fixed canvas. Each section names its set with `data-set`, and `src/three/backdrops.ts` holds the lamp, colours and puppet positions for each one, with a `narrow` version for phones.
+- `src/three/Backdrop.ts` draws one lit cloth behind every section on the fixed canvas. Each section names its set with `data-set`, and `src/three/backdrops.ts` holds the lamp, colours, motif and puppet positions for each one, with a `narrow` version for phones. No two sections share a motif (window light, batik, velvet, songket, lens, sound rings, rays, shadow stage, moon); the motifs are drawn in `src/three/shaders.ts`.
 - `tools/shadows.py` draws the puppets (gunungan, prince, dancer) and the gold borders. Run it again after changing a shape.
 - Without WebGL, the `[data-set]::before` rules in `sections.css` show a still version.
 - `public/audio` holds the two podcast episodes as sound only, taken from the app's videos. `src/ui/podcast.ts` plays them and feeds the 3D wave.
+
+## The reading room
+
+- `src/room/` opens after the (demo) checkout: `Book.ts` is the 72-page book, `Narrator.ts` reads aloud with the device's own voices, `Room.ts` ties them to the controls and `chapters.ts` lists the chapter drawer.
+- `public/issue/pN.webp` are the pages, made by `tools/pages.py`. They are plain files, so anyone with the address can open them; put them behind a real login when payments are real.
+- `public/issue/narration.json` is the text that is read and marked on the page. It is built from the PDF and `tools/narration/script.txt`, which also holds the English translation: `python tools/narration/build.py issue.pdf`.

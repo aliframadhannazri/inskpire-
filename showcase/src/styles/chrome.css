@@ -10,9 +10,9 @@
   color: var(--parchment);
   transition: color 300ms, transform 500ms var(--out);
 }
-.bar[data-tone='light'] { color: var(--plum); }
+.bar[data-tone='light'] { color: var(--ink); }
 .bar::before { content: ''; position: absolute; z-index: -2; inset: 0 0 -40px; pointer-events: none; background: linear-gradient(rgb(20 10 20 / 0.8), rgb(20 10 20 / 0)); transition: opacity 300ms; }
-.bar[data-tone='light']::before { background: linear-gradient(var(--parchment) 50%, rgb(232 222 200 / 0)); }
+.bar[data-tone='light']::before { background: linear-gradient(var(--white) 50%, rgb(245 242 235 / 0)); }
 .bar.away { transform: translateY(-100%); }
 .bar-brand { display: flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; font-family: var(--serif); font-size: 1.22rem; letter-spacing: 0.01em; }
 .bar-brand img { width: 32px; }
@@ -71,7 +71,8 @@ html[data-lang='en'] .bar-lang i { transform: translateX(44px); }
 .pen { z-index: 100; overflow: visible; transform-origin: 0 50%; stroke-linejoin: round; stroke-linecap: round; filter: drop-shadow(0 3px 5px rgb(0 0 0 / 0.45)); }
 .has-cursor .ink, .has-cursor .pen { display: block; }
 .has-cursor, .has-cursor a, .has-cursor button, .has-cursor label, .has-cursor .book-pad, .has-cursor .turn, .has-cursor .turn:active, .has-cursor .reel { cursor: none; }
-.has-cursor dialog, .has-cursor dialog * { cursor: auto; }
+.has-cursor dialog:not(.room), .has-cursor dialog:not(.room) * { cursor: auto; }
+.has-cursor .room, .has-cursor .room * { cursor: none; }
 .pen-barrel { fill: var(--obsidian); stroke: var(--parchment); stroke-width: 0.7; }
 .pen-ring, .pen-nib { fill: var(--gold); stroke: var(--obsidian); stroke-width: 0.6; }
 .pen-slit { stroke: var(--obsidian); stroke-width: 0.8; }

@@ -14,7 +14,7 @@ import {
   Vector4,
   type WebGLRenderer,
 } from 'three';
-import { SETS, type SetName, type StageSet } from './backdrops';
+import { MOTIFS, SETS, type SetName, type StageSet } from './backdrops';
 import { clamp, damp, lerp } from './math';
 import { backdropFragment, backdropVertex } from './shaders';
 import { loadTexture } from './textures';
@@ -56,8 +56,8 @@ const cloud = (size = 128): DataTexture => {
 };
 
 /**
- * The lit cloth behind the whole page. Each section has its own lamp, colours
- * and puppets (see backdrops.ts); a seam between two of them travels with the
+ * The lit cloth behind the whole page. Each section has its own lamp, colours,
+ * motif and puppets (see backdrops.ts); a seam between two of them travels with the
  * page as it scrolls.
  */
 export class Backdrop {
@@ -109,6 +109,7 @@ export class Backdrop {
         uDancerAt: { value: pair(() => new Vector4()) },
         uSolid: { value: [0, 1] },
         uSmoke: { value: [0, 0] },
+        uMotif: { value: [0, 0] },
       },
     });
     this.scene.add(new Mesh(new PlaneGeometry(2, 2), this.material));
@@ -162,6 +163,7 @@ export class Backdrop {
     place('uDancerAt', pick.dancer, 0.42);
     u.uSolid.value[slot] = set.solid === false ? 0 : 1;
     u.uSmoke.value[slot] = set.smoke ?? 0.5;
+    u.uMotif.value[slot] = MOTIFS[set.motif];
   }
 
   update(time: number, dt: number, scroll: number, pointer: { x: number; y: number }): void {

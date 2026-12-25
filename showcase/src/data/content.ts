@@ -49,7 +49,7 @@ export const MERCH: Merch[] = [
     name: { ms: 'Pena Dakwat INKSPIRE', en: 'The INKSPIRE Signature Pen' },
     text: {
       ms: 'Pena logam maroon dengan mata dakwat halus yang meluncur lancar—simbol seni penulisan dan penceritaan di sebalik setiap naskhah terbitan INKSPIRE.',
-      en: 'A weighted matte-maroon metal pen with a fine-flowing nib, honoring the craft of storytelling and editorial inquiry behind every INKSPIRE publication.',
+      en: 'A weighted matte-burgundy metal pen with a fine-flowing nib, honoring the craft of storytelling and editorial inquiry behind every INKSPIRE publication.',
     },
     price: 'RM59.90',
     image: 'img/pen.webp',
@@ -59,7 +59,7 @@ export const MERCH: Merch[] = [
     name: { ms: 'Jaket Zip SIRAT', en: 'The SIRAT Embroidered Zip Jacket' },
     text: {
       ms: 'Jaket potongan santai rona maroon pekat dengan sulaman halus lambang rama-rama SIRAT di dada—selesa dipakai sepanjang hari, penuh karakter apabila melangkah di malam hari.',
-      en: 'A relaxed-fit deep maroon zip jacket finished with intricate antique-gold moth embroidery on the chest—understated enough for everyday wear, unmistakable after dark.',
+      en: 'A relaxed-fit deep burgundy zip jacket finished with intricate antique-gold moth embroidery on the chest—understated enough for everyday wear, unmistakable after dark.',
     },
     price: 'RM89.90',
     image: 'img/jacket.webp',
@@ -88,4 +88,10 @@ export const FILTERS: [House | 'all', Bilingual][] = [
 export const PRINT = {
   name: { ms: 'SIRAT Isu 01, edisi bercetak + pin percuma', en: 'SIRAT Issue 01 in print + free pin' },
   price: 'RM19.90',
+};
+
+/** The digital issue, which opens the reading room. */
+export const ISSUE = {
+  name: { ms: 'SIRAT Isu 01, edisi penuh', en: 'SIRAT Issue 01, full issue' },
+  price: 'RM13.90',
 };

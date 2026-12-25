@@ -5,12 +5,13 @@ import { $, $$, finePointer, reducedMotion } from './dom';
 import { bi, t } from './i18n';
 import type { Player } from './player';
 import type { Podcast } from './podcast';
+import type { Scroll } from './scroll';
 
 /**
  * The reels, standing in an arc. The one under the pointer (or nearest the
  * middle, on a phone) plays in place; one switch turns the sound on for all.
  */
-export const initReels = (player: Player, podcast: Podcast): { hush: () => void } => {
+export const initReels = (player: Player, podcast: Podcast, scroll: Scroll): { hush: () => void } => {
   const reel = $('.reel');
   reel.innerHTML = STORIES.map(
     (s) => `<button type="button" class="short" data-play="${s.id}">
@@ -46,10 +47,12 @@ export const initReels = (player: Player, podcast: Podcast): { hush: () => void 
       video.src = `shorts/${card.dataset.play}.mp4`;
       video.muted = !loud;
       if (loud) podcast.pause();
-      video.play().then(
-        () => card === live && card.classList.add('is-live'),
-        () => undefined,
-      );
+      const shown = (): void => void (card === live && card.classList.add('is-live'));
+      video.play().then(shown, () => {
+        // Some phones refuse sound here, but never a silent reel.
+        video.muted = true;
+        video.play().then(shown, () => undefined);
+      });
     }, 260);
   };
   const say = (): void => {
@@ -88,6 +91,31 @@ export const initReels = (player: Player, podcast: Podcast): { hush: () => void 
       c.style.setProperty('--back', `${(-Math.abs(x) * 150).toFixed(0)}px`);
     });
   };
+  // ---- "Watch" buttons elsewhere on the page bring their reel to the middle and start it
+  let wanted: HTMLElement | null = null;
+  /** The page scrolled under a resting pointer: that isn't the reader choosing a card. */
+  let resting = false;
+  addEventListener('pointermove', (e) => {
+    if (Math.abs(e.movementX) + Math.abs(e.movementY) > 1) resting = false;
+  }, { passive: true });
+  const show = (id: string): void => {
+    const card = cards.find((c) => c.dataset.play === id);
+    if (!card) return;
+    resting = true;
+    loud = true;
+    say();
+    hush();
+    reel.scrollTo({ left: card.offsetLeft + card.offsetWidth / 2 - reel.clientWidth / 2 });
+    card.focus({ preventScroll: true });
+    if (visible) preview(card);
+    else wanted = card;
+    scroll.to($('#shorts'));
+  };
+  document.addEventListener('click', (e) => {
+    const id = (e.target as Element).closest<HTMLElement>('[data-watch]')?.dataset.watch;
+    if (id) show(id);
+  });
+
   let settled = 0;
   reel.addEventListener('scroll', () => {
     if (!queued && !reducedMotion) {
@@ -96,21 +124,24 @@ export const initReels = (player: Player, podcast: Podcast): { hush: () => void 
     }
     if (finePointer.matches) return;
     clearTimeout(settled);
-    settled = window.setTimeout(() => visible && !reducedMotion && preview(middle()), 180);
+    settled = window.setTimeout(() => visible && !wanted && !reducedMotion && preview(middle()), 180);
   }, { passive: true });
   if (!reducedMotion) new ResizeObserver(arrange).observe(reel);
 
   new IntersectionObserver(([e]) => {
     visible = e.isIntersecting;
     if (!visible) hush();
-    else if (!finePointer.matches && !reducedMotion) preview(middle());
+    else if (wanted) {
+      preview(wanted);
+      wanted = null;
+    } else if (!finePointer.matches && !reducedMotion) preview(middle());
   }, { threshold: 0.6 }).observe(reel);
   if (finePointer.matches) {
     reel.addEventListener('pointerover', (e) => {
       const card = (e.target as Element).closest<HTMLElement>('.short');
-      if (card && e.buttons === 0) preview(card);
+      if (card && e.buttons === 0 && !resting) preview(card);
     });
-    reel.addEventListener('pointerleave', hush);
+    reel.addEventListener('pointerleave', () => !resting && hush());
   }
 
   // ---- drag with a mouse

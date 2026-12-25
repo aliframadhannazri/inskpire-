@@ -296,7 +296,7 @@ export class Stage {
       this.magazine.group.position.set(-1.4 * e, -3.6 * e, 1.2 * e);
       this.magazine.group.rotation.x -= e * 0.7;
       this.lattice.uniforms.uTime.value = still ? 4 : time;
-      this.lattice.uniforms.uStrength.value = 1 - e;
+      this.lattice.uniforms.uStrength.value = 0.62 * (1 - e);
     }
 
     // The key and rim lights belong to the magazine.
