@@ -40,9 +40,9 @@ export const SETS = {
   hero: {
     motif: 'theatre',
     deep: rgb('#000000'),
-    mid: rgb('#1c0509'),
-    glow: rgb('#5a1a14'),
-    lamp: [0.1, 0.02, 0.62, 0.8],
+    mid: rgb('#120306'),
+    glow: rgb('#4a040e'),
+    lamp: [0.1, 0.02, 0.56, 0.7],
     gunungan: [0.66, 0.02, 1.02, 0.95],
     far: [-0.72, -0.06, 1.3, 0.7],
     smoke: 0.7,
@@ -58,23 +58,24 @@ export const SETS = {
     lamp: [0.3, 0.12, 0.95, 0.7],
     smoke: 0,
   },
-  /** Seen only at the edges: the three panels cover it. */
-  segments: {
-    motif: 'theatre',
-    deep: rgb('#09090b'),
-    mid: rgb('#1a0306'),
-    glow: rgb('#4a040e'),
-    lamp: [0, 0, 0.6, 0.6],
-    smoke: 0,
-  },
-  /** Matte black cloth, block-printed in burgundy. */
-  stories: {
+  /** The night outside the three houses: black cloth, block-printed in burgundy. */
+  houses: {
     motif: 'batik',
     deep: rgb('#09090b'),
-    mid: rgb('#0f0a0c'),
+    mid: rgb('#120608'),
     glow: rgb('#7d1220'),
-    lamp: [0.5, 0.2, 0.7, 0.35],
+    lamp: [0.2, 0.2, 0.7, 0.35],
     smoke: 0,
+  },
+  /** Looking into a lens. */
+  shorts: {
+    motif: 'aperture',
+    deep: rgb('#070607'),
+    mid: rgb('#1f1618'),
+    glow: rgb('#b3191d'),
+    lamp: [0.06, 0.02, 0.5, 0.95],
+    smoke: 0.2,
+    narrow: { lamp: [0, 0.04, 0.4, 0.9] },
   },
   /** A velvet curtain behind the magazine. */
   collection: {
@@ -95,21 +96,11 @@ export const SETS = {
     lamp: [0, 0.2, 1, 0.8],
     smoke: 0,
   },
-  /** Looking into a lens. */
-  shorts: {
-    motif: 'aperture',
-    deep: rgb('#060607'),
-    mid: rgb('#26262c'),
-    glow: rgb('#b3191d'),
-    lamp: [0.06, 0.02, 0.5, 0.95],
-    smoke: 0.2,
-    narrow: { lamp: [0, 0.04, 0.4, 0.9] },
-  },
   /** Rings of sound. */
   podcast: {
     motif: 'sound',
-    deep: rgb('#0c0104'),
-    mid: rgb('#2b040b'),
+    deep: rgb('#09090b'),
+    mid: rgb('#170508'),
     glow: rgb('#c11f22'),
     lamp: [-0.3, 0.06, 0.5, 0.4],
     smoke: 0,
@@ -130,7 +121,7 @@ export const SETS = {
     motif: 'theatre',
     deep: rgb('#1c0204'),
     mid: rgb('#8a0f14'),
-    glow: rgb('#ff5a3c'),
+    glow: rgb('#ef2f2a'),
     lamp: [0.5, 0.04, 0.5, 1],
     gunungan: [0.5, 0.05, 0.86, 0.9],
     far: [-0.86, 0, 1.4, 0.45],
@@ -143,7 +134,7 @@ export const SETS = {
   contact: {
     motif: 'moon',
     deep: rgb('#050506'),
-    mid: rgb('#101015'),
+    mid: rgb('#111012'),
     glow: rgb('#e9e3d9'),
     lamp: [0.68, 0.2, 0.3, 0.1],
     smoke: 0,

@@ -5,6 +5,7 @@ import { Checkout } from './ui/checkout';
 import { Cursor } from './ui/cursor';
 import { $, $$ } from './ui/dom';
 import { initHero } from './ui/hero';
+import { initHouses } from './ui/houses';
 import { initIssue } from './ui/issue';
 import { initLanguage, relabel } from './ui/i18n';
 import { frameMagnets, magnetise } from './ui/magnetic';
@@ -13,7 +14,6 @@ import { Player } from './ui/player';
 import { Podcast } from './ui/podcast';
 import { Scroll } from './ui/scroll';
 import { initReels } from './ui/reels';
-import { initStories } from './ui/stories';
 import { initTilt } from './ui/tilt';
 
 initLanguage();
@@ -24,7 +24,7 @@ const checkout = new Checkout();
 const hero = initHero();
 initMerch(checkout);
 initIssue(checkout);
-initStories(player, checkout);
+const syncHouses = initHouses(scroll);
 const reels = initReels(player, podcast, scroll);
 initTilt();
 const syncBar = initBar(scroll);
@@ -45,13 +45,16 @@ const loop = (now: number): void => {
   const y = scroll.raf(now);
   if (y !== seen) {
     seen = y;
+    syncHouses();
     syncBar(y);
   }
   hero.frame(y, stage?.openness ?? 0);
   cursor.frame(dt);
   frameMagnets(dt);
   stage?.frame(now, y);
-  if (!paused) vitrine?.frame(dt);
+  if (paused) return;
+  vitrine?.frame(dt);
+  reels.frame(dt);
 };
 requestAnimationFrame(loop);
 
@@ -76,6 +79,7 @@ const startStage = async (): Promise<void> => {
       heroText: $('.hero-tag'),
       feature: $('#feature'),
       bookPad: $('.book-pad'),
+      houses: $$('.house'),
     });
     await next.load();
     hero.attach(next);

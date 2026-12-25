@@ -1,6 +1,6 @@
 import { BufferAttribute, BufferGeometry, Points, ShaderMaterial, Vector3 } from 'three';
 import { additive } from './blending';
-import { GOLD } from './palette';
+import { WHITE } from './palette';
 import { dustFragment, dustVertex } from './shaders';
 
 export class Dust {
@@ -23,7 +23,7 @@ export class Dust {
         uCamera: { value: new Vector3() },
         uLight: { value: new Vector3() },
         uLightPower: { value: 0.6 },
-        uGold: { value: GOLD },
+        uMote: { value: WHITE },
       },
     });
     this.points = new Points(geometry, this.material);

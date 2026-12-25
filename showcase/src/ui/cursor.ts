@@ -11,14 +11,13 @@ interface Dot {
 }
 
 const CRIMSON = '220 38 38';
-const GOLD = '197 160 89';
-const OXBLOOD = '94 11 21';
-/** Gold everywhere except on gold itself and on pale paper, where it would vanish. */
+const BURGUNDY = '74 4 14';
+const WHITE = '245 242 235';
+/** Crimson ink, except on red, where it would vanish. */
 const inkFor = (el: Element): string => {
   if (el.closest('.room')) return CRIMSON;
-  if (el.closest('.btn-gold, .btn-parchment, .flip')) return OXBLOOD;
-  if (el.closest('.btn-oxblood, .btn-crimson, .segment-chinese')) return GOLD;
-  return el.closest('[data-tone="light"]') ? OXBLOOD : GOLD;
+  if (el.closest('.btn-crimson, .gift, .deck-play')) return WHITE;
+  return el.closest('.btn-white') ? BURGUNDY : CRIMSON;
 };
 
 const LIFE = 1000;
@@ -29,7 +28,7 @@ const REST = 0.92;
 
 /**
  * A fountain pen in place of the arrow. The point of the nib is the exact
- * pointer position; the barrel swings behind it, and gold ink dries off the
+ * pointer position; the barrel swings behind it, and red ink dries off the
  * page about a second after it is laid down.
  */
 export class Cursor {

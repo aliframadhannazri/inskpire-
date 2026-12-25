@@ -17,6 +17,10 @@ from scipy import ndimage as ni
 OUT = Path(__file__).parent.parent / 'public/tex/shadow'
 OUT.mkdir(parents=True, exist_ok=True)
 W, H = 1536, 2048
+# Blue, green, red.
+CRIMSON = (28, 28, 185)
+BURGUNDY = (14, 4, 74)
+WHITE = (235, 242, 245)
 SH = 4  # fixed-point bits, for smooth edges
 
 
@@ -303,8 +307,8 @@ def save(name, img, size=(768, 1024), reach=20):
     cv2.imwrite(str(OUT / f'{name}.webp'), (f * 255).astype(np.uint8), [cv2.IMWRITE_WEBP_QUALITY, 82])
 
 
-def alpha(path, img, size, bgr=(89, 160, 197), q=80):
-    """A flat cut-out with transparency, antique gold unless told otherwise."""
+def alpha(path, img, size, bgr=CRIMSON, q=80):
+    """A flat cut-out with transparency, crimson unless told otherwise."""
     a = cv2.resize(img, size, interpolation=cv2.INTER_AREA)
     rgba = np.dstack([np.full_like(a, c) for c in bgr] + [a])
     cv2.imwrite(str(path), rgba, [cv2.IMWRITE_WEBP_QUALITY, q])
@@ -358,6 +362,7 @@ if __name__ == '__main__':
         if len(sys.argv) > 1:
             cv2.imwrite(f'{sys.argv[1]}/{name}.png', 255 - cv2.resize(img, (W // 2, H // 2), interpolation=cv2.INTER_AREA))
     IMG = OUT.parent.parent / 'img'
-    alpha(IMG / 'band.webp', border(), (600, 100))
-    alpha(IMG / 'frame.webp', corner(), (900, 900))
+    alpha(IMG / 'band.webp', border(), (600, 100), CRIMSON)
+    alpha(IMG / 'frame.webp', corner(), (900, 900), WHITE)
+    alpha(IMG / 'frame-dark.webp', corner(), (900, 900), BURGUNDY)
     alpha(IMG / 'gunungan.webp', gunungan(), (576, 768), (7, 4, 18), 60)

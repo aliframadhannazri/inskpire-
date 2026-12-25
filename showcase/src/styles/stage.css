@@ -6,7 +6,7 @@ main { position: relative; z-index: 2; }
 .masthead { position: fixed; inset: 0; z-index: 0; font-size: clamp(4rem, 8.6vw, 11rem); line-height: 0.92; letter-spacing: -0.03em; pointer-events: none; }
 .masthead > span { position: absolute; }
 .masthead-a { left: calc(var(--gutter) - 0.04em); top: 17%; }
-.masthead-b { left: var(--gutter); top: calc(17% + 2.3em); font-size: 0.46em; color: var(--gold); }
+.masthead-b { left: var(--gutter); top: calc(17% + 2.3em); font-size: 0.46em; color: var(--red); }
 .masthead-c { right: calc(var(--gutter) - 0.02em); bottom: 17%; text-align: right; }
 .masthead-c .bi > * { justify-self: end; }
 
@@ -17,12 +17,12 @@ main { position: relative; z-index: 2; }
 .hero-foot { position: absolute; inset: auto var(--gutter) max(28px, env(safe-area-inset-bottom)); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; }
 .hero-foot > .link { justify-self: end; }
 .book-ctl { display: grid; grid-template-columns: 52px minmax(0, 360px) auto; align-items: center; gap: 8px; }
-.book-ctl button { width: 52px; height: 52px; display: grid; place-items: center; border: 1px solid rgb(197 160 89 / 0.6); border-radius: 50%; color: var(--gold); transition: background 220ms, color 220ms, opacity 220ms; }
+.book-ctl button { width: 52px; height: 52px; display: grid; place-items: center; border: 1px solid rgb(220 38 38 / 0.6); border-radius: 50%; color: var(--white); transition: background 220ms, color 220ms, opacity 220ms; }
 .book-ctl .flip { width: auto; padding: 0 18px 0 24px; border-radius: 26px; display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 0.95rem; white-space: nowrap; }
 .book-ctl button:disabled { opacity: 0.28; }
 .book-ctl svg { width: 20px; }
-@media (hover: hover) { .book-ctl button:not(:disabled):hover { background: var(--gold); color: var(--obsidian); } }
-#folio { text-align: center; font-size: 0.95rem; line-height: 1.35; min-height: 2.7em; display: grid; place-content: center; text-shadow: 0 1px 14px var(--plum); }
+@media (hover: hover) { .book-ctl button:not(:disabled):hover { background: var(--crimson); color: #fff; } }
+#folio { text-align: center; font-size: 0.95rem; line-height: 1.35; min-height: 2.7em; display: grid; place-content: center; text-shadow: 0 1px 14px var(--ink); }
 
 
 @media (max-width: 820px) {

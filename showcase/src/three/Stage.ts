@@ -19,10 +19,11 @@ import { Backdrop } from './Backdrop';
 import { additive } from './blending';
 import { Dust } from './Dust';
 import { buildEnvironment } from './environment';
+import { Houses } from './houses/Houses';
 import { Magazine } from './Magazine';
 import { clamp, damp, lerp, smooth } from './math';
 import { Moths } from './Moths';
-import { GOLD, OXBLOOD } from './palette';
+import { RED, WINE } from './palette';
 import { pickQuality, ResolutionGovernor } from './quality';
 import { latticeFragment, planeVertex } from './shaders';
 
@@ -44,6 +45,8 @@ export interface StageElements {
   /** The section that slides up over the magazine. */
   feature: HTMLElement;
   bookPad: HTMLElement;
+  /** Tall sections, each walking the camera round one shadow screen. */
+  houses: HTMLElement[];
 }
 
 export class Stage {
@@ -52,6 +55,7 @@ export class Stage {
   private readonly scene = new Scene();
   private readonly air = new Scene();
   private readonly backdrop = new Backdrop();
+  private readonly houses: Houses;
   private readonly camera = new PerspectiveCamera(FOV, 1, 0.1, 80);
   private readonly quality = pickQuality();
   private readonly magazine = new Magazine();
@@ -100,7 +104,7 @@ export class Stage {
       vertexShader: planeVertex,
       fragmentShader: latticeFragment,
       ...additive,
-      uniforms: { uTime: { value: 0 }, uStrength: { value: 1 }, uGold: { value: GOLD }, uOxblood: { value: OXBLOOD } },
+      uniforms: { uTime: { value: 0 }, uStrength: { value: 1 }, uRed: { value: RED }, uWine: { value: WINE } },
     });
     const wall = new Mesh(new PlaneGeometry(14, 9), this.lattice);
     wall.position.set(0.4, 0.2, -3.2);
@@ -108,6 +112,7 @@ export class Stage {
     this.heroGroup.add(wall, this.magazine.group);
     this.scene.add(this.heroGroup);
 
+    this.houses = new Houses(this.el.houses, this.quality.shafts, this.scene.environment);
     this.dust = new Dust(this.quality.dust);
     this.air.add(this.dust.points, this.moths.group);
     this.air.environment = this.scene.environment;
@@ -136,6 +141,7 @@ export class Stage {
   /** Fetches what the reader is about to need, once the first view is up. */
   preload(): void {
     this.magazine.loadPages();
+    this.houses.preload();
   }
 
   turnOver(): void {
@@ -176,6 +182,7 @@ export class Stage {
     this.room.share = clamp((to - from) / this.height, 0.3, 0.5);
     this.room.shift = 0.5 - (from + to) / 2 / this.height;
     this.backdrop.measure(this.width, this.height);
+    this.houses.measure(this.width, this.height);
     this.applySize();
   }
 
@@ -296,7 +303,7 @@ export class Stage {
       this.magazine.group.position.set(-1.4 * e, -3.6 * e, 1.2 * e);
       this.magazine.group.rotation.x -= e * 0.7;
       this.lattice.uniforms.uTime.value = still ? 4 : time;
-      this.lattice.uniforms.uStrength.value = 0.62 * (1 - e);
+      this.lattice.uniforms.uStrength.value = 0.18 * (1 - e);
     }
 
     // The key and rim lights belong to the magazine.
@@ -326,6 +333,7 @@ export class Stage {
       this.renderer.render(this.scene, this.camera);
       this.renderer.setScissorTest(false);
     }
+    this.houses.frame(this.renderer, time, dt, this.scroll, still ? { x: 0, y: 0 } : this.eased, still);
     this.renderer.render(this.air, this.camera);
   }
 

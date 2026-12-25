@@ -1,9 +1,9 @@
 import type { Bilingual, House, MerchId } from '../types';
 
 export const HOUSES: Record<House, Bilingual> = {
-  malay: { ms: 'Nukilan Melayu', en: 'Malay Chronicles' },
-  chinese: { ms: 'Nukilan Cina', en: 'Chinese Chronicles' },
-  indian: { ms: 'Nukilan India', en: 'Indian Chronicles' },
+  malay: { ms: 'Segmen Melayu', en: 'Malay Segment' },
+  chinese: { ms: 'Segmen Cina', en: 'Chinese Segment' },
+  indian: { ms: 'Segmen India', en: 'Indian Segment' },
 };
 
 /** Spreads bound into the 3D magazine, as printed page numbers and the story they open. */
@@ -76,14 +76,6 @@ export const MERCH: Merch[] = [
   },
 ];
 
-/** Filter tabs over the 25 chronicles. */
-export const FILTERS: [House | 'all', Bilingual][] = [
-  ['all', { ms: 'Semua', en: 'All' }],
-  ['malay', { ms: 'Nukilan Melayu', en: 'Malay' }],
-  ['chinese', { ms: 'Nukilan Cina', en: 'Chinese' }],
-  ['indian', { ms: 'Nukilan India', en: 'Indian' }],
-];
-
 /** The printed magazine, at one price across Malaysia. */
 export const PRINT = {
   name: { ms: 'SIRAT Isu 01, edisi bercetak + pin percuma', en: 'SIRAT Issue 01 in print + free pin' },
@@ -95,3 +87,6 @@ export const ISSUE = {
   name: { ms: 'SIRAT Isu 01, edisi penuh', en: 'SIRAT Issue 01, full issue' },
   price: 'RM13.90',
 };
+
+/** The one story the public site previews. */
+export const LEAD = 'm-sapu-malam';

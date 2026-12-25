@@ -12,15 +12,14 @@
 }
 
 :root {
-  --plum: #140a14;
-  --oxblood: #5e0b15;
-  --obsidian: #0a0a0c;
-  --parchment: #e8dec8;
-  --gold: #c5a059;
-  --ink: #09090b;
-  --white: #f5f2eb;
-  --burgundy: #4a040e;
+  /* Red, burgundy, white and black. The site itself uses nothing else. */
   --crimson: #b91c1c;
+  --red: #dc2626;
+  --burgundy: #4a040e;
+  --wine: #6b0f1a;
+  --white: #f5f2eb;
+  --ink: #09090b;
+  --coal: #141416;
 
   --serif: 'Playfair Display', 'Bodoni 72', 'Didot', Georgia, serif;
   --sans: 'Plus Jakarta Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
@@ -42,10 +41,10 @@
 *, *::before, *::after { box-sizing: border-box; }
 /* The font shorthand resets this, and Playfair's default figures don't sit level in a price. */
 * { font-variant-numeric: lining-nums !important; }
-html { -webkit-text-size-adjust: 100%; scrollbar-color: var(--oxblood) var(--obsidian); }
+html { -webkit-text-size-adjust: 100%; scrollbar-color: var(--crimson) var(--ink); }
 body {
   margin: 0;
-  color: var(--parchment);
+  color: var(--white);
   font: 400 var(--t-body) / 1.55 var(--sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -60,9 +59,9 @@ a { color: inherit; }
 button, select, input { font: inherit; color: inherit; }
 button { background: none; border: 0; padding: 0; cursor: pointer; }
 svg { fill: none; stroke: currentColor; stroke-width: 1.6; }
-::selection { background: var(--gold); color: var(--obsidian); }
-:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
-[data-tone='light'] :focus-visible { outline-color: var(--oxblood); }
+::selection { background: var(--crimson); color: #fff; }
+:focus-visible { outline: 2px solid var(--white); outline-offset: 4px; }
+[data-tone='light'] :focus-visible { outline-color: var(--crimson); }
 [hidden] { display: none !important; }
 
 /*
@@ -80,7 +79,7 @@ html[data-lang='en'] .bi > [lang='ms'] {
   transition: opacity 180ms ease-in, transform 180ms ease-in, visibility 0s 180ms;
 }
 
-.skip { position: fixed; z-index: 90; left: 16px; top: -80px; background: var(--parchment); color: var(--obsidian); padding: 12px 18px; }
+.skip { position: fixed; z-index: 90; left: 16px; top: -80px; background: var(--white); color: var(--ink); padding: 12px 18px; }
 .skip:focus { top: 16px; }
 
 .btn {
@@ -120,10 +119,9 @@ html[data-lang='en'] .bi > [lang='ms'] {
 }
 @media (hover: hover) { .btn:hover::after { transform: none; } .btn:hover { color: var(--over); } }
 .btn:active { scale: 0.98; }
-.btn-gold { --fill: var(--gold); --flood: var(--parchment); --over: var(--obsidian); color: var(--obsidian); }
-.btn-oxblood { --fill: var(--oxblood); --flood: var(--plum); --over: var(--parchment); color: var(--parchment); }
-.btn-crimson { --fill: var(--crimson); --flood: var(--ink); --over: #fff; color: #fff; }
-.btn-parchment { --fill: var(--parchment); --flood: var(--gold); --over: var(--obsidian); color: var(--obsidian); }
+.btn-crimson { --fill: var(--crimson); --flood: var(--white); --over: var(--burgundy); color: #fff; }
+[data-tone='light'] .btn-crimson { --flood: var(--ink); --over: #fff; }
+.btn-white { --fill: var(--white); --flood: var(--ink); --over: #fff; color: var(--burgundy); }
 
 .link {
   display: inline-block;
@@ -140,12 +138,12 @@ html[data-lang='en'] .bi > [lang='ms'] {
   place-items: center;
   width: 48px;
   height: 48px;
-  border: 1px solid rgb(232 222 200 / 0.35);
+  border: 1px solid rgb(245 242 235 / 0.35);
   border-radius: 50%;
   transition: background 200ms, color 200ms;
 }
 .round svg { width: 20px; }
-@media (hover: hover) { .round:hover { background: var(--parchment); color: var(--obsidian); } }
+@media (hover: hover) { .round:hover { background: var(--white); color: var(--ink); } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 1ms !important; animation-duration: 1ms !important; }

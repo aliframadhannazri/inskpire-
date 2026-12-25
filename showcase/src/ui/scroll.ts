@@ -21,8 +21,13 @@ export class Scroll {
   }
 
   to(target: HTMLElement | number): void {
-    if (this.lenis) this.lenis.scrollTo(target, { duration: 1.5 });
-    else if (typeof target === 'number') scrollTo(0, target);
+    if (this.lenis) {
+      // A phone's own scrolling can nudge a long glide off its mark, so the end is checked.
+      const land = (): void => {
+        if (typeof target !== 'number' && Math.abs(target.getBoundingClientRect().top) > 2) this.lenis?.scrollTo(target, { immediate: true });
+      };
+      this.lenis.scrollTo(target, { duration: 1.5, onComplete: land });
+    } else if (typeof target === 'number') scrollTo(0, target);
     else target.scrollIntoView();
   }
 

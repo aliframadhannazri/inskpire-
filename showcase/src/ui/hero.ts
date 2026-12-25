@@ -39,7 +39,7 @@ export const initHero = (): { attach: (stage: Stage) => void; frame: (y: number,
         stage.faceReader();
       });
       addEventListener('keydown', (e) => {
-        if (scrollY > innerHeight * 0.5 || (e.target as Element).closest('dialog, select, .reel')) return;
+        if (scrollY > innerHeight * 0.5 || (e.target as Element).closest('dialog, select, input, .lens, .turn')) return;
         if (e.key === 'ArrowRight') step(1);
         if (e.key === 'ArrowLeft') step(-1);
       });

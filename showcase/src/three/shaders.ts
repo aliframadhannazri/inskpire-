@@ -17,7 +17,7 @@ void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(p
 export const latticeFragment = /* glsl */ `
 ${NOISE}
 uniform float uTime, uStrength;
-uniform vec3 uGold, uOxblood;
+uniform vec3 uRed, uWine;
 varying vec2 vUv;
 void main(){
   vec2 p = (vUv - .5) * vec2(2.2, 1.5);
@@ -36,8 +36,8 @@ void main(){
   }
   float leaves = smoothstep(.34, .72, fbm(p * 2.4 + vec2(uTime * .03, sin(uTime * .21) * .12)));
   float fall = exp(-dot(vUv - vec2(.52, .54), vUv - vec2(.52, .54)) * 6.5);
-  vec3 col = mix(uOxblood, uGold, .12 + leaves * .3) * win * (.1 + leaves * .62) * fall;
-  col += uOxblood * fall * .3;
+  vec3 col = mix(uWine, uRed, .12 + leaves * .3) * win * (.1 + leaves * .62) * fall;
+  col += uWine * fall * .3;
   gl_FragColor = vec4(col * uStrength, 0.);
   #include <colorspace_fragment>
 }
@@ -69,7 +69,7 @@ void main(){
 }
 `;
 export const dustFragment = /* glsl */ `
-uniform vec3 uGold;
+uniform vec3 uMote;
 varying float vGlow;
 varying float vEmber;
 void main(){
@@ -77,7 +77,7 @@ void main(){
   // One in five is a scrap of burning paper: narrower and redder.
   float r = length(mix(q, mat2(.8, -.6, .6, .8) * q * vec2(1., 2.1), vEmber));
   float a = smoothstep(.5, .05, r);
-  gl_FragColor = vec4(mix(uGold, vec3(1., .22, .04), vEmber) * a * a * vGlow, 0.);
+  gl_FragColor = vec4(mix(uMote, vec3(1., .22, .04), vEmber) * a * a * vGlow, 0.);
   #include <colorspace_fragment>
 }
 `;

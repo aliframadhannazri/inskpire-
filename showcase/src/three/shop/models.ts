@@ -138,13 +138,16 @@ const sealed = (issue: string, ink: string, foilColour: string): Build => async 
   return bind(cover, back);
 };
 
-const next = sealed('02', '#1f050b', '#c5a059');
+const next = sealed('02', '#2c040a', '#f5f2eb');
 /** Further off, so its foil has barely caught the light. */
-const later = sealed('03', '#070406', '#86662f');
+const later = sealed('03', '#0a090a', '#a81a1c');
 
 // ---- moth pin --------------------------------------------------------------
 
-const pin: Build = async () => {
+/** Bright white metal, for the emblem that belongs to the page rather than the shop. */
+const ivory = () => new MeshPhysicalMaterial({ color: '#f7f3ee', metalness: 0.35, roughness: 0.3, clearcoat: 0.6, envMapIntensity: 0.95 });
+
+const moth = async (plate: [number, number, number], metal: () => MeshPhysicalMaterial): Promise<Group> => {
   const [photo, mask, normalMap] = await Promise.all([loadImage('tex/shop/pin.webp'), loadShape('pin-mask'), shop('pin-n')]);
   const [W, H] = [2.5, 1.477];
   const shape = new Shape((outline as [number, number][]).map(([x, y]) => new Vector2((x - 0.5) * W, (0.5 - y) * H)));
@@ -153,21 +156,21 @@ const pin: Build = async () => {
   const img = ctx.getImageData(0, 0, colour.width, colour.height);
   const [surface, sctx] = canvas(colour.width, colour.height);
   const orm = sctx.createImageData(colour.width, colour.height);
-  // Plate the metal in gold and leave the enamel as photographed.
+  // Plate the metal and leave the enamel as photographed.
   for (let i = 0; i < img.data.length; i += 4) {
     const m = mask.data[i + 2] / 255;
     const [r, g, b] = [img.data[i], img.data[i + 1], img.data[i + 2]];
     const l = clamp((r * 0.4 + g * 0.45 + b * 0.15) / 150 + 0.18, 0, 1.12);
-    img.data[i] = r * (1 - m) + 246 * l * m;
-    img.data[i + 1] = g * (1 - m) + 200 * l * m;
-    img.data[i + 2] = b * (1 - m) + 118 * l * m;
+    img.data[i] = r * (1 - m) + plate[0] * l * m;
+    img.data[i + 1] = g * (1 - m) + plate[1] * l * m;
+    img.data[i + 2] = b * (1 - m) + plate[2] * l * m;
     orm.data[i + 1] = 255 * (0.42 * (1 - m) + 0.24 * m);
     orm.data[i + 2] = 255 * m;
     orm.data[i + 3] = 255;
   }
   ctx.putImageData(img, 0, 0);
   sctx.putImageData(orm, 0, 0);
-  const gold = brightGold();
+  const gold = metal();
   const body = new Mesh(
     new ExtrudeGeometry(shape, { depth: 0.045, bevelEnabled: true, bevelThickness: 0.022, bevelSize: 0.014, bevelSegments: 3, curveSegments: 4 }),
     gold,
@@ -205,6 +208,8 @@ const pin: Build = async () => {
 };
 
 // ---- diary -----------------------------------------------------------------
+
+const pin: Build = () => moth([246, 200, 118], brightGold);
 
 const diary: Build = async () => {
   const [front, frontBump, orm, back, backBump, leather] = await Promise.all([
@@ -684,7 +689,7 @@ const mirror: Build = async (columns) => {
 // ---- sound wave ------------------------------------------------------------
 
 /**
- * The podcast's sound as rows of gold reeds. The front row is what is playing
+ * The podcast's sound as rows of red reeds. The front row is what is playing
  * now, and each row behind it is a moment earlier.
  */
 const wave: Build = async (columns) => {
@@ -694,7 +699,7 @@ const wave: Build = async (columns) => {
   const reeds = new InstancedMesh(reed, new MeshStandardMaterial({ color: '#ffffff', metalness: 0.75, roughness: 0.34 }), across * rows);
   reeds.instanceMatrix.setUsage(DynamicDrawUsage);
   reeds.frustumCulled = false;
-  const [near, away, tint] = [new Color('#e2b45c'), new Color('#7a1420'), new Color()];
+  const [near, away, tint] = [new Color('#e32626'), new Color('#4a040e'), new Color()];
   const past: Float32Array[] = Array.from({ length: rows }, () => new Float32Array(across).fill(0.02));
   for (let r = 0; r < rows; r++) for (let i = 0; i < across; i++) reeds.setColorAt(r * across + i, tint.copy(near).lerp(away, (r / (rows - 1)) ** 0.7));
   const m = new Matrix4();
@@ -737,18 +742,18 @@ const wave: Build = async (columns) => {
 
 // ---- emblem ----------------------------------------------------------------
 
-/** The moth and its ring, struck in gold foil, for the back of the About section. */
-const emblem: Build = async (columns) => {
-  const moth = await pin(columns);
+/** The moth and its ring, struck in white enamel, for the back of the About section. */
+const emblem: Build = async () => {
+  const wings = await moth([250, 246, 240], ivory);
   const group = new Group();
-  moth.scale.setScalar(0.92);
-  group.add(moth);
+  wings.scale.setScalar(0.92);
+  group.add(wings);
   for (const [r, tube, tilt] of [[1.52, 0.018, 0], [1.62, 0.008, 0]]) {
-    const ring = new Mesh(new TorusGeometry(r, tube, 10, 160), brightGold());
+    const ring = new Mesh(new TorusGeometry(r, tube, 10, 160), ivory());
     ring.rotation.x = tilt;
     group.add(ring);
   }
-  const orbit = new Mesh(new TorusGeometry(1.86, 0.011, 10, 180), brightGold());
+  const orbit = new Mesh(new TorusGeometry(1.86, 0.011, 10, 180), ivory());
   orbit.rotation.set(1.15, 0.4, 0);
   group.add(orbit);
   group.userData.tick = (dt: number) => {

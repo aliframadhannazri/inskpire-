@@ -13,7 +13,17 @@ interface Moth {
 
 const COUNT = 3;
 
-/** Three gold moths that keep near the reader's light. */
+/** The drawing in one flat colour. */
+const paint = (image: HTMLImageElement, colour: string): HTMLCanvasElement => {
+  const [c, ctx] = canvas(512, 256);
+  ctx.drawImage(image, 0, 0, 512, 256);
+  ctx.globalCompositeOperation = 'source-in';
+  ctx.fillStyle = colour;
+  ctx.fillRect(0, 0, 512, 256);
+  return c;
+};
+
+/** Three white moths that keep near the reader's light. */
 export class Moths {
   readonly group = new Group();
   private readonly moths: Moth[] = [];
@@ -23,12 +33,8 @@ export class Moths {
   async load(): Promise<void> {
     const [line, solid] = await Promise.all([loadImage('tex/moth.svg'), loadImage('tex/moth-solid.svg')]);
     const [c, ctx] = canvas(512, 256);
-    ctx.drawImage(solid, 0, 0, 512, 256);
-    ctx.globalCompositeOperation = 'source-in';
-    ctx.fillStyle = '#4a1016';
-    ctx.fillRect(0, 0, 512, 256);
-    ctx.globalCompositeOperation = 'source-over';
-    ctx.drawImage(line, 0, 0, 512, 256);
+    ctx.drawImage(paint(solid, '#6b0f1a'), 0, 0);
+    ctx.drawImage(paint(line, '#f5f2eb'), 0, 0);
     const map: CanvasTexture = canvasTexture(c, true);
     const material = new MeshStandardMaterial({
       map,
@@ -36,7 +42,7 @@ export class Moths {
       side: DoubleSide,
       roughness: 0.42,
       metalness: 0.55,
-      emissive: '#C5A059',
+      emissive: '#F5F2EB',
       emissiveMap: map,
       emissiveIntensity: 0.35,
     });

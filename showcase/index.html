@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>SIRAT Isu 01 | INKSPIRE</title>
-  <meta name="description" content="SIRAT Isu 01 menyelongkar pantang larang Melayu, Cina dan India di Malaysia. Selak majalahnya dalam 3D, baca 25 nukilan dan tonton Lensa SIRAT.">
+  <meta name="description" content="SIRAT Isu 01 menyelongkar pantang larang Melayu, Cina dan India di Malaysia. Selak majalahnya dalam 3D dan tonton 25 klip Lensa SIRAT.">
   <meta name="theme-color" content="#09090B">
   <meta property="og:title" content="SIRAT Isu 01 | INKSPIRE">
   <meta property="og:description" content="Hakikat atau firasat? 25 pantang larang masyarakat Melayu, Cina dan India.">
@@ -29,17 +29,16 @@
   <nav class="bar-links" id="menu" data-label-ms="Menu utama" data-label-en="Main menu">
     <a href="#collection">{{Koleksi||Collection}}</a>
     <a href="#shorts">{{Lensa||Reels}}</a>
-    <a href="#stories">{{Nukilan||Chronicles}}</a>
     <a href="#podcast">{{Siniar||Podcast}}</a>
     <a href="#about">{{Tentang Kami||About Us}}</a>
-    <button type="button" class="btn btn-gold menu-buy" data-open-issue><span></span></button>
+    <button type="button" class="btn btn-crimson menu-buy" data-open-issue><span></span></button>
   </nav>
   <div class="bar-lang" role="group" aria-label="Bahasa / Language">
     <button type="button" data-set-lang="ms" aria-label="Bahasa Melayu">BM</button>
     <button type="button" data-set-lang="en" aria-label="English">EN</button>
     <i aria-hidden="true"></i>
   </div>
-  <button type="button" class="btn btn-gold bar-buy" data-open-issue data-magnetic><span></span></button>
+  <button type="button" class="btn btn-crimson bar-buy" data-open-issue data-magnetic><span></span></button>
   <button class="bar-menu" type="button" aria-controls="menu" aria-expanded="false" data-label-ms="Buka menu" data-label-en="Open menu"><i></i><i></i></button>
 </header>
 
@@ -66,56 +65,55 @@
     </div>
   </section>
 
-  <section class="feature" id="feature" data-set="feature" data-tone="light" data-id="m-sapu-malam">
+  <section class="feature" id="feature" data-set="feature" data-tone="light">
     <h2><span>{{Sapu Sampah di Waktu Malam, Rezeki Lari?||Sweeping at Night, Losing Your Fortune?}}</span></h2>
     <img class="feature-pic" src="./img/sapu.webp" width="800" height="533" data-alt-ms="Dua batang penyapu lidi bersandar pada dinding lama" data-alt-en="Two stick brooms leaning against an old wall" alt="">
     <div class="feature-text">
       <h3>{{Membongkar Logik &amp; Adab di Sebalik Pantang Orang Lama||Uncovering the Practical Logic Behind an Everyday Taboo}}</h3>
       <p>{{Hampir setiap rumah di Malaysia pernah mendengar larangan ini. Adakah ia benar-benar menutup pintu rezeki, atau sekadar kebijaksanaan orang terdahulu menjaga keselamatan dan kebersihan di rumah yang gelap?||Almost every Malaysian household grew up with this warning. Does sweeping after dusk truly chase away good fortune, or was it practical ancestral wisdom for dimly lit homes?}}</p>
       <p class="feature-by">{{Oleh Norazurin, halaman 19||By Norazurin, page 19}}</p>
-      <div class="feature-do"><button type="button" class="btn btn-crimson" data-do="read" data-magnetic><span>{{Baca nukilan penuh||Read the full story}}</span></button><button type="button" class="link" data-watch="m-sapu-malam">{{Tonton klip||Watch the reel}}</button></div>
+      <div class="feature-do"><button type="button" class="btn btn-crimson" data-open-lead data-magnetic><span>{{Buka Edisi Penuh||Unlock Full Issue}}</span></button><button type="button" class="link" data-watch="m-sapu-malam">{{Tonton klip||Watch the reel}}</button></div>
     </div>
   </section>
 
-  <section class="segments" id="segments" data-set="segments" data-tone="dark" data-label-ms="Tiga segmen budaya" data-label-en="Three cultural segments">
-    <article class="segment segment-malay">
-      <div class="segment-pic"><img src="./shorts/m-bersiul.jpg" alt="" width="540" height="960" loading="lazy"></div>
-      <div class="segment-text">
-        <p class="segment-name">{{Segmen Melayu||Malay Segment}}</p>
-        <h3>{{Jangan Bersiul dalam Rumah, Ular Mungkin Menanti…||Don’t Whistle Indoors, a Snake May Be Waiting…}}</h3>
-        <q>{{“Jangan bersiul dalam rumah, nanti ular masuk!”||“Don’t whistle in the house, you’ll call the snakes in!”}}</q>
-        <p class="segment-by">{{Oleh Nurul Izzah||By Nurul Izzah}}</p>
-        <button type="button" class="btn" data-watch="m-bersiul" data-magnetic><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>{{Tonton||Watch}}</span></button>
+  <div class="houses" id="segments" data-set="houses" data-tone="dark">
+    <section class="house" id="malay" data-house="0"><div class="house-stick">
+      <div class="house-text">
+        <h2>{{Rumah Melayu||The Malay House}}</h2>
+        <p class="house-lead">{{Selepas Maghrib, rumah ini memasang telinga.||Once Maghrib falls, this house begins to listen.}}</p>
+        <div class="beats"></div>
       </div>
-    </article>
-    <article class="segment segment-chinese">
-      <div class="segment-pic"><img src="./shorts/c-cermin.jpg" alt="" width="540" height="960" loading="lazy"></div>
-      <div class="segment-text">
-        <p class="segment-name">{{Segmen Cina||Chinese Segment}}</p>
-        <h3>{{Misteri Feng Shui di Sebalik Cermin yang Menghadap Katil||The Feng Shui Mystery of the Mirror Facing the Bed}}</h3>
-        <q>{{“Jangan letakkan cermin menghadap katil. Pukul tiga pagi, sesuatu bergerak serentak dengan kita.”||“Never place a mirror facing the bed. At 3 a.m., something at the foot of the bed moves with you.”}}</q>
-        <p class="segment-by">{{Oleh Noor Nasrin||By Noor Nasrin}}</p>
-        <button type="button" class="btn" data-watch="c-cermin" data-magnetic><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>{{Tonton||Watch}}</span></button>
+    </div></section>
+    <section class="house house-r" id="chinese" data-house="1"><div class="house-stick">
+      <div class="house-text">
+        <h2>{{Rumah Cina||The Chinese House}}</h2>
+        <p class="house-lead">{{Di sini, satu nombor boleh hilang terus daripada lif.||Here, a single number can go missing from the lift.}}</p>
+        <div class="beats"></div>
       </div>
-    </article>
-    <article class="segment segment-indian">
-      <div class="segment-pic"><img src="./shorts/i-mata-jahat.jpg" alt="" width="540" height="960" loading="lazy"></div>
-      <div class="segment-text">
-        <p class="segment-name">{{Segmen India||Indian Segment}}</p>
-        <h3>{{Mata Jahat: Bila Pandangan Membawa Padah||The Evil Eye: When a Glance Brings Harm}}</h3>
-        <q>{{“Titik hitam di dahi bayi. Untuk apa? Melindungi si kecil daripada pandangan yang tidak disedari.”||“A black dot on a baby’s forehead—warding off unseen envy and the evil eye.”}}</q>
-        <p class="segment-by">{{Oleh Aisyah Humaira||By Aisyah Humaira}}</p>
-        <button type="button" class="btn" data-watch="i-mata-jahat" data-magnetic><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>{{Tonton||Watch}}</span></button>
+    </div></section>
+    <section class="house" id="indian" data-house="2"><div class="house-stick">
+      <div class="house-text">
+        <h2>{{Rumah India||The Indian House}}</h2>
+        <p class="house-lead">{{Langit gelap seketika, dan langsir ditarik rapat.||The sky goes dark for a moment, and the curtains are drawn.}}</p>
+        <div class="beats"></div>
       </div>
-    </article>
-  </section>
+    </div></section>
+  </div>
 
-  <section class="index" id="stories" data-set="stories" data-tone="dark">
-    <div class="index-head">
-      <h2>{{Nukilan||Chronicles}}</h2>
-      <div class="filters" role="group" data-label-ms="Tapis nukilan" data-label-en="Filter chronicles"></div>
+  <section class="shorts" id="shorts" data-set="shorts" data-tone="dark">
+    <div class="shorts-head">
+      <h2>{{Lensa||Reels}}</h2>
+      <p>{{25 pantang larang dalam 25 klip. Kisah penuhnya hanya dalam majalah.||25 taboos in 25 reels. The full stories are only in the magazine.}}</p>
+      <button type="button" class="sound" id="sound" aria-pressed="false"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span></span></button>
     </div>
-    <ol class="contents"></ol>
+    <div class="lens" id="lens" role="group" tabindex="0" data-ink data-label-ms="Pentas Lensa SIRAT. Guna anak panah kiri dan kanan untuk bertukar klip." data-label-en="SIRAT reels stage. Use the left and right arrow keys to change reels."></div>
+    <div class="lens-plate">
+      <button type="button" class="round" data-lens="-1" data-label-ms="Klip sebelum" data-label-en="Previous reel"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="lens-now" aria-live="polite"><p class="lens-house"></p><h3></h3></div>
+      <button type="button" class="round" data-lens="1" data-label-ms="Klip seterusnya" data-label-en="Next reel"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button type="button" class="btn btn-crimson lens-open"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>{{Tonton klip penuh||Watch full screen}}</span></button>
+      <input type="range" id="lens-at" class="track" min="1" max="25" value="1" step="1" data-label-ms="Pilih klip daripada 25" data-label-en="Choose one of 25 reels">
+    </div>
   </section>
 
   <section class="editions" id="collection" data-set="collection" data-tone="dark">
@@ -135,7 +133,7 @@
             <div><dt>{{Edisi digital penuh||Full digital issue}}</dt><dd>RM13.90</dd></div>
           </dl>
           <div class="edition-acts">
-            <button type="button" class="btn btn-parchment" id="buy-print" data-magnetic><span>{{Dapatkan Sekarang||Order Now}}</span></button>
+            <button type="button" class="btn btn-white" id="buy-print" data-magnetic><span>{{Dapatkan Sekarang||Order Now}}</span></button>
             <button type="button" class="link" data-open-issue></button>
           </div>
           <small>{{Harga naskhah sama di Semenanjung, Sabah dan Sarawak.||Same hardcopy price in Peninsular Malaysia, Sabah and Sarawak.}}</small>
@@ -175,24 +173,13 @@
     <ul class="shelf-row"></ul>
   </section>
 
-  <section class="shorts" id="shorts" data-set="shorts" data-tone="dark">
-    <div class="shorts-head">
-      <h2>{{Lensa||Reels}}</h2>
-      <div class="shorts-side">
-        <p>{{Satu klip bagi setiap 25 nukilan. Hidupkan bunyi.||One reel for each of the 25 chronicles. Sound on.}}</p>
-        <button type="button" class="sound" id="sound" aria-pressed="false"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span></span></button>
-      </div>
-    </div>
-    <div class="reel" tabindex="0" data-ink data-label-ms="Lensa SIRAT" data-label-en="SIRAT reels"></div>
-  </section>
-
   <section class="listen" id="podcast" data-set="podcast" data-tone="dark">
     <div class="listen-pod">
       <h2>{{Pantang larang zaman kecil kita, dibualkan semula||The taboos we grew up with, talked through}}</h2>
       <figure class="turn wave" data-model="wave" data-ink tabindex="0" role="img" data-label-ms="Gelombang bunyi siniar dalam 3D, boleh dipusing" data-label-en="The podcast’s sound wave in 3D, can be turned around"></figure>
       <div class="deck">
         <button type="button" class="round deck-play" id="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5l11 7-11 7z"/><path class="i-pause" d="M8 5v14M16 5v14"/></svg></button>
-        <input type="range" id="seek" min="0" max="1000" value="0" step="1" data-label-ms="Kedudukan dalam episod" data-label-en="Position in the episode">
+        <input type="range" id="seek" class="track" min="0" max="1000" value="0" step="1" data-label-ms="Kedudukan dalam episod" data-label-en="Position in the episode">
         <output id="clock">0:00</output>
       </div>
       <div class="eps" role="group" data-label-ms="Pilih episod" data-label-en="Choose an episode">
@@ -206,7 +193,7 @@
       <img src="./img/app-qr.png" width="900" height="900" loading="lazy" data-alt-ms="Kod QR untuk membuka aplikasi Inkspire" data-alt-en="QR code that opens the Inkspire app" alt="">
       <div>
         <h3>{{SIRAT dalam genggaman anda||SIRAT in your pocket}}</h3>
-        <p>{{Imbas dengan kamera telefon. Lensa, nukilan, siniar dan koleksi, semuanya dalam satu aplikasi.||Scan with your phone’s camera. Reels, chronicles, podcast and collection, all in one app.}}</p>
+        <p>{{Imbas dengan kamera telefon. Lensa, siniar dan koleksi, semuanya dalam satu aplikasi.||Scan with your phone’s camera. Reels, podcast and collection, all in one app.}}</p>
         <a class="link" href="https://sirat-inkspire-app.netlify.app" target="_blank" rel="noopener">{{Buka aplikasi||Open the app}}</a>
       </div>
     </div>
@@ -230,7 +217,7 @@
     <i class="frame" aria-hidden="true"></i>
     <h2>{{Apa pantang larang di rumah anda?||What’s an unspoken rule in your home?}}</h2>
     <p>{{Kongsikan satu pantang larang yang anda dengar sejak kecil. Rakam suara atau taip sahaja. Kami tidak akan bertanya nama anda, dan kisah terpilih bakal menghiasi edisi akan datang.||Share a superstition or pantang larang you grew up hearing. Record a voice note or write it down anonymously—selected stories will be featured in our upcoming edition.}}</p>
-    <a class="btn btn-gold" href="https://form.jotform.com/263422969777071" target="_blank" rel="noopener" data-magnetic><span>{{Kongsi Tanpa Nama||Submit Anonymously}}</span></a>
+    <a class="btn btn-white" href="https://form.jotform.com/263422969777071" target="_blank" rel="noopener" data-magnetic><span>{{Kongsi Tanpa Nama||Submit Anonymously}}</span></a>
     <small>{{Borang Jotform akan dibuka di tab baharu. Tidak perlu log masuk.||Opens a Jotform page in a new tab. No sign-in needed.}}</small>
   </section>
 </main>
@@ -261,11 +248,6 @@
     </div>
   </div>
   <button type="button" class="round close" data-close data-label-ms="Tutup" data-label-en="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-</dialog>
-
-<dialog class="reader" id="reader" data-label-ms="Nukilan" data-label-en="Chronicle">
-  <header><div><h2></h2><p></p></div><button type="button" class="round" data-close data-label-ms="Tutup" data-label-en="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
-  <div class="reader-pages"></div>
 </dialog>
 
 <dialog class="room" id="room" data-label-ms="Bilik Baca SIRAT Isu 01" data-label-en="SIRAT Issue 01 Reading Room">
@@ -311,13 +293,13 @@
       <label class="pay-bank"><span>{{Bank||Bank}}</span>
         <select name="bank"><option>Maybank2u</option><option>CIMB Clicks</option><option>Public Bank</option><option>RHB Now</option><option>Hong Leong Connect</option><option>Bank Islam</option><option>AmBank</option></select>
       </label>
-      <button class="btn btn-gold" type="submit"><span>{{Teruskan demo||Continue the demo}}</span></button>
+      <button class="btn btn-crimson" type="submit"><span>{{Teruskan demo||Continue the demo}}</span></button>
     </form>
   </div>
   <div class="pay-step" data-step-name="busy" hidden><p>{{Mengesahkan pembayaran demo…||Approving the demo payment…}}</p></div>
   <div class="pay-step" data-step-name="done" hidden>
     <h2></h2><p></p>
-    <button type="button" class="btn btn-gold" data-done><span></span></button>
+    <button type="button" class="btn btn-crimson" data-done><span></span></button>
   </div>
 </dialog>
 
@@ -326,7 +308,7 @@
   <path class="pen-barrel" d="M31-6.5 70-8q7 1 7 8t-7 8L31 6.5z"/>
   <path class="pen-ring" d="M27-6.5h5v13h-5z"/>
   <path class="pen-nib" d="M0 0Q9-1.6 14-5q6-3 13-2.500v15Q20 8 14 5 9 1.600 0 0z"/>
-  <path class="pen-slit" d="M3 0h13"/><circle class="pen-hole" cx="17.500" r="1.700"/>
+  <path class="pen-tip" d="M0 0Q5-.9 9-2.300v4.600Q5 .9 0 0z"/><path class="pen-slit" d="M3 0h13"/><circle class="pen-hole" cx="17.500" r="1.700"/>
 </svg>
 <noscript><style>.js-only{display:none}</style></noscript>
 <script type="module" src="/src/main.ts"></script>

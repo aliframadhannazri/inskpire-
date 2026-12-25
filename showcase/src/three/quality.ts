@@ -1,6 +1,8 @@
 export interface Quality {
   maxDpr: number;
   dust: number;
+  /** Slices of lit air in front of each shadow screen. */
+  shafts: number;
   shadows: boolean;
 }
 
@@ -8,8 +10,8 @@ export const pickQuality = (): Quality => {
   const small = matchMedia('(max-width: 820px), (pointer: coarse)').matches;
   const cores = navigator.hardwareConcurrency || 4;
   return small || cores <= 4
-    ? { maxDpr: 1.5, dust: 260, shadows: false }
-    : { maxDpr: 2, dust: 620, shadows: true };
+    ? { maxDpr: 1.5, dust: 260, shafts: 5, shadows: false }
+    : { maxDpr: 2, dust: 620, shafts: 9, shadows: true };
 };
 
 /**

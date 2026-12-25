@@ -1,183 +1,173 @@
 import { HOUSES } from '../data/content';
 import { STORIES } from '../data/stories';
 import { watch } from '../state/store';
-import { $, $$, finePointer, reducedMotion } from './dom';
+import { $, $$, reducedMotion } from './dom';
 import { bi, t } from './i18n';
 import type { Player } from './player';
 import type { Podcast } from './podcast';
 import type { Scroll } from './scroll';
 
-/**
- * The reels, standing in an arc. The one under the pointer (or nearest the
- * middle, on a phone) plays in place; one switch turns the sound on for all.
- */
-export const initReels = (player: Player, podcast: Podcast, scroll: Scroll): { hush: () => void } => {
-  const reel = $('.reel');
-  reel.innerHTML = STORIES.map(
-    (s) => `<button type="button" class="short" data-play="${s.id}">
-      <span class="short-pic"><img src="shorts/${s.id}.jpg" alt="" loading="lazy" draggable="false" width="540" height="960"></span>
-      <span class="short-t">${bi(s.title)}</span><small>${bi(HOUSES[s.house])}</small>
-    </button>`,
-  ).join('');
-  const cards = $$('.short', reel);
-  const switcher = $<HTMLButtonElement>('#sound');
+/** What a stage for the reels tells the page. */
+export interface ReelViewEvents {
+  /** Another reel now faces the reader. */
+  front: (i: number) => void;
+  /** The stage has come to rest on a reel. */
+  settle: (i: number) => void;
+  /** The stage is moving again. */
+  leave: () => void;
+  /** The reader chose the reel in front. */
+  open: (i: number) => void;
+}
 
-  // ---- preview in place
+/** A way of showing the reels: the 3D stage, or a plain strip where there is no WebGL. */
+export interface ReelView {
+  show: (i: number) => void;
+  step: (by: number) => void;
+  play: (video: HTMLVideoElement, i: number) => void;
+  stop: () => void;
+  frame?: (dt: number) => void;
+}
+
+/**
+ * Lensa. The stage itself is loaded when the reader is close; this keeps what
+ * is true of either stage: one film that plays in place, the sound switch, the
+ * caption, and the "Watch" buttons elsewhere on the page.
+ */
+export const initReels = (player: Player, podcast: Podcast, scroll: Scroll): { hush: () => void; frame: (dt: number) => void } => {
+  const section = $('#shorts');
+  const host = $('#lens');
+  const switcher = $<HTMLButtonElement>('#sound');
+  const slider = $<HTMLInputElement>('#lens-at');
+  slider.max = String(STORIES.length);
+  const house = $('.lens-house');
+  const title = $('.lens-now h3');
+  // Every title shares one cell, so the plate is always tall enough and never jumps.
+  title.innerHTML = STORIES.map((s) => `<span class="lens-title">${bi(s.title)}</span>`).join('');
+  const titles = $$('.lens-title', title);
+
   const video = document.createElement('video');
-  video.playsInline = video.loop = video.muted = true;
+  video.playsInline = video.muted = true;
   video.preload = 'none';
-  let live: HTMLElement | null = null;
+  let view: ReelView | null = null;
+  let now = 0;
   let loud = false;
   let visible = false;
+  /** A reel asked for by a "Watch" button, which plays even where nothing plays by itself. */
+  let wanted = false;
   let waiting = 0;
 
   const hush = (): void => {
     clearTimeout(waiting);
-    live?.classList.remove('is-live');
-    live = null;
+    view?.stop();
     video.pause();
   };
-  const preview = (card: HTMLElement): void => {
-    if (card === live) return;
+  const preview = (i: number): void => {
     hush();
-    live = card;
+    if (!visible || (reducedMotion && !wanted)) return;
     // A short wait, so sweeping past doesn't download every reel.
     waiting = window.setTimeout(() => {
-      $('.short-pic', card).append(video);
-      video.src = `shorts/${card.dataset.play}.mp4`;
+      wanted = false;
+      const src = `shorts/${STORIES[i].id}.mp4`;
+      if (video.getAttribute('src') !== src) video.src = src;
       video.muted = !loud;
       if (loud) podcast.pause();
-      const shown = (): void => void (card === live && card.classList.add('is-live'));
-      video.play().then(shown, () => {
+      const shown = (): void => view?.play(video, i);
+      video.play().then(shown, (error: DOMException) => {
+        if (error.name !== 'NotAllowedError') return;
         // Some phones refuse sound here, but never a silent reel.
         video.muted = true;
         video.play().then(shown, () => undefined);
       });
-    }, 260);
+    }, 220);
   };
+  video.addEventListener('ended', () => view?.step(1));
+
+  const events: ReelViewEvents = {
+    front: (i) => {
+      now = i;
+      house.innerHTML = bi(HOUSES[STORIES[i].house]);
+      titles.forEach((el, k) => el.classList.toggle('is-now', k === i));
+      slider.value = String(i + 1);
+      slider.style.setProperty('--at', `${(i / (STORIES.length - 1)) * 100}%`);
+    },
+    settle: preview,
+    leave: hush,
+    open: (i) => player.open(STORIES[i].id),
+  };
+  events.front(0);
+
   const say = (): void => {
     switcher.setAttribute('aria-pressed', String(loud));
     $('span', switcher).innerHTML = bi(loud ? { ms: 'Bunyi hidup', en: 'Sound is on' } : { ms: 'Bunyi mati', en: 'Sound is off' });
-    switcher.setAttribute('aria-label', t({ ms: 'Bunyi pratonton klip', en: 'Reel preview sound' }));
+    switcher.setAttribute('aria-label', t({ ms: 'Bunyi klip', en: 'Reel sound' }));
+    slider.setAttribute('aria-valuetext', t(STORIES[now].title));
   };
+  watch('lang', say);
   switcher.addEventListener('click', () => {
     loud = !loud;
     video.muted = !loud;
     if (loud) podcast.pause();
     say();
-    if (!live) preview(middle());
-  });
-  watch('lang', say);
-
-  // ---- the arc
-  const middle = (): HTMLElement => {
-    const centre = reel.clientWidth / 2;
-    let best = cards[0];
-    let least = Infinity;
-    for (const c of cards) {
-      const away = Math.abs(c.offsetLeft - reel.scrollLeft + c.offsetWidth / 2 - centre);
-      if (away < least) [least, best] = [away, c];
+    if (video.paused) {
+      wanted = true;
+      preview(now);
     }
-    return best;
-  };
-  let queued = false;
-  const arrange = (): void => {
-    queued = false;
-    const centre = reel.scrollLeft + reel.clientWidth / 2;
-    const places = cards.map((c) => (c.offsetLeft + c.offsetWidth / 2 - centre) / Math.max(reel.clientWidth, 700));
-    cards.forEach((c, i) => {
-      const x = Math.max(-0.8, Math.min(0.8, places[i]));
-      c.style.setProperty('--turn', `${(-x * 34).toFixed(1)}deg`);
-      c.style.setProperty('--back', `${(-Math.abs(x) * 150).toFixed(0)}px`);
-    });
-  };
-  // ---- "Watch" buttons elsewhere on the page bring their reel to the middle and start it
-  let wanted: HTMLElement | null = null;
-  /** The page scrolled under a resting pointer: that isn't the reader choosing a card. */
-  let resting = false;
-  addEventListener('pointermove', (e) => {
-    if (Math.abs(e.movementX) + Math.abs(e.movementY) > 1) resting = false;
-  }, { passive: true });
-  const show = (id: string): void => {
-    const card = cards.find((c) => c.dataset.play === id);
-    if (!card) return;
-    resting = true;
-    loud = true;
-    say();
-    hush();
-    reel.scrollTo({ left: card.offsetLeft + card.offsetWidth / 2 - reel.clientWidth / 2 });
-    card.focus({ preventScroll: true });
-    if (visible) preview(card);
-    else wanted = card;
-    scroll.to($('#shorts'));
-  };
+  });
+  slider.addEventListener('input', () => {
+    view?.show(Number(slider.value) - 1);
+    slider.setAttribute('aria-valuetext', t(STORIES[Number(slider.value) - 1].title));
+  });
+  $$('[data-lens]', section).forEach((b) => b.addEventListener('click', () => view?.step(Number(b.dataset.lens))));
+  $('.lens-open', section).addEventListener('click', () => events.open(now));
+
+  // ---- "Watch" buttons elsewhere bring their reel to the front and start it
   document.addEventListener('click', (e) => {
     const id = (e.target as Element).closest<HTMLElement>('[data-watch]')?.dataset.watch;
-    if (id) show(id);
+    const i = STORIES.findIndex((s) => s.id === id);
+    if (i === -1) return;
+    loud = wanted = true;
+    say();
+    events.front(i);
+    hush();
+    void ready().then(() => {
+      view?.show(i);
+      if (reducedMotion || !view?.frame) preview(i);
+    });
+    host.focus({ preventScroll: true });
+    scroll.to(section);
   });
 
-  let settled = 0;
-  reel.addEventListener('scroll', () => {
-    if (!queued && !reducedMotion) {
-      queued = true;
-      requestAnimationFrame(arrange);
-    }
-    if (finePointer.matches) return;
-    clearTimeout(settled);
-    settled = window.setTimeout(() => visible && !wanted && !reducedMotion && preview(middle()), 180);
-  }, { passive: true });
-  if (!reducedMotion) new ResizeObserver(arrange).observe(reel);
+  // ---- the stage
+  let stage: Promise<void> | null = null;
+  const ready = (): Promise<void> =>
+    (stage ??= (async () => {
+      try {
+        const { Lens } = await import('../three/lens/Lens');
+        const lens = new Lens(host, now, events);
+        await lens.load();
+        view = lens;
+        section.classList.add('is-3d');
+        if (import.meta.env.DEV) Object.assign(window, { lens });
+      } catch (error) {
+        console.warn('Lensa is shown as a strip instead.', error);
+        host.replaceChildren();
+        const { Strip } = await import('./strip');
+        section.classList.add('is-flat');
+        view = new Strip(host, events);
+      }
+    })());
+  const near = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    near.disconnect();
+    void ready();
+  }, { rootMargin: '150% 0px' });
+  near.observe(section);
 
   new IntersectionObserver(([e]) => {
     visible = e.isIntersecting;
-    if (!visible) hush();
-    else if (wanted) {
-      preview(wanted);
-      wanted = null;
-    } else if (!finePointer.matches && !reducedMotion) preview(middle());
-  }, { threshold: 0.6 }).observe(reel);
-  if (finePointer.matches) {
-    reel.addEventListener('pointerover', (e) => {
-      const card = (e.target as Element).closest<HTMLElement>('.short');
-      if (card && e.buttons === 0 && !resting) preview(card);
-    });
-    reel.addEventListener('pointerleave', () => !resting && hush());
-  }
+    if (visible) preview(now);
+    else hush();
+  }, { threshold: 0.55 }).observe(host);
 
-  // ---- drag with a mouse
-  let moved = 0;
-  if (finePointer.matches) {
-    let from = 0;
-    let start = 0;
-    let down = false;
-    reel.addEventListener('pointerdown', (e) => {
-      if (e.pointerType !== 'mouse') return;
-      down = true;
-      moved = 0;
-      from = e.clientX;
-      start = reel.scrollLeft;
-    });
-    addEventListener('pointermove', (e) => {
-      if (!down) return;
-      moved = Math.max(moved, Math.abs(e.clientX - from));
-      if (moved > 6) {
-        reel.classList.add('dragging');
-        reel.scrollLeft = start - (e.clientX - from) * 1.25;
-      }
-    });
-    addEventListener('pointerup', () => {
-      down = false;
-      // Let the click that ends a drag pass before cards respond again.
-      setTimeout(() => {
-        reel.classList.remove('dragging');
-        moved = 0;
-      });
-    });
-  }
-  reel.addEventListener('click', (e) => {
-    const id = (e.target as Element).closest<HTMLElement>('[data-play]')?.dataset.play;
-    if (!id || moved > 6) return;
-    player.open(id);
-  });
-  return { hush };
+  return { hush, frame: (dt) => view?.frame?.(dt) };
 };
