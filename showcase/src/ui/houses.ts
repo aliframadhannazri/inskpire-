@@ -1,28 +1,26 @@
-import { CHAMBERS } from '../data/content';
+import { CHAMBERS } from '../data/houses';
 import { storyById } from '../data/stories';
-import { get, set, watch } from '../state/store';
 import { $, $$ } from './dom';
 import { bi } from './i18n';
-import type { Player } from './player';
 import type { Scroll } from './scroll';
 
-/** Text for the three houses. Scroll position decides which of three taboos is showing. */
-export const initHouses = (scroll: Scroll, player: Player): (() => void) => {
-  const sections = $$('.house');
-  const ticks: HTMLButtonElement[][] = [];
-
-  sections.forEach((section, h) => {
+/**
+ * Words for the three houses. The scroll position decides which of three
+ * taboos is showing, and each one leads to its reel in Lensa.
+ */
+export const initHouses = (scroll: Scroll): (() => void) => {
+  const houses = $$('.house').map((section, h) => {
     const { beats } = CHAMBERS[h];
     section.style.setProperty('--still', `url("${new URL(`shorts/${beats[0].story}.jpg`, document.baseURI)}")`);
     $('.beats', section).innerHTML = beats
-      .map(({ story, line }) => {
-        const s = storyById(story);
-        return `<article class="beat">
-          <p class="beat-saying" lang="ms">${s.saying}</p>
+      .map(
+        ({ story, saying, line }) => `<article class="beat">
+          <p class="beat-saying">${bi(saying)}</p>
           <p class="beat-line">${bi(line)}</p>
-          <p class="beat-foot"><button type="button" class="link" data-play="${story}">${bi({ ms: 'Tonton kisah', en: 'Watch tale' })}</button><span>${bi({ ms: `Kisah oleh ${s.writer}`, en: `Story by ${s.writer}` })}</span></p>
-        </article>`;
-      })
+          <button type="button" class="btn btn-white" data-watch="${story}" data-magnetic><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>${bi({ ms: 'Tonton di Lensa', en: 'Watch in Reels' })}</span></button>
+          <p class="beat-by">${bi({ ms: `Kisah oleh ${storyById(story).writer}`, en: `Story by ${storyById(story).writer}` })}</p>
+        </article>`,
+      )
       .join('');
     const nav = document.createElement('div');
     nav.className = 'beat-nav';
@@ -33,38 +31,28 @@ export const initHouses = (scroll: Scroll, player: Player): (() => void) => {
       })
       .join('');
     $('.house-text', section).append(nav);
-    const buttons = $$<HTMLButtonElement>('button', nav);
-    ticks.push(buttons);
-    buttons.forEach((b, i) =>
+    const ticks = $$('button', nav);
+    ticks.forEach((b, i) =>
       b.addEventListener('click', () => {
         const top = section.getBoundingClientRect().top + scrollY;
         scroll.to(top + (section.offsetHeight - innerHeight) * ((i + 0.5) / 3));
       }),
     );
-    section.addEventListener('click', (e) => {
-      const id = (e.target as Element).closest<HTMLElement>('[data-play]')?.dataset.play;
-      if (id) player.open(id);
-    });
-  });
-
-  watch('beats', (beats) => {
-    sections.forEach((section, h) => $$('.beat', section).forEach((el, i) => el.classList.toggle('on', i === beats[h])));
+    const cards = $$('.beat', section);
+    cards[0].classList.add('on');
+    return { section, ticks, cards, beat: 0 };
   });
 
   return () => {
-    const beats = [...get('beats')] as [number, number, number];
-    let changed = false;
-    sections.forEach((section, h) => {
-      const box = section.getBoundingClientRect();
-      if (box.bottom < 0 || box.top > innerHeight) return;
+    for (const house of houses) {
+      const box = house.section.getBoundingClientRect();
+      if (box.bottom < 0 || box.top > innerHeight) continue;
       const p = Math.max(0, Math.min(0.9999, -box.top / (box.height - innerHeight)));
+      house.ticks.forEach((t, i) => t.style.setProperty('--fill', Math.max(0, Math.min(1, p * 3 - i)).toFixed(3)));
       const beat = Math.floor(p * 3);
-      ticks[h].forEach((t, i) => t.style.setProperty('--fill', Math.max(0, Math.min(1, p * 3 - i)).toFixed(3)));
-      if (beat !== beats[h]) {
-        beats[h] = beat;
-        changed = true;
-      }
-    });
-    if (changed) set('beats', beats);
+      if (beat === house.beat) continue;
+      house.beat = beat;
+      house.cards.forEach((el, i) => el.classList.toggle('on', i === beat));
+    }
   };
 };

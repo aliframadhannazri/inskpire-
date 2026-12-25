@@ -3,12 +3,18 @@ import { BackSide, BoxGeometry, Color, Mesh, MeshBasicMaterial, PMREMGenerator, 
 /**
  * A small dark room with three softboxes, baked once. Gold needs something
  * bright to reflect and something dark beside it, which a plain sky can't give.
+ * `daylight` drains the lamplight colour, for objects whose own colour matters.
  */
-export const buildEnvironment = (renderer: WebGLRenderer): Texture => {
+export const buildEnvironment = (renderer: WebGLRenderer, daylight = 0): Texture => {
   const scene = new Scene();
   const box = new BoxGeometry(1, 1, 1);
+  const tone = (color: string): Color => {
+    const c = new Color(color);
+    const grey = c.r * 0.3 + c.g * 0.6 + c.b * 0.1;
+    return c.lerp(new Color(grey, grey, grey), daylight);
+  };
   const add = (color: string, power: number, pos: [number, number, number], size: [number, number, number], side = 0) => {
-    const material = new MeshBasicMaterial({ color: new Color(color).multiplyScalar(power) });
+    const material = new MeshBasicMaterial({ color: tone(color).multiplyScalar(power) });
     if (side) material.side = BackSide;
     const mesh = new Mesh(box, material);
     mesh.position.set(...pos);

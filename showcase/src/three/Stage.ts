@@ -14,31 +14,21 @@ import {
   Vector3,
   WebGLRenderer,
 } from 'three';
-import { CHAMBERS } from '../data/content';
 import { get, set } from '../state/store';
-import type { MerchId } from '../types';
+import { Backdrop } from './Backdrop';
 import { additive } from './blending';
-import { Chamber } from './Chamber';
 import { Dust } from './Dust';
 import { buildEnvironment } from './environment';
+import { Houses } from './houses/Houses';
 import { Magazine } from './Magazine';
 import { clamp, damp, lerp, smooth } from './math';
 import { Moths } from './Moths';
-import { GOLD, OXBLOOD } from './palette';
+import { RED, WINE } from './palette';
 import { pickQuality, ResolutionGovernor } from './quality';
 import { latticeFragment, planeVertex } from './shaders';
-import { Turntable, type HotspotView } from './Turntable';
 
 const FOV = 32;
 const TAN = Math.tan((FOV * Math.PI) / 360);
-
-/** Three houses set along a bend, so leaving one brings the next into view. */
-const SITES: { position: Vector3; yaw: number; from: number; to: number; side: 1 | -1 }[] = [
-  { position: new Vector3(-6, 0, -20), yaw: 0.26, from: -0.36, to: 0.3, side: 1 },
-  { position: new Vector3(7, 0, -46), yaw: -0.3, from: 0.36, to: -0.32, side: -1 },
-  { position: new Vector3(-5, 0, -72), yaw: 0.24, from: -0.34, to: 0.34, side: 1 },
-];
-const TABLE = new Vector3(4, 0, -98);
 
 interface Pose {
   position: Vector3;
@@ -47,45 +37,35 @@ interface Pose {
   shift: Vector2;
 }
 
-interface Track {
-  element: HTMLElement;
-  start: number;
-  end: number;
-  pose: (p: number, out: Pose) => void;
-}
-
 const newPose = (): Pose => ({ position: new Vector3(), target: new Vector3(), shift: new Vector2() });
 
 export interface StageElements {
   canvas: HTMLCanvasElement;
-  hero: HTMLElement;
-  threshold: HTMLElement;
-  chambers: [HTMLElement, HTMLElement, HTMLElement];
-  merch: HTMLElement;
+  heroText: HTMLElement;
+  /** The section that slides up over the magazine. */
+  feature: HTMLElement;
   bookPad: HTMLElement;
-  tablePad: HTMLElement;
-  onHotspots: (views: HotspotView[]) => void;
+  /** Tall sections, each walking the camera round one shadow screen. */
+  houses: HTMLElement[];
 }
 
 export class Stage {
   private readonly renderer: WebGLRenderer;
+  /** The magazine's scene, and the air in front of the whole page. */
   private readonly scene = new Scene();
+  private readonly air = new Scene();
+  private readonly backdrop = new Backdrop();
+  private readonly houses: Houses;
   private readonly camera = new PerspectiveCamera(FOV, 1, 0.1, 80);
   private readonly quality = pickQuality();
   private readonly magazine = new Magazine();
   private readonly moths = new Moths();
-  private readonly chambers: Chamber[];
-  private readonly table: Turntable;
   private readonly dust: Dust;
   private readonly lattice: ShaderMaterial;
   private readonly heroGroup = new Group();
   private readonly key = new SpotLight('#ffe2b8', 0, 0, 0.5, 0.7, 1.4);
   private readonly rim = new PointLight('#ff9a6a', 0, 0, 1.5);
-  private readonly lamp = new PointLight('#ffc27a', 0, 14, 1.35);
-  private readonly tracks: Track[] = [];
   private readonly pose = newPose();
-  private readonly poseA = newPose();
-  private readonly poseB = newPose();
   private readonly pointer = { x: 0, y: 0 };
   private readonly eased = { x: 0, y: 0 };
   private readonly raycaster = new Raycaster();
@@ -98,12 +78,13 @@ export class Stage {
   private scroll = 0;
   private last = 0;
   private time = 0;
+  private odd = false;
   private open = 0;
-  private lastPage = Infinity;
-  /** On a phone the turntable scrolls with its section; this is its resting offset. */
-  private tableRise = 0;
-  private tableStart = 0;
-  private spotsOn = false;
+  /** Scroll position at which the hero starts to leave, and at which it is covered. */
+  private leaves = 0;
+  private covered = Infinity;
+  /** On a phone the magazine fits between the tagline and the last word of the headline. */
+  private readonly room = { share: 0.47, shift: 0 };
   paused = false;
 
   constructor(el: StageElements) {
@@ -112,6 +93,7 @@ export class Stage {
     this.renderer.toneMapping = ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.12;
     this.renderer.setClearColor(0x000000, 0);
+    this.renderer.autoClear = false;
     this.renderer.shadowMap.enabled = this.quality.shadows;
     this.renderer.shadowMap.type = PCFSoftShadowMap;
     this.renderer.shadowMap.autoUpdate = false;
@@ -122,20 +104,18 @@ export class Stage {
       vertexShader: planeVertex,
       fragmentShader: latticeFragment,
       ...additive,
-      uniforms: { uTime: { value: 0 }, uStrength: { value: 1 }, uGold: { value: GOLD }, uOxblood: { value: OXBLOOD } },
+      uniforms: { uTime: { value: 0 }, uStrength: { value: 1 }, uRed: { value: RED }, uWine: { value: WINE } },
     });
     const wall = new Mesh(new PlaneGeometry(14, 9), this.lattice);
     wall.position.set(0.4, 0.2, -3.2);
     wall.renderOrder = -2;
-    this.heroGroup.add(wall, this.magazine.group, this.moths.group);
+    this.heroGroup.add(wall, this.magazine.group);
     this.scene.add(this.heroGroup);
 
-    this.chambers = CHAMBERS.map((data, i) => new Chamber(data, SITES[i].position, SITES[i].yaw, this.quality.shafts));
-    this.chambers.forEach((c) => this.scene.add(c.group));
-    this.table = new Turntable(TABLE, this.quality.reliefSegments);
-    this.scene.add(this.table.group);
+    this.houses = new Houses(this.el.houses, this.quality.shafts, this.scene.environment);
     this.dust = new Dust(this.quality.dust);
-    this.scene.add(this.dust.points);
+    this.air.add(this.dust.points, this.moths.group);
+    this.air.environment = this.scene.environment;
 
     this.key.castShadow = this.quality.shadows;
     this.key.shadow.mapSize.set(1024, 1024);
@@ -144,28 +124,24 @@ export class Stage {
     this.key.shadow.bias = -0.0006;
     this.key.shadow.normalBias = 0.02;
     this.key.shadow.radius = 5;
-    this.scene.add(this.key, this.key.target, this.rim, this.lamp);
+    this.key.position.set(-3.2, 4.4, 6.4);
+    this.rim.position.set(3.4, 1.2, -1.8);
+    this.scene.add(this.key, this.key.target, this.rim);
 
-    this.buildTracks();
     this.bindPointer();
     this.measure();
     new ResizeObserver(() => this.measure()).observe(document.body);
   }
 
   async load(): Promise<void> {
-    await Promise.all([this.magazine.loadCover(), this.moths.load()]);
+    await Promise.all([this.magazine.loadCover(), this.moths.load(), this.backdrop.load()]);
     await this.renderer.compileAsync(this.scene, this.camera).catch(() => undefined);
   }
 
   /** Fetches what the reader is about to need, once the first view is up. */
   preload(): void {
-    this.chambers[0].load();
     this.magazine.loadPages();
-    this.table.load('pin');
-  }
-
-  loadItem(id: MerchId): void {
-    this.table.load(id);
+    this.houses.preload();
   }
 
   turnOver(): void {
@@ -176,10 +152,6 @@ export class Stage {
     this.magazine.faceReader();
   }
 
-  showSide(side: 'front' | 'back'): void {
-    this.table.show(side);
-  }
-
   // ---- camera ------------------------------------------------------------
 
   /** Distance that fits a box of w by h into the given share of the view. */
@@ -187,57 +159,14 @@ export class Stage {
     return Math.max(h / (2 * TAN * shareH), w / (2 * TAN * this.aspect * shareW));
   }
 
-  private buildTracks(): void {
-    const portrait = () => this.aspect < 0.9;
-    const book = (out: Pose) => {
-      const closed = portrait() ? this.fit(2.1, 2.97, 0.76, 0.56) : this.fit(2.1, 2.97, 0.5, 0.66);
-      const open = portrait() ? this.fit(4.2, 2.97, 0.94, 0.5) : this.fit(4.2, 2.97, 0.72, 0.72);
-      out.position.set(0, 0, lerp(closed, open, this.open));
-      out.target.set(0, 0, 0);
-      out.shift.set(portrait() ? 0 : -0.03 * (1 - this.open), portrait() ? 0.01 : 0.012);
-    };
-    this.tracks.push(
-      { element: this.el.hero, start: 0, end: 0, pose: (_, out) => book(out) },
-      {
-        element: this.el.threshold,
-        start: 0,
-        end: 0,
-        pose: (p, out) => {
-          out.position.set(1.4 - p * 1.6, 1.1 - p * 0.3, 2.2 - p * 5);
-          out.target.set(-6, 0.1, -20);
-          out.shift.set(portrait() ? 0 : -0.2, portrait() ? 0.18 : 0.04);
-        },
-      },
-      ...this.el.chambers.map((element, i): Track => {
-        const site = SITES[i];
-        return {
-          element,
-          start: 0,
-          end: 0,
-          pose: (p, out) => {
-            const angle = site.yaw + lerp(site.from, site.to, p);
-            const near = portrait() ? this.fit(6.2, 4.13, 1.28, 0.62) : Math.max(8.4, this.fit(6.2, 4.13, 0.72, 0.8));
-            const r = near * (1.16 - 0.2 * Math.sin(p * Math.PI));
-            out.position.set(site.position.x + Math.sin(angle) * r, 0.05 + 0.5 * p, site.position.z + Math.cos(angle) * r);
-            out.target.set(site.position.x, portrait() ? 0 : 0.12, site.position.z);
-            if (portrait()) out.shift.set(0, 0.17);
-            else out.shift.set(0.198 * site.side, 0);
-          },
-        };
-      }),
-      {
-        element: this.el.merch,
-        start: 0,
-        end: 0,
-        pose: (p, out) => {
-          const d = portrait() ? this.fit(2.7, 3.9, 0.82, 0.56) : this.fit(3, 4.1, 0.5, 0.84);
-          out.position.set(TABLE.x + 0.5 - p, 0.5, TABLE.z + d);
-          out.target.set(TABLE.x, -0.2, TABLE.z);
-          if (portrait()) out.shift.set(0, this.tableRise + Math.max(0, this.scroll - this.tableStart) / this.height);
-          else out.shift.set(0.035, 0);
-        },
-      },
-    );
+  /** Frames the closed cover, or the open spread, as the magazine opens. */
+  private frameBook(): void {
+    const portrait = this.aspect < 0.9;
+    const closed = portrait ? this.fit(2.1, 2.97, 0.7, this.room.share) : this.fit(2.1, 2.97, 0.5, 0.66);
+    const open = portrait ? this.fit(4.2, 2.97, 0.94, 0.5) : this.fit(4.2, 2.97, 0.72, 0.72);
+    this.pose.position.set(0, 0, lerp(closed, open, this.open));
+    this.pose.target.set(0, 0, 0);
+    this.pose.shift.set(portrait ? 0 : -0.03 * (1 - this.open), portrait ? this.room.shift : 0.012);
   }
 
   measure(): void {
@@ -245,52 +174,21 @@ export class Stage {
     this.height = this.el.canvas.clientHeight || innerHeight;
     this.aspect = this.width / this.height;
     this.camera.aspect = this.aspect;
-    for (const track of this.tracks) {
-      const box = track.element.getBoundingClientRect();
-      const top = box.top + window.scrollY;
-      track.start = top;
-      track.end = Math.max(top, top + box.height - this.height);
-    }
-    const last = this.tracks[this.tracks.length - 1];
-    this.lastPage = last.end + this.height;
-    const pad = this.el.tablePad.getBoundingClientRect();
-    this.tableStart = last.start;
-    this.tableRise = 0.5 - (pad.top + window.scrollY + pad.height / 2 - last.start) / this.height;
+    const top = (el: HTMLElement) => el.getBoundingClientRect().top + window.scrollY;
+    this.covered = top(this.el.feature);
+    this.leaves = Math.max(0, this.covered - this.height);
+    const from = this.el.heroText.getBoundingClientRect().bottom + window.scrollY + 14;
+    const to = this.height - 116 - this.width * 0.16;
+    this.room.share = clamp((to - from) / this.height, 0.3, 0.5);
+    this.room.shift = 0.5 - (from + to) / 2 / this.height;
+    this.backdrop.measure(this.width, this.height);
+    this.houses.measure(this.width, this.height);
     this.applySize();
   }
 
   private applySize(): void {
     this.renderer.setPixelRatio(Math.min(devicePixelRatio, this.quality.maxDpr) * this.governor.scale);
     this.renderer.setSize(this.width, this.height, false);
-  }
-
-  private solve(y: number): void {
-    let i = this.tracks.length - 1;
-    while (i > 0 && y < this.tracks[i].start) i--;
-    const a = this.tracks[i];
-    const b = this.tracks[i + 1];
-    a.pose(clamp((y - a.start) / Math.max(1, a.end - a.start)), this.poseA);
-    if (b && y > a.end) {
-      const t = smooth((y - a.end) / Math.max(1, b.start - a.end));
-      b.pose(0, this.poseB);
-      this.pose.position.lerpVectors(this.poseA.position, this.poseB.position, t);
-      this.pose.target.lerpVectors(this.poseA.target, this.poseB.target, t);
-      this.pose.shift.lerpVectors(this.poseA.shift, this.poseB.shift, t);
-      // Swing wide between houses rather than cutting through a wall.
-      if (i >= 2) this.pose.position.y += Math.sin(t * Math.PI) * 0.7;
-    } else {
-      this.pose.position.copy(this.poseA.position);
-      this.pose.target.copy(this.poseA.target);
-      this.pose.shift.copy(this.poseA.shift);
-    }
-  }
-
-  /** 1 while a section is on stage, fading over the viewport either side of it. */
-  private presence(track: Track, reach = 1): number {
-    const h = this.height * reach;
-    if (this.scroll < track.start) return clamp(1 - (track.start - this.scroll) / h);
-    if (this.scroll > track.end) return clamp(1 - (this.scroll - track.end) / h);
-    return 1;
   }
 
   // ---- pointer -----------------------------------------------------------
@@ -354,12 +252,6 @@ export class Stage {
         this.magazine.faceReader();
       },
     );
-    drag(
-      this.el.tablePad,
-      () => (this.table.dragging = true),
-      (_, dx, dy) => this.table.spinBy(dx, dy),
-      () => (this.table.dragging = false),
-    );
   }
 
   // ---- frame -------------------------------------------------------------
@@ -367,28 +259,24 @@ export class Stage {
   /** Called once per animation frame by the page's single loop. */
   frame(now: number, scroll: number): void {
     const ms = now - this.last;
+    const moving = Math.abs(scroll - this.scroll) > 0.1;
+    // Past the magazine only slow things move, which half the frames can carry while the page is still.
+    this.odd = !this.odd;
+    if (this.paused || (this.odd && !moving && scroll > this.covered)) return;
     this.last = now;
     this.scroll = scroll;
-    // Nothing to draw once solid sections cover the canvas.
-    const covered = scroll > this.lastPage;
-    this.el.canvas.style.visibility = covered ? 'hidden' : 'visible';
-    if (covered) this.clearSpots();
-    if (covered || this.paused) return;
-    this.governor.sample(ms);
+    if (moving || scroll <= this.covered) this.governor.sample(ms);
     this.render(Math.min(ms / 1000, 0.05));
   }
 
   render(dt: number): void {
     this.time += dt;
     const { time, still } = this;
-    const [hero, , ...rest] = this.tracks;
-    const houses = rest.slice(0, 3);
-    const merch = rest[3];
 
     this.eased.x = damp(this.eased.x, this.pointer.x, 3.2, dt);
     this.eased.y = damp(this.eased.y, this.pointer.y, 3.2, dt);
 
-    this.solve(this.scroll);
+    this.frameBook();
     const parallax = still ? 0 : 0.16;
     this.camera.position.copy(this.pose.position);
     this.camera.position.x += this.eased.x * parallax;
@@ -405,7 +293,7 @@ export class Stage {
     this.camera.updateMatrixWorld();
 
     // Magazine: drops out of the way as the reader steps past it.
-    const leaving = clamp((this.scroll - hero.end) / this.height);
+    const leaving = clamp((this.scroll - this.leaves) / this.height);
     this.heroGroup.visible = leaving < 1;
     if (this.heroGroup.visible) {
       if (leaving > 0.55 && get('leaf') > 0) set('leaf', 0);
@@ -414,66 +302,39 @@ export class Stage {
       const e = smooth(leaving);
       this.magazine.group.position.set(-1.4 * e, -3.6 * e, 1.2 * e);
       this.magazine.group.rotation.x -= e * 0.7;
-      this.moths.update(time, dt, { x: this.eased.x, y: -this.eased.y }, still);
-      this.moths.group.position.y = e * 1.5;
       this.lattice.uniforms.uTime.value = still ? 4 : time;
-      this.lattice.uniforms.uStrength.value = 1 - e;
+      this.lattice.uniforms.uStrength.value = 0.18 * (1 - e);
     }
 
-    // Houses share one lamp: the brightest neighbour wins it.
-    let brightest = 0;
-    let holder = 0;
-    const beats = get('beats');
-    this.chambers.forEach((chamber, i) => {
-      const nearness = this.presence(houses[i], i === 0 ? 1.8 : 0.95);
-      const glow = chamber.update(time, dt, nearness, beats[i], still);
-      if (glow > brightest) [brightest, holder] = [glow, i];
-      if (nearness > 0) this.chambers[Math.min(i + 1, 2)].load();
-    });
-    this.lamp.position.copy(this.chambers[holder].lamp);
-    this.lamp.intensity = brightest * (34 + Math.sin(time * 7.3) * Math.sin(time * 3.1) * 2.4);
-
-    const onTable = this.presence(merch, 0.9);
-    this.table.update(dt, onTable > 0, still);
-    if (this.presence(houses[2]) > 0) this.table.load('pin');
-
-    // One key and one rim light, carried from the magazine to the turntable.
-    const heroLight = 1 - smooth(leaving);
-    const atTable = onTable > 0;
-    if (atTable) {
-      this.key.position.set(TABLE.x - 3.4, 4.6, TABLE.z + 5.2);
-      this.key.target.position.set(TABLE.x, -0.3, TABLE.z);
-      this.rim.position.set(TABLE.x + 2.8, 1.6, TABLE.z - 2.4);
-    } else {
-      this.key.position.set(-3.2, 4.4, 6.4);
-      this.key.target.position.set(0, 0, 0);
-      this.rim.position.set(3.4, 1.2, -1.8);
-    }
-    const power = atTable ? smooth(onTable) : heroLight;
+    // The key and rim lights belong to the magazine.
+    const power = 1 - smooth(leaving);
     this.key.intensity = 58 * power;
     this.rim.intensity = 26 * power;
-    
 
-    const light = brightest > 0.02 ? this.lamp.position : this.key.target.position;
-    this.dust.update(time, this.camera.position, light, brightest > 0.02 ? 0.5 + brightest * 0.8 : 0.5, this.height * this.renderer.getPixelRatio());
+    // Smaller past the headline, so they never sit across a line of text.
+    this.moths.update(time, dt, { x: this.eased.x, y: -this.eased.y }, still, 1 - 0.55 * smooth(leaving));
+    this.backdrop.update(still ? 4 : time, dt, this.scroll, still ? { x: 0, y: 0 } : this.eased);
+    const rise = still ? 0 : (this.scroll / this.height) * 2.6;
+    this.dust.update(time, this.camera.position, this.key.target.position, 0.5, this.height * this.renderer.getPixelRatio(), rise);
 
-    if (this.quality.shadows && (atTable || (this.heroGroup.visible && this.magazine.needsShadow))) {
+    if (this.quality.shadows && this.heroGroup.visible && this.magazine.needsShadow) {
       this.renderer.shadowMap.needsUpdate = true;
       this.magazine.needsShadow = false;
     }
-    this.renderer.render(this.scene, this.camera);
-    // Labels only while the turntable has the screen, never over the next section.
-    const near = this.height * 0.35;
-    if (this.scroll > merch.start - near && this.scroll < merch.end + near) {
-      this.spotsOn = true;
-      this.el.onHotspots(this.table.hotspots(this.camera));
-    } else this.clearSpots();
-  }
 
-  private clearSpots(): void {
-    if (!this.spotsOn) return;
-    this.spotsOn = false;
-    this.el.onHotspots([]);
+    this.renderer.setScissorTest(false);
+    this.renderer.clear();
+    this.backdrop.render(this.renderer);
+    if (this.heroGroup.visible) {
+      // The next section slides over the magazine like a sheet, so cut it off at the seam.
+      const seam = Math.min(1, this.backdrop.seam) * this.height;
+      this.renderer.setScissorTest(true);
+      this.renderer.setScissor(0, this.height - seam, this.width, seam);
+      this.renderer.render(this.scene, this.camera);
+      this.renderer.setScissorTest(false);
+    }
+    this.houses.frame(this.renderer, time, dt, this.scroll, still ? { x: 0, y: 0 } : this.eased, still);
+    this.renderer.render(this.air, this.camera);
   }
 
   /** 0 when the magazine is shut, 1 when a spread is lying open. */

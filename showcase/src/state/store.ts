@@ -1,13 +1,9 @@
-import type { Lang, MerchId } from '../types';
+import type { Lang } from '../types';
 
 export interface AppState {
   lang: Lang;
   /** Number of leaves turned in the 3D magazine. 0 is the closed front cover. */
   leaf: number;
-  /** Which beat (0 to 2) is showing in each of the three houses. */
-  beats: readonly [number, number, number];
-  /** Item on the turntable. */
-  item: MerchId;
   unlocked: boolean;
 }
 
@@ -35,8 +31,6 @@ const UNLOCK_KEY = 'inkspire-sirat01';
 const state: AppState = {
   lang: read(LANG_KEY) === 'en' ? 'en' : 'ms',
   leaf: 0,
-  beats: [0, 0, 0],
-  item: 'pin',
   unlocked: read(UNLOCK_KEY) === 'unlocked',
 };
 

@@ -9,7 +9,32 @@ npm run build    # writes dist/, which is what Netlify serves
 ```
 
 - `src/data` holds the copy, prices and stories. Every text is a `{ ms, en }` pair; in `index.html` it is `{{BM||EN}}`.
-- `src/state/store.ts` is the single shared state (language, open page, active story, merch item, unlock).
-- `src/three` draws the stage: the magazine, the three houses and the turntable, all on one canvas and one loop.
+- `src/state/store.ts` is the single shared state (language, open page, active story, unlock).
+- `src/three` draws the stage: the hero magazine, on one canvas and one loop.
 - `src/ui` is everything in the page itself. Without WebGL the page falls back to stills (`.no-gl`).
 - `tools` rebuilds the textures in `public/tex` from the original art.
+
+## The 3D shop
+
+`src/three/shop/` holds the pieces that can be turned: Issue 01, the unrevealed Issue 02, the free pin and the five collection items.
+
+- `models.ts` builds each piece from real geometry; `relief.ts` raises the jacket and mirror from their outlines, with the edge cut as geometry so no photo fringe can show.
+- `Vitrine.ts` draws them all with one renderer into a plain canvas per item, only while they are on screen. The `<img>` in each figure is the fallback when WebGL is missing.
+- `tools/merch.py <photo folder>` turns the product photos (kept in the team's Drive) into the textures in `public/tex/shop`.
+
+## The shadow theatre behind the page
+
+- `src/three/Backdrop.ts` draws one lit cloth behind every section on the fixed canvas. Each section names its set with `data-set`, and `src/three/backdrops.ts` holds the lamp, colours, motif and puppet positions for each one, with a `narrow` version for phones. No two sections share a motif (window light, batik, velvet, songket, lens, sound rings, rays, shadow stage, moon); the motifs are drawn in `src/three/shaders.ts`.
+- `tools/shadows.py` draws the puppets (gunungan, prince, dancer) and the red, white and burgundy borders. Run it again after changing a shape.
+- `src/three/houses` is the three shadow-screen houses. `src/data/houses.ts` lists the three picks for each culture, strongest first; each button (`data-watch`) opens that reel in Lensa.
+- `src/three/lens/Lens.ts` is the 3D stage for the 25 reels. `src/ui/reels.ts` looks after the film, sound and caption, and falls back to `src/ui/strip.ts` where there is no WebGL.
+- The site's own colours are crimson, burgundy, white and black only (`src/styles/base.css`). Pictures, products and the houses' lamplight keep theirs.
+- The written stories are not listed on the public page: only the lead story is previewed, and full pages open in the reading room after checkout.
+- Without WebGL, the `[data-set]::before` rules in `sections.css` show a still version.
+- `public/audio` holds the two podcast episodes as sound only, taken from the app's videos. `src/ui/podcast.ts` plays them and feeds the 3D wave.
+
+## The reading room
+
+- `src/room/` opens after the (demo) checkout: `Book.ts` is the 72-page book, `Narrator.ts` reads aloud with the device's own voices, `Room.ts` ties them to the controls and `chapters.ts` lists the chapter drawer.
+- `public/issue/pN.webp` are the pages, made by `tools/pages.py`. They are plain files, so anyone with the address can open them; put them behind a real login when payments are real.
+- `public/issue/narration.json` is the text that is read and marked on the page. It is built from the PDF and `tools/narration/script.txt`, which also holds the English translation: `python tools/narration/build.py issue.pdf`.
