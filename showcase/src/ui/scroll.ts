@@ -1,0 +1,38 @@
+import Lenis from 'lenis';
+import { reducedMotion } from './dom';
+
+/**
+ * Inertial scrolling for wheels and trackpads. Touch keeps the phone's own
+ * momentum, and reduced motion keeps the browser's default.
+ */
+export class Scroll {
+  private readonly lenis: Lenis | null;
+
+  constructor() {
+    this.lenis = reducedMotion ? null : new Lenis({ lerp: 0.095, wheelMultiplier: 0.95, prevent: (node) => node.closest('dialog') !== null });
+    document.addEventListener('click', (e) => {
+      const link = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
+      const target = link && document.querySelector<HTMLElement>(link.getAttribute('href') ?? '');
+      if (!link || !target) return;
+      e.preventDefault();
+      this.to(target);
+      history.replaceState(null, '', link.hash);
+    });
+  }
+
+  to(target: HTMLElement | number): void {
+    if (this.lenis) this.lenis.scrollTo(target, { duration: 1.5 });
+    else if (typeof target === 'number') scrollTo(0, target);
+    else target.scrollIntoView();
+  }
+
+  lock(on: boolean): void {
+    if (this.lenis) on ? this.lenis.stop() : this.lenis.start();
+    document.documentElement.style.overflow = on ? 'hidden' : '';
+  }
+
+  raf(now: number): number {
+    this.lenis?.raf(now);
+    return this.lenis?.animatedScroll ?? scrollY;
+  }
+}

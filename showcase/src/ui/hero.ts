@@ -1,0 +1,54 @@
+import { SPREADS } from '../data/content';
+import { storyById } from '../data/stories';
+import { get, set, watch } from '../state/store';
+import type { Stage } from '../three/Stage';
+import { $ } from './dom';
+import { bi } from './i18n';
+
+const LAST = SPREADS.length + 1;
+
+export const initHero = (): { attach: (stage: Stage) => void; frame: (y: number, openness: number) => void } => {
+  const folio = $('#folio');
+  const prev = $<HTMLButtonElement>('#prev');
+  const next = $<HTMLButtonElement>('#next');
+  const masthead = $('.masthead');
+
+  watch('leaf', (leaf) => {
+    prev.disabled = leaf === 0;
+    next.disabled = leaf === LAST;
+    if (leaf === 0) folio.innerHTML = bi({ ms: 'Tarik tepi muka surat untuk menyelak', en: 'Pull the edge of a page to turn it' });
+    else if (leaf === LAST) folio.innerHTML = bi({ ms: 'Kulit belakang', en: 'Back cover' });
+    else {
+      const { pages, story } = SPREADS[leaf - 1];
+      const { title } = storyById(story);
+      folio.innerHTML = `<span>${bi({ ms: `Halaman ${pages[0]} dan ${pages[1]}`, en: `Pages ${pages[0]} and ${pages[1]}` })}</span><span>${bi({ ms: short(title.ms), en: short(title.en) })}</span>`;
+    }
+  });
+
+  const step = (by: number): void => set('leaf', Math.max(0, Math.min(LAST, get('leaf') + by)));
+
+  return {
+    attach: (stage) => {
+      prev.addEventListener('click', () => (step(-1), stage.faceReader()));
+      next.addEventListener('click', () => (step(1), stage.faceReader()));
+      $('#over').addEventListener('click', () => {
+        set('leaf', get('leaf') === LAST ? 0 : LAST);
+        stage.faceReader();
+      });
+      addEventListener('keydown', (e) => {
+        if (scrollY > innerHeight * 0.5 || (e.target as Element).closest('dialog, select, .reel')) return;
+        if (e.key === 'ArrowRight') step(1);
+        if (e.key === 'ArrowLeft') step(-1);
+      });
+    },
+    frame: (y, openness) => {
+      const gone = Math.min(1, y / (innerHeight * 0.7));
+      const opacity = (1 - gone) * (1 - openness * 0.9);
+      masthead.style.opacity = opacity.toFixed(3);
+      masthead.style.visibility = opacity < 0.01 ? 'hidden' : 'visible';
+      masthead.style.transform = `translate3d(0, ${(-y * 0.55).toFixed(1)}px, 0)`;
+    },
+  };
+};
+
+const short = (title: string): string => title.split(':')[0];
