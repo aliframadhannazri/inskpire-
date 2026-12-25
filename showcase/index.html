@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ms" data-lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SIRAT Isu 01 | INKSPIRE</title>
+  <meta name="description" content="SIRAT Isu 01 ialah majalah tentang pantang larang Melayu, Cina dan India di Malaysia. Selak majalahnya dalam 3D, masuk ke tiga rumah, dan tonton 25 kisah.">
+  <meta name="theme-color" content="#140A14">
+  <meta property="og:title" content="SIRAT Isu 01 | INKSPIRE">
+  <meta property="og:description" content="Benar atau bisikan? 25 pantang larang dari rumah Melayu, Cina dan India.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://sirat-inkspire.netlify.app/img/share.jpg">
+  <link rel="icon" type="image/png" href="./img/logo-mark.png">
+  <link rel="preload" href="./fonts/gloock-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <style>html,body{background:#140A14}</style>
+  <script>
+    // Set the saved language before first paint so nothing swaps in front of the reader.
+    try { if (localStorage.getItem('inkspire-lang') === 'en') { document.documentElement.dataset.lang = document.documentElement.lang = 'en'; } } catch (e) {}
+    document.documentElement.classList.add('js');
+  </script>
+  <link rel="stylesheet" href="/src/styles/main.css">
+</head>
+<body>
+<a class="skip" href="#merch">{{Langkau ke kandungan||Skip to content}}</a>
+
+<header class="bar" data-tone="dark">
+  <a class="bar-brand" href="#top" aria-label="INKSPIRE"><img src="./img/logo-mark.png" alt="" width="128" height="122"><span>INKSPIRE</span></a>
+  <nav class="bar-links" id="menu" data-label-ms="Menu utama" data-label-en="Main menu">
+    <a href="#malay">{{Tiga rumah||Three houses}}</a>
+    <a href="#merch">{{Kedai||Shop}}</a>
+    <a href="#shorts">{{Klip||Shorts}}</a>
+    <a href="#stories">{{Kisah||Stories}}</a>
+    <a href="#podcast">Podcast</a>
+    <a href="#about">{{Tentang||About}}</a>
+  </nav>
+  <div class="bar-lang" role="group" aria-label="Bahasa / Language">
+    <button type="button" data-set-lang="ms" aria-label="Bahasa Melayu">BM</button>
+    <button type="button" data-set-lang="en" aria-label="English">EN</button>
+    <i aria-hidden="true"></i>
+  </div>
+  <a class="btn btn-gold bar-buy" href="#unlock" data-magnetic><span>{{Buka RM13.90||Unlock RM13.90}}</span></a>
+  <button class="bar-menu" type="button" aria-controls="menu" aria-expanded="false" data-label-ms="Buka menu" data-label-en="Open menu"><i></i><i></i></button>
+</header>
+
+<h1 class="masthead" aria-label="Benar atau bisikan?">
+  <span class="masthead-a" aria-hidden="true">{{Benar||Real}}</span>
+  <span class="masthead-b" aria-hidden="true">{{atau||or}}</span>
+  <span class="masthead-c" aria-hidden="true">{{bisikan?||ritual?}}</span>
+</h1>
+<canvas id="world" aria-hidden="true"></canvas>
+
+<main>
+  <section class="hero" id="top">
+    <img class="hero-still" src="./img/cover.webp" alt="" width="900" height="1273">
+    <div class="book-pad" data-cursor="book"></div>
+    <div class="hero-foot">
+      <p class="hero-issue">{{SIRAT, Isu 01||SIRAT, Issue 01}}</p>
+      <div class="book-ctl" role="group" data-label-ms="Selak majalah" data-label-en="Turn the magazine’s pages">
+        <button type="button" id="prev" data-magnetic data-label-ms="Halaman sebelum" data-label-en="Previous page"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <p id="folio" aria-live="polite"></p>
+        <button type="button" id="next" data-magnetic data-label-ms="Halaman seterusnya" data-label-en="Next page"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <button type="button" class="link" id="over">{{Lihat kulit belakang||See the back cover}}</button>
+    </div>
+  </section>
+
+  <section class="threshold" id="threshold">
+    <p>{{Jangan bersiul. Jangan sapu selepas Maghrib. Jangan beri jam. Kita patuh dahulu, bertanya kemudian.||Don’t whistle. Don’t sweep after dusk. Don’t give a clock. We obeyed first and asked later.}}</p>
+  </section>
+
+  <section class="house" id="malay" data-house="0"><div class="house-stick">
+    <div class="house-text">
+      <h2>{{Rumah Melayu||The Malay house}}</h2>
+      <p class="house-lead">{{Selepas Maghrib, rumah ini memasang telinga.||After Maghrib, this house starts to listen.}}</p>
+      <div class="beats"></div>
+    </div>
+  </div></section>
+
+  <section class="house house-r" id="chinese" data-house="1"><div class="house-stick">
+    <div class="house-text">
+      <h2>{{Rumah Cina||The Chinese house}}</h2>
+      <p class="house-lead">{{Di sini, satu nombor boleh mengosongkan satu tingkat.||Here, one number can empty a whole floor.}}</p>
+      <div class="beats"></div>
+    </div>
+  </div></section>
+
+  <section class="house" id="indian" data-house="2"><div class="house-stick">
+    <div class="house-text">
+      <h2>{{Rumah India||The Indian house}}</h2>
+      <p class="house-lead">{{Langit gelap seketika, dan langsir ditarik rapat.||The sky goes dark for a moment, and the curtains are drawn.}}</p>
+      <div class="beats"></div>
+    </div>
+  </div></section>
+
+  <section class="merch" id="merch"><div class="merch-stick">
+    <div class="merch-pick">
+      <h2>{{Barang yang boleh disentuh||Things you can hold}}</h2>
+      <div class="merch-tabs" role="tablist" data-label-ms="Pilih barangan" data-label-en="Choose an item"></div>
+    </div>
+    <div class="table-pad" data-cursor="turn"></div>
+    <img class="table-still" src="./img/pin.webp" alt="">
+    <div class="spots" aria-hidden="true"></div>
+    <div class="merch-info" aria-live="polite"></div>
+  </div></section>
+
+  <section class="shelf" id="shop" data-tone="dark">
+    <h2 class="shelf-h">{{Barangan SIRAT||SIRAT merch}}</h2>
+    <ul class="shelf-row"></ul>
+  </section>
+
+  <section class="shorts" id="shorts" data-tone="dark">
+    <div class="shorts-head">
+      <h2>{{Bayang di sebalik pantang.||Shadows behind the taboo.}}</h2>
+      <p>{{Setiap pantang, satu bayang. Hidupkan bunyi.||Every taboo, a shadow. Sound on.}}</p>
+    </div>
+    <div class="reel" tabindex="0" data-cursor="drag" data-label-ms="Klip SIRAT" data-label-en="SIRAT shorts"></div>
+  </section>
+
+  <section class="index" id="stories" data-tone="light">
+    <div class="index-head">
+      <h2>{{Tiga nukilan, 25 kisah||Three chronicles, 25 stories}}</h2>
+      <div class="filters" role="group" data-label-ms="Tapis kisah" data-label-en="Filter stories"></div>
+    </div>
+    <ol class="contents"></ol>
+    <div class="peek" aria-hidden="true"><img alt=""></div>
+  </section>
+
+  <section class="unlock" id="unlock" data-tone="dark">
+    <img class="unlock-moth" src="./tex/moth.svg" alt="" loading="lazy" width="1011" height="504">
+    <div class="unlock-in">
+      <h2>{{Buka isu penuh||Unlock the full issue}}</h2>
+      <p>{{Asal-usul setiap pantang larang, dan apa yang ditemui penulis apabila mereka bertanya. Kesemua 25 kisah seperti yang dicetak, di telefon atau komputer.||Where each taboo comes from, and what the writers found when they asked. All 25 stories as printed, on your phone or computer.}}</p>
+      <div class="unlock-buy">
+        <strong>RM13.90</strong>
+        <span>{{Bayar sekali sahaja||One payment, no subscription}}</span>
+        <button type="button" class="btn btn-parchment" id="buy-issue" data-magnetic><span></span></button>
+      </div>
+      <p class="unlock-by">{{Diterbitkan oleh INKSPIRE, penerbitan majalah budaya dan cerita rakyat Malaysia.||Published by INKSPIRE, an independent Malaysian culture and folklore magazine.}}</p>
+    </div>
+  </section>
+
+  <section class="listen" id="podcast" data-tone="dark">
+    <div class="listen-pod">
+      <h2>{{Dua episod tentang pantang larang yang kita dengar sejak kecil||Two episodes on the taboos we grew up with}}</h2>
+      <a class="ep" href="https://sirat-inkspire-app.netlify.app/podcast" target="_blank" rel="noopener"><span>{{Episod 1||Episode 1}}</span><b>{{Mistik atau logik?||Myth or logic?}}</b></a>
+      <a class="ep" href="https://sirat-inkspire-app.netlify.app/podcast" target="_blank" rel="noopener"><span>{{Episod 2||Episode 2}}</span><b>{{Takut atau terlindung?||Fear or protection?}}</b></a>
+    </div>
+    <div class="listen-app" id="app">
+      <img src="./img/app-qr.png" width="900" height="900" loading="lazy" data-alt-ms="Kod QR untuk membuka aplikasi Inkspire" data-alt-en="QR code that opens the Inkspire app" alt="">
+      <div>
+        <h3>{{Bawa SIRAT bersama anda||Take SIRAT with you}}</h3>
+        <p>{{Imbas dengan kamera telefon. Klip, kisah, podcast dan kedai ada di dalam aplikasi.||Scan with your phone camera. The shorts, stories, podcast and shop are all in the app.}}</p>
+        <a class="link" href="https://sirat-inkspire-app.netlify.app" target="_blank" rel="noopener">{{Buka aplikasi||Open the app}}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about" data-tone="light">
+    <img class="about-logo" src="./img/logo.png" width="512" height="447" alt="INKSPIRE" loading="lazy">
+    <div class="about-vision">
+      <h2>{{Visi||Vision}}</h2>
+      <p>{{Menjadi sebuah syarikat penerbitan majalah yang berpengaruh dalam membuka perspektif masyarakat melalui penyampaian kandungan yang berani, kreatif dan bermakna.||To be an influential magazine publisher that opens up society’s perspectives through bold, creative and meaningful content.}}</p>
+    </div>
+    <div class="about-mission">
+      <h2>{{Misi||Mission}}</h2>
+      <p>{{Menghasilkan penerbitan majalah bercetak dan digital yang berkualiti dengan mengetengahkan isu secara terbuka dan beretika bagi meningkatkan kesedaran, mencabar stigma serta menggalakkan pemikiran kritis dalam masyarakat.||To publish quality print and digital magazines that raise issues openly and ethically, to build awareness, challenge stigma and encourage critical thinking in society.}}</p>
+    </div>
+  </section>
+
+  <section class="whisper" id="submit" data-tone="dark">
+    <h2>{{Apa yang rumah anda larang?||What did your house forbid?}}</h2>
+    <p>{{Ceritakan satu pantang larang yang anda dengar sejak kecil. Bercakap atau menaip, dan kami tidak akan bertanya nama anda. Kisah terpilih mungkin tersiar dalam Isu 02.||Tell us one taboo you grew up with. Talk or type, and we never ask for your name. Selected stories may appear in Issue 02.}}</p>
+    <a class="btn btn-gold" href="https://form.jotform.com/263422969777071" target="_blank" rel="noopener" data-magnetic><span>{{Kongsi tanpa nama||Share it anonymously}}</span></a>
+    <small>{{Borang dibuka di tab baharu melalui Jotform. Tidak perlu log masuk.||The form opens in a new tab on Jotform. No sign-in needed.}}</small>
+  </section>
+</main>
+
+<footer class="foot" data-tone="dark">
+  <span>© 2026 INKSPIRE</span>
+  <span>{{Kisah daripada SIRAT Isu 01||Stories from SIRAT Issue 01}}</span>
+  <a class="link" href="#top">{{Kembali ke kulit depan||Back to the cover}}</a>
+</footer>
+
+<dialog class="player" id="player" data-label-ms="Klip" data-label-en="Short">
+  <video playsinline controls preload="none"></video>
+  <div class="player-side">
+    <p class="player-house"></p>
+    <h2></h2>
+    <p class="player-by"></p>
+    <div class="player-nav">
+      <button type="button" class="round" data-step="-1" data-label-ms="Klip sebelum" data-label-en="Previous short"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" class="round" data-step="1" data-label-ms="Klip seterusnya" data-label-en="Next short"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>
+  <button type="button" class="round close" data-close data-label-ms="Tutup" data-label-en="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</dialog>
+
+<dialog class="reader" id="reader" data-label-ms="Kisah penuh" data-label-en="Full story">
+  <header><div><h2></h2><p></p></div><button type="button" class="round" data-close data-label-ms="Tutup" data-label-en="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+  <div class="reader-pages"></div>
+</dialog>
+
+<dialog class="pay" id="pay" data-label-ms="Pembayaran demo" data-label-en="Demo checkout">
+  <button type="button" class="round close" data-close data-label-ms="Tutup" data-label-en="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="pay-step" data-step-name="form">
+    <p class="pay-demo">{{Ini pembayaran demo. Tiada wang diambil dan tiada barang dihantar.||This is a demo checkout. No money is taken and nothing is shipped.}}</p>
+    <h2></h2>
+    <p class="pay-price"></p>
+    <form>
+      <fieldset>
+        <legend>{{Cara bayaran||Payment method}}</legend>
+        <label><input type="radio" name="method" value="fpx" checked><span>{{Perbankan dalam talian FPX||FPX online banking}}</span></label>
+        <label><input type="radio" name="method" value="card"><span>{{Kad ujian, berakhir 4242||Test card ending 4242}}</span></label>
+      </fieldset>
+      <label class="pay-bank"><span>{{Bank||Bank}}</span>
+        <select name="bank"><option>Maybank2u</option><option>CIMB Clicks</option><option>Public Bank</option><option>RHB Now</option><option>Hong Leong Connect</option><option>Bank Islam</option><option>AmBank</option></select>
+      </label>
+      <button class="btn btn-gold" type="submit"><span>{{Teruskan demo||Continue the demo}}</span></button>
+    </form>
+  </div>
+  <div class="pay-step" data-step-name="busy" hidden><p>{{Mengesahkan pembayaran demo…||Approving the demo payment…}}</p></div>
+  <div class="pay-step" data-step-name="done" hidden>
+    <h2></h2><p></p>
+    <button type="button" class="btn btn-gold" data-done><span></span></button>
+  </div>
+</dialog>
+
+<div class="cursor" aria-hidden="true"><i></i><b></b></div>
+<noscript><style>.js-only{display:none}</style></noscript>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
