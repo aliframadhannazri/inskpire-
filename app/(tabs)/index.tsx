@@ -2,8 +2,8 @@ import { router } from 'expo-router';
 import { Pressable, ScrollView, Text, useWindowDimensions, View } from 'react-native';
 import { PodcastCover } from '@/components/editorial';
 import { ProductCard } from '@/components/ProductCard';
-import { openShort, ShortCard, ShortsStrip } from '@/components/shorts';
-import { UnlockCard } from '@/components/Unlock';
+import { ShortsStrip } from '@/components/shorts';
+import { Editions, FeatureStory, HouseCards, ShowcaseHero } from '@/components/showcase';
 import { AnonShareCard } from '@/components/AnonShare';
 import { Body, Button, Column, Gradient, ErrorText, Kicker, Loading, Rule, Screen, SectionHeader, Title } from '@/components/ui';
 import { colors, fonts, space } from '@/constants/theme';
@@ -55,41 +55,30 @@ export default function Home() {
   const merch = (data?.products ?? []).filter((p) => p.kind === 'merch').sort(merchOrder);
   // The first short is the hero; the rest follow the magazine's order.
   const ordered = SHORTS;
-  const hero = ordered[0];
 
   return (
     <Screen wide>
-      {/* ── Hero: the shorts are the hook ──────────────── */}
-      <Gradient style={{ paddingVertical: wide ? 64 : 40 }}>
-        <Column style={{ flexDirection: wide ? 'row' : 'column', gap: wide ? 48 : 28, alignItems: wide ? 'center' : 'stretch' }}>
-          <View style={{ flex: wide ? 1 : undefined }}>
-            <Kicker color={colors.gold}>{t('SIRAT Shorts', 'Klip SIRAT')}</Kicker>
-            <Text style={{ fontFamily: fonts.display, fontSize: wide ? 60 : 44, lineHeight: wide ? 66 : 50, color: colors.parchment }}>
-              {t('Real or ritual?', 'Benar atau bisikan?')}
-            </Text>
-            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.sm, marginTop: space.xl }}>
-              <Button title={t('Watch the shorts', 'Tonton klip')} variant="gold" onPress={() => openShort(hero.id)} />
-              <Button title={t('Unlock SIRAT 01', 'Buka SIRAT 01')} variant="light" onPress={() => router.push('/read')} />
-            </View>
-          </View>
-          <View style={{ alignSelf: 'center' }}>
-            <ShortCard s={hero} width={wide ? 260 : 220} dark />
-          </View>
-        </Column>
-      </Gradient>
+      {/* ── Hero: same question and cover as the website ── */}
+      <ShowcaseHero />
 
       <Column>
         <ErrorText text={error} />
 
-        {/* ── All the shorts ───────────────────────────── */}
-        <SectionHeader kicker={t('SIRAT Shorts', 'Klip SIRAT')} title={t('Shadows behind the taboo.', 'Bayang di sebalik pantang.')} subtitle={t('Every taboo, a shadow. Sound on.', 'Setiap pantang, satu bayang. Hidupkan bunyi.')} action={t('All shorts', 'Semua klip')} onAction={() => router.push('/shorts')} />
-        <ShortsStrip items={ordered.slice(1)} width={wide ? 190 : 150} />
+        {/* ── Featured story: Sapu Sampah ──────────────── */}
+        <FeatureStory />
 
-        {/* ── Paywall: the full stories cost RM13.90 ───── */}
-        <UnlockCard />
+        {/* ── Three segments, each taboo opens its reel ─── */}
+        <HouseCards />
+
+        {/* ── Lensa: all the reels ─────────────────────── */}
+        <SectionHeader kicker={t('SIRAT Reels', 'Lensa SIRAT')} title={t('Shadows behind the taboo.', 'Bayang di sebalik pantang.')} subtitle={t('Every taboo, a shadow. Sound on.', 'Setiap pantang, satu bayang. Hidupkan bunyi.')} action={t('All reels', 'Semua klip')} onAction={() => router.push('/shorts')} />
+        <ShortsStrip items={ordered} width={wide ? 190 : 150} />
+
+        {/* ── Koleksi: print, digital, free pin, next issues ── */}
+        <Editions />
 
         {/* ── Podcast spotlight ────────────────────────── */}
-        <SectionHeader kicker={t('New episode', 'Episod baharu')} title={t('On the podcast', 'Di podcast')} action="Podcast" onAction={() => router.push('/podcast')} />
+        <SectionHeader kicker={t('New episode', 'Episod baharu')} title={t('On the podcast', 'Di siniar')} action={t('Podcast', 'Siniar')} onAction={() => router.push('/podcast')} />
         <Pressable onPress={() => router.push('/podcast')} style={({ pressed }) => ({ opacity: pressed ? 0.9 : 1 })}>
           <Gradient
             style={{
@@ -98,7 +87,7 @@ export default function Home() {
               gap: space.xl,
               borderRadius: 16,
               borderWidth: 1.5,
-              borderColor: 'rgba(198,161,91,0.4)',
+              borderColor: 'rgba(239,68,68,0.4)',
             }}>
           <View style={{ alignSelf: wide ? 'auto' : 'center' }}>
             <PodcastCover ep={ep} size={wide ? 180 : 200} />
@@ -124,7 +113,7 @@ export default function Home() {
         {/* ── Merch strip ──────────────────────────────── */}
         {merch.length > 0 && (
           <>
-            <SectionHeader kicker={t('SIRAT merch · 3D', 'Barangan SIRAT · 3D')} title={t('In the shop', 'Di kedai')} action={t('Spin in 3D', 'Pusing 3D')} onAction={() => router.push('/shop')} />
+            <SectionHeader kicker={t('SIRAT Companion Collectibles', 'Koleksi Pendamping SIRAT')} title={t('From the stories', 'Lahir daripada kisah')} action={t('Collection', 'Koleksi')} onAction={() => router.push('/shop')} />
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: space.lg }}>
               {merch.map((p, i) => (
                 <ProductCard key={p.id} p={p} index={i} width={wide ? 200 : 160} />

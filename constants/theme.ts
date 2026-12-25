@@ -1,39 +1,43 @@
-// "Warisan Editorial" brand palette. Same hex codes as the Canva posters and the print magazine.
+// SIRAT showcase palette (Alif, 2026-12-25): crimson, burgundy, off-white and black only. No gold.
+// Same hex codes as the website (showcase/src/styles/base.css). Photos and products keep their own colours.
 export const palette = {
-  plum: '#3A1025', // Deep Burgundy / Midnight Plum
-  parchment: '#F6F1E7', // Warm Parchment Beige
-  gold: '#C6A15B', // Antique Gold
-  ink: '#1C1917', // Charcoal Ink
-  // Burgundy gradient (Alif, 2026-12-19): #2D030B → #5E0B15 → #800020, accents #3B0712 / #6E0D1B.
-  rose: '#800020', // burgundy, the bright end of the gradient
-  deep: '#2D030B', // darkest end of the gradient
+  crimson: '#B91C1C',
+  red: '#DC2626',
+  burgundy: '#4A040E',
+  wine: '#6B0F1A',
+  white: '#F5F2EB', // off-white paper
+  ink: '#09090B', // near black
+  coal: '#141416',
 };
 
-/** Same gradients as the website. */
+/** Same backgrounds as the website: black into burgundy. */
 export const gradients = {
-  // linear-gradient(135deg, #2D030B 0%, #5E0B15 50%, #800020 100%)
-  brand: { colors: [palette.deep, '#5E0B15', palette.rose], locations: [0, 0.5, 1] },
-  header: { colors: ['#3B0712', '#6E0D1B'], locations: [0, 1] },
-  blush: { colors: ['#f6e7e8', palette.parchment], locations: [0, 1] },
+  brand: { colors: [palette.ink, palette.burgundy, palette.wine], locations: [0, 0.6, 1] },
+  header: { colors: [palette.ink, palette.burgundy], locations: [0, 1] },
+  blush: { colors: ['#F3E6E6', palette.white], locations: [0, 1] },
 } as const;
 
 export const colors = {
-  bg: palette.parchment,
-  card: '#FBF8F1', // a shade lighter than the paper
+  bg: palette.white,
+  card: '#FBFAF7',
   ink: palette.ink,
-  muted: '#6B6158',
-  line: '#E2D7C3', // hairline rules
-  accent: palette.plum,
-  accentSoft: '#EFE4E2',
-  plum: palette.plum,
-  plumDeep: '#2A0B1A',
-  rose: palette.rose,
-  deep: palette.deep,
-  gold: palette.gold,
-  goldSoft: '#F1E6CF',
-  parchment: palette.parchment,
+  muted: '#5E5957',
+  line: '#E2DCD6', // hairline rules
+  accent: palette.crimson,
+  accentSoft: '#F3E3E3',
+  plum: palette.burgundy,
+  plumDeep: palette.coal,
+  rose: palette.wine,
+  deep: palette.ink,
+  crimson: palette.crimson,
+  red: palette.red,
+  burgundy: palette.burgundy,
+  // "gold" kept as a name so older screens still compile; it is now the bright red accent used on dark grounds.
+  gold: '#EF4444',
+  goldSoft: '#F3E3E3',
+  parchment: palette.white,
   success: '#2E6B47',
-  danger: '#A3261E',
+  danger: '#B91C1C',
 };
 
 // Editorial serif for headings, clean sans for reading. Loaded in app/_layout.tsx.

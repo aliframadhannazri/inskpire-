@@ -203,7 +203,7 @@ export function MockCheckout({
                       accessibilityRole="combobox"
                       accessibilityState={{ expanded: bankOpen }}
                       style={[inputBox, { flexDirection: 'row', alignItems: 'center' }, tried && !bank && { borderColor: colors.danger }]}>
-                      <Text style={{ flex: 1, fontFamily: fonts.sans, fontSize: 15, color: bank ? colors.ink : '#A39886' }}>
+                      <Text style={{ flex: 1, fontFamily: fonts.sans, fontSize: 15, color: bank ? colors.ink : '#9A9490' }}>
                         {bank ?? t('Choose your bank', 'Pilih bank anda')}
                       </Text>
                       <Text style={{ color: colors.muted }}>{bankOpen ? '▴' : '▾'}</Text>
@@ -238,7 +238,7 @@ export function MockCheckout({
                       value={number}
                       onChangeText={(v) => setNumber(fmtNumber(v))}
                       placeholder="4111 1111 1111 1111"
-                      placeholderTextColor="#A39886"
+                      placeholderTextColor="#9A9490"
                       keyboardType="number-pad"
                       autoComplete="off"
                       autoCorrect={false}
@@ -252,7 +252,7 @@ export function MockCheckout({
                           value={expiry}
                           onChangeText={(v) => setExpiry(fmtExpiry(v))}
                           placeholder="08/29"
-                          placeholderTextColor="#A39886"
+                          placeholderTextColor="#9A9490"
                           keyboardType="number-pad"
                           autoComplete="off"
                           importantForAutofill="no"
@@ -265,7 +265,7 @@ export function MockCheckout({
                           value={cvv}
                           onChangeText={(v) => setCvv(v.replace(/\D/g, '').slice(0, 4))}
                           placeholder="123"
-                          placeholderTextColor="#A39886"
+                          placeholderTextColor="#9A9490"
                           keyboardType="number-pad"
                           secureTextEntry
                           autoComplete="off"
@@ -279,7 +279,7 @@ export function MockCheckout({
                       value={name}
                       onChangeText={setName}
                       placeholder={t('As printed on the card', 'Seperti tertera pada kad')}
-                      placeholderTextColor="#A39886"
+                      placeholderTextColor="#9A9490"
                       autoCapitalize="characters"
                       autoComplete="off"
                       autoCorrect={false}

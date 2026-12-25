@@ -91,7 +91,7 @@ export default function Read() {
       </View>
 
       {/* ── Shorts: the free teaser ─────────────────── */}
-      <SectionHeader kicker={t('SIRAT Shorts', 'Klip SIRAT')} title={t('Shadows behind the taboo.', 'Bayang di sebalik pantang.')} subtitle={t('Every taboo, a shadow. Sound on.', 'Setiap pantang, satu bayang. Hidupkan bunyi.')} action={t('Shorts', 'Klip')} onAction={() => router.push('/shorts')} />
+      <SectionHeader kicker={t('SIRAT Reels', 'Lensa SIRAT')} title={t('Shadows behind the taboo.', 'Bayang di sebalik pantang.')} subtitle={t('Every taboo, a shadow. Sound on.', 'Setiap pantang, satu bayang. Hidupkan bunyi.')} action={t('Reels', 'Lensa')} onAction={() => router.push('/shorts')} />
       <ShortsStrip width={wide ? 180 : 140} />
 
       {/* ── Paywall: no free pages or contents list ─── */}

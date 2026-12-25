@@ -28,7 +28,7 @@ export function ReelPlayer({
       style={{
         backgroundColor: colors.plumDeep,
         borderWidth: 1,
-        borderColor: 'rgba(198,161,91,0.4)',
+        borderColor: 'rgba(239,68,68,0.4)',
         padding: space.lg,
         marginTop: space.xl,
         alignItems: 'center',

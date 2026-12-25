@@ -157,7 +157,7 @@ export function SectionHeader({
 }) {
   return (
     <View style={{ marginTop: space.xxl, marginBottom: space.lg }}>
-      {kicker ? <Kicker color={colors.gold}>{kicker}</Kicker> : null}
+      {kicker ? <Kicker color={dark ? colors.gold : colors.crimson}>{kicker}</Kicker> : null}
       <View style={{ flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', gap: space.md }}>
         <Text style={[styles.sectionTitle, dark && { color: colors.parchment }]}>{title}</Text>
         {action && onAction ? <LinkText label={action} onPress={onAction} light={dark} /> : null}
@@ -206,11 +206,11 @@ export function Button({
   style?: StyleProp<ViewStyle>;
 }) {
   const map = {
-    primary: [colors.rose, colors.rose, colors.parchment],
+    primary: [colors.crimson, colors.crimson, '#fff'],
     secondary: ['transparent', colors.ink, colors.ink],
     danger: [colors.danger, colors.danger, '#fff'],
-    gold: [colors.gold, colors.gold, colors.ink],
-    light: ['transparent', colors.gold, colors.parchment],
+    gold: [colors.crimson, colors.crimson, '#fff'],
+    light: [colors.parchment, colors.parchment, colors.burgundy],
   } as const;
   const [bg, border, fg] = map[variant];
   return (
@@ -234,7 +234,7 @@ export function Field({ label, hint, ...props }: TextInputProps & { label: strin
     <View style={{ marginBottom: space.lg }}>
       <Text style={styles.label}>{label}</Text>
       <TextInput
-        placeholderTextColor="#A39886"
+        placeholderTextColor="#9A9490"
         {...props}
         style={[styles.input, props.multiline && { minHeight: 120, textAlignVertical: 'top' }, props.style]}
       />
@@ -273,7 +273,7 @@ export function Badge({ label, tone = 'neutral' }: { label: string; tone?: 'neut
   const map = {
     neutral: [colors.line, colors.ink],
     good: ['#E1ECE3', colors.success],
-    warn: [colors.goldSoft, '#6E521C'],
+    warn: [colors.goldSoft, '#7F1D1D'],
     bad: ['#F4DEDB', colors.danger],
   } as const;
   const [bg, fg] = map[tone];
@@ -309,7 +309,7 @@ export function ErrorText({ text }: { text: string | null }) {
 export function PlaceholderNote({ text }: { text: string }) {
   return (
     <View style={{ borderLeftWidth: 2, borderLeftColor: colors.gold, paddingLeft: 10, paddingVertical: 4, marginVertical: space.sm }}>
-      <Text style={{ fontFamily: fonts.sansMedium, fontSize: 12, color: '#7A6234' }}>{text}</Text>
+      <Text style={{ fontFamily: fonts.sansMedium, fontSize: 12, color: colors.burgundy }}>{text}</Text>
     </View>
   );
 }

@@ -15,7 +15,7 @@ const TAG_MS: Record<string, string> = {
 };
 
 const faint = 'rgba(246,241,231,0.62)';
-const goldLine = 'rgba(198,161,91,0.4)';
+const goldLine = 'rgba(239,68,68,0.4)';
 
 function Pill({ label, on, onPress, dark }: { label: string; on?: boolean; onPress: () => void; dark?: boolean }) {
   const fg = dark ? colors.parchment : colors.ink;
@@ -179,7 +179,7 @@ export function AskStory({ prompts, paragraphs }: { prompts: Prompt[]; paragraph
               onChangeText={setQ}
               onSubmitEditing={() => ask(q)}
               placeholder={t('Ask a question about this story…', 'Tanya soalan tentang kisah ini…')}
-              placeholderTextColor="#A39886"
+              placeholderTextColor="#9A9490"
               style={{ flex: 1, borderWidth: 1, borderColor: colors.line, backgroundColor: '#fff', paddingHorizontal: 12, paddingVertical: 10, fontFamily: fonts.sans, fontSize: 14, color: colors.ink }}
             />
             <Button title={t('Ask', 'Tanya')} onPress={() => ask(q)} />
@@ -366,7 +366,7 @@ export function RateStory({ storyId, summary, mine }: { storyId: string; summary
             </View>
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 4 }}>
               <Text style={{ fontFamily: fonts.sansSemi, fontSize: 11, color: colors.plum }}>{t('Myth', 'Mistik')} {100 - meter}%</Text>
-              <Text style={{ fontFamily: fonts.sansSemi, fontSize: 11, color: '#7A6234' }}>{t('Logic', 'Logik')} {meter}%</Text>
+              <Text style={{ fontFamily: fonts.sansSemi, fontSize: 11, color: colors.burgundy }}>{t('Logic', 'Logik')} {meter}%</Text>
             </View>
           </View>
         )}
@@ -402,7 +402,7 @@ export function RateStory({ storyId, summary, mine }: { storyId: string; summary
         value={comment}
         onChangeText={setComment}
         placeholder={t('A short note for the editors (optional)', 'Nota ringkas untuk editor (pilihan)')}
-        placeholderTextColor="#A39886"
+        placeholderTextColor="#9A9490"
         maxLength={500}
         multiline
         style={{

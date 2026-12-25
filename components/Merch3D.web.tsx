@@ -17,7 +17,7 @@ export function Merch3D() {
   }, [lang]);
 
   return (
-    <View style={{ height, borderRadius: 18, overflow: 'hidden', backgroundColor: '#2D030B' }}>
+    <View style={{ height, borderRadius: 18, overflow: 'hidden', backgroundColor: '#09090B' }}>
       <iframe
         ref={ref}
         title="Inkspire 3D merch studio"

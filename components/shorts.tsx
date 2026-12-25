@@ -19,7 +19,7 @@ export function ShortCard({ s, width = 150, dark }: { s: Short; width?: number; 
   const { t } = useLang();
   return (
     <Pressable onPress={() => openShort(s.id)} style={({ pressed }) => ({ width, opacity: pressed ? 0.85 : 1 })}>
-      <View style={{ width, height, backgroundColor: colors.plumDeep, borderWidth: 1, borderColor: 'rgba(198,161,91,0.45)', overflow: 'hidden' }}>
+      <View style={{ width, height, backgroundColor: colors.plumDeep, borderWidth: 1, borderColor: 'rgba(239,68,68,0.45)', overflow: 'hidden' }}>
         {s.poster ? (
           <Image source={s.poster} style={{ width, height }} resizeMode="cover" />
         ) : (

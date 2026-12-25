@@ -46,7 +46,7 @@ export function UnlockCard({ showCover = true }: { showCover?: boolean }) {
       style={{
         borderRadius: 16,
         borderWidth: 1.5,
-        borderColor: 'rgba(198,161,91,0.45)',
+        borderColor: 'rgba(239,68,68,0.45)',
         padding: wide ? space.xxl : space.xl,
         marginTop: space.xl,
         flexDirection: wide ? 'row' : 'column',
@@ -73,7 +73,7 @@ export function UnlockCard({ showCover = true }: { showCover?: boolean }) {
         </Text>
         <View style={{ marginTop: space.md, gap: 6 }}>
           {[
-            t(`${n} full stories across the Malay, Chinese and Indian Chronicles`, `${n} kisah penuh daripada Nukilan Melayu, Cina dan India`),
+            t(`${n} full stories from the Malay, Chinese and Indian segments`, `${n} kisah penuh daripada segmen Melayu, Cina dan India`),
             t('Read on your phone or computer, any time', 'Baca di telefon atau komputer, bila-bila masa'),
             t(
               'Published by INKSPIRE, an independent Malaysian culture & folklore magazine',

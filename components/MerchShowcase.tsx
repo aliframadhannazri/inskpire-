@@ -78,7 +78,7 @@ export function MerchShowcase({ items, width }: { items: Product[]; width: numbe
                 borderRadius: 12,
                 overflow: 'hidden',
                 borderWidth: 1.5,
-                borderColor: 'rgba(198,161,91,0.5)',
+                borderColor: 'rgba(239,68,68,0.5)',
                 backgroundColor: colors.plumDeep,
                 backfaceVisibility: 'hidden',
               }}>

@@ -17,8 +17,8 @@ export default function About() {
         <Image source={LOGO} accessibilityLabel="Inkspire" style={{ width: logoW, height: logoW * (699 / 800) }} resizeMode="contain" />
         <Text style={{ fontFamily: fonts.displayItalic, fontSize: 17, lineHeight: 26, color: colors.muted, textAlign: 'center', marginTop: space.lg, maxWidth: 520 }}>
           {t(
-            'An indie magazine publisher on Malaysian culture and folklore: Malay, Chinese and Indian Chronicles. SIRAT is our first issue.',
-            'Penerbit majalah bebas tentang budaya dan cerita rakyat Malaysia: Nukilan Melayu, Cina dan India. SIRAT ialah isu pertama kami.',
+            'An indie magazine publisher on Malaysian culture and folklore: Malay, Chinese and Indian segments. SIRAT is our first issue.',
+            'Penerbit majalah bebas tentang budaya dan cerita rakyat Malaysia: segmen Melayu, Cina dan India. SIRAT ialah isu pertama kami.',
           )}
         </Text>
       </View>
@@ -29,7 +29,7 @@ export default function About() {
       <Statement label={t('Mission', 'Misi')} text={MISI[k]} />
 
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.sm, marginTop: space.xl, justifyContent: 'center' }}>
-        <Button title={t('Watch the shorts', 'Tonton klip')} onPress={() => router.push('/shorts')} />
+        <Button title={t('Watch Reels', 'Tonton Lensa')} onPress={() => router.push('/shorts')} />
         <Button title={t('Unlock SIRAT 01', 'Buka SIRAT 01')} variant="secondary" onPress={() => router.push('/read')} />
       </View>
     </Screen>
@@ -38,7 +38,7 @@ export default function About() {
 
 function Statement({ label, text }: { label: string; text: string }) {
   return (
-    <Gradient style={{ borderRadius: 16, padding: space.xl, marginBottom: space.lg, borderWidth: 1.5, borderColor: 'rgba(198,161,91,0.4)' }}>
+    <Gradient style={{ borderRadius: 16, padding: space.xl, marginBottom: space.lg, borderWidth: 1.5, borderColor: 'rgba(239,68,68,0.4)' }}>
       <Kicker color={colors.gold}>{label}</Kicker>
       <Text style={{ fontFamily: fonts.displayItalic, fontSize: 21, lineHeight: 31, color: colors.parchment }}>{text}</Text>
     </Gradient>

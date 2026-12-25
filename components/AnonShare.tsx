@@ -17,7 +17,7 @@ export function openAnonForm() {
 export function AnonShareCard() {
   const { t } = useLang();
   return (
-    <Gradient style={{ padding: space.xl, borderWidth: 1.5, borderColor: 'rgba(198,161,91,0.4)', borderRadius: 16, marginTop: space.xl }}>
+    <Gradient style={{ padding: space.xl, borderWidth: 1.5, borderColor: 'rgba(239,68,68,0.4)', borderRadius: 16, marginTop: space.xl }}>
       <Kicker color={colors.gold}>{t('Anonymous · No sign-in needed', 'Tanpa nama · Tidak perlu log masuk')}</Kicker>
       <Text style={{ fontFamily: fonts.display, fontSize: 26, lineHeight: 32, color: colors.parchment }}>
         {t('Tell us a taboo from your family', 'Ceritakan pantang larang keluarga anda')}

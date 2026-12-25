@@ -1,3 +1,4 @@
+import { FEATURE_STORY_ID } from '@/lib/showcase';
 import { useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Image, Text, View } from 'react-native';
@@ -43,6 +44,8 @@ function ArticleBody({ s }: { s: Story }) {
   const catLabel = useCategoryLabel();
   const { unlocked } = useDemoUnlock();
   const printed = storyPages(s.id);
+  // Like the website: before buying, only the featured story (Sapu Sampah) can be read. Others show the reel and the unlock card.
+  const locked = !unlocked && s.id !== FEATURE_STORY_ID;
 
   const [lead, ...rest] = s.paragraphs;
   const mid = Math.ceil(rest.length / 2);
@@ -70,8 +73,8 @@ function ArticleBody({ s }: { s: Story }) {
       {s.placeholder && <PlaceholderNote text="Placeholder article. Replace the text in lib/stories.ts." />}
 
       {reel?.poster != null && <ReelPlayer reel={{ video: reel.video, poster: reel.poster }} title={t(reel.caption[0], reel.caption[1])} />}
-      <VoicePlayer narrator={narrator} />
-      <AskStory prompts={extras.prompts} paragraphs={s.paragraphs} />
+      {!locked && <VoicePlayer narrator={narrator} />}
+      {!locked && <AskStory prompts={extras.prompts} paragraphs={s.paragraphs} />}
 
       <Gradient style={{ padding: space.xl, marginTop: space.xl, borderRadius: 16 }}>
         <Kicker color={colors.gold}>{t('The taboo · as said in Malay', 'Pantang larang')}</Kicker>
@@ -80,6 +83,15 @@ function ArticleBody({ s }: { s: Story }) {
         </Text>
       </Gradient>
 
+      {locked ? (
+        <>
+          <Text style={{ fontFamily: fonts.sansMedium, fontSize: 15, lineHeight: 23, color: colors.muted, marginTop: space.xl }}>
+            {t('This story is in the full issue. Unlock SIRAT 01 to read it.', 'Kisah ini ada dalam edisi penuh. Buka SIRAT 01 untuk membacanya.')}
+          </Text>
+          <UnlockCard />
+        </>
+      ) : (
+      <>
       {lang === 'en' && (
         <Text style={{ fontFamily: fonts.sansSemi, fontSize: 11, letterSpacing: 1.4, color: colors.muted, textTransform: 'uppercase', marginTop: space.xl }}>
           The story · in Bahasa Melayu, as printed in SIRAT 01
@@ -117,9 +129,11 @@ function ArticleBody({ s }: { s: Story }) {
       )}
       <StoryQuiz storyId={s.id} questions={extras.quiz} />
       <RateStory key={mine[s.id] ? 'rated' : 'new'} storyId={s.id} summary={summaries[s.id]} mine={mine[s.id]} />
+      </>
+      )}
 
 
-      {next && (
+      {next && !locked && (
         <View style={{ marginTop: space.xxl }}>
           <Kicker>{t('Read next', 'Baca seterusnya')}</Kicker>
           <StoryCard s={next} />

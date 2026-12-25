@@ -44,14 +44,14 @@ function BrandMark() {
 }
 
 export default function TabLayout() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   return (
     <Tabs
       screenOptions={{
         tabBarActiveTintColor: colors.rose,
-        tabBarInactiveTintColor: '#8C8276',
+        tabBarInactiveTintColor: '#8A8482',
         tabBarStyle: { backgroundColor: colors.bg, borderTopColor: colors.line, borderTopWidth: 1 },
-        tabBarLabelStyle: { fontFamily: fonts.sansSemi, fontSize: 10.5, letterSpacing: 0 },
+        tabBarLabelStyle: { fontFamily: fonts.sansSemi, fontSize: 10, letterSpacing: -0.2 },
         tabBarItemStyle: { paddingHorizontal: 0 },
         headerBackground: () => <Gradient kind="header" horizontal style={{ flex: 1 }} />,
         headerStyle: { backgroundColor: colors.rose },
@@ -74,7 +74,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="shorts"
         options={{
-          title: t('Shorts', 'Klip'),
+          title: t('Reels', 'Lensa'),
           tabBarIcon: icon({ ios: 'play.rectangle', android: 'smart_display', web: 'smart_display' }),
           // TikTok-style: no header, the video runs edge to edge over a dark tab bar.
           headerShown: false,
@@ -86,11 +86,13 @@ export default function TabLayout() {
       />
       <Tabs.Screen
         name="podcast"
-        options={{ title: t('Podcast', 'Podcast'), tabBarIcon: icon({ ios: 'mic', android: 'mic', web: 'mic' }) }}
+        options={{ title: t('Podcast', 'Siniar'), tabBarIcon: icon({ ios: 'mic', android: 'mic', web: 'mic' }) }}
       />
       <Tabs.Screen
         name="shop"
-        options={{ title: t('Shop', 'Kedai'), tabBarIcon: icon({ ios: 'bag', android: 'shopping_bag', web: 'shopping_bag' }) }}
+        options={{ title: t('Collection', 'Koleksi'),
+          // "Collection" is the longest label; a touch smaller so it fits seven tabs on a 360 px phone.
+          tabBarLabelStyle: { fontFamily: fonts.sansSemi, fontSize: lang === 'en' ? 9 : 10, letterSpacing: -0.2 }, tabBarIcon: icon({ ios: 'bag', android: 'shopping_bag', web: 'shopping_bag' }) }}
       />
       <Tabs.Screen
         name="submit"

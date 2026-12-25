@@ -1,7 +1,7 @@
 import type { Product } from './types';
 
 // ✏️  The five SIRAT merch items: names and descriptions in both languages, and prices.
-//     Same names, words and prices as the website's Shop. Keyed by the product id in the database.
+//     Same names, words and prices as the website's Koleksi (showcase/src/data/content.ts). Keyed by the product id in the database.
 //     Order here is the order in the Shop and the rotating showcase.
 export type MerchInfo = {
   id: string;
@@ -13,46 +13,46 @@ export type MerchInfo = {
 export const MERCH: MerchInfo[] = [
   {
     id: '22222222-0000-0000-0000-000000000005',
-    name: ['SIRAT Jacket', 'Jaket SIRAT'],
+    name: ["The SIRAT Embroidered Zip Jacket", "Jaket Zip SIRAT"],
     description: [
-      'Maroon zip jacket with the INKSPIRE emblem on the chest and the SIRAT moth on the back.',
-      'Jaket zip maroon dengan lambang INKSPIRE di dada dan rama-rama SIRAT di belakang.',
+      "A relaxed-fit deep burgundy zip jacket finished with intricate antique-gold moth embroidery on the chest, understated enough for everyday wear, unmistakable after dark.",
+      "Jaket potongan santai rona maroon pekat dengan sulaman halus lambang rama-rama SIRAT di dada, selesa dipakai sepanjang hari, penuh karakter apabila melangkah di malam hari.",
     ],
     price_cents: 8990,
   },
   {
     id: '22222222-0000-0000-0000-000000000006',
-    name: ['SIRAT Hand Mirror', 'Cermin Tangan SIRAT'],
+    name: ["The SIRAT Keepsake Hand Mirror", "Cermin Tangan SIRAT"],
     description: [
-      'Antique brass hand mirror with the SIRAT moth on the frame.',
-      'Cermin tangan tembaga antik dengan rama-rama SIRAT pada bingkainya.',
+      "A vintage-inspired pocket hand mirror echoing old-world superstitions surrounding reflections after dusk, a tactile collector’s piece blending folklore with everyday ritual.",
+      "Cermin tangan berbingkai klasik yang mengimbau kepercayaan lama tentang pantang larang cermin di waktu malam, objek koleksi penuh simbolik buat peminat seni dan warisan.",
     ],
     price_cents: 2990,
   },
   {
     id: '22222222-0000-0000-0000-000000000002',
-    name: ['SIRAT Diary', 'Diari SIRAT'],
+    name: ["The SIRAT Journal", "Diari SIRAT"],
     description: [
-      'A diary to record the taboos and folklore passed down in your family.',
-      'Diari untuk mencatat pantang larang dan cerita rakyat yang diwarisi dalam keluarga anda.',
+      "A clothbound hardcover journal stamped with our antique gold moth emblem, crafted to hold the quiet confessions, midnight thoughts, and unspoken superstitions you only dare trust to paper.",
+      "Catatan peribadi berkulit keras dengan kemasan kerajang emas rama-rama. Dicipta untuk menyimpan rahsia, mimpi, dan pantang larang yang hanya berani anda luahkan di atas kertas.",
     ],
     price_cents: 3990,
   },
   {
     id: '22222222-0000-0000-0000-000000000001',
-    name: ['SIRAT Aromatherapy Candle', 'Lilin Aromaterapi SIRAT'],
+    name: ["The SIRAT Scented Candle", "Lilin Aromaterapi SIRAT"],
     description: [
-      'Aromatherapy candle in deep red glass with a gold lid.',
-      'Lilin aromaterapi dalam gelas merah pekat berpenutup emas.',
+      "A warm, grounding blend of sandalwood, subtle incense, and midnight spice designed to evoke the quiet stillness of an ancestral home as you read by candlelight.",
+      "Aroma hangat kayu cendana, kemenyan halus, dan rempah malam yang membangkitkan suasana rumah lama, menemani saat anda menyelak setiap halaman SIRAT dalam cahaya temaram.",
     ],
     price_cents: 1490,
   },
   {
     id: '22222222-0000-0000-0000-000000000003',
-    name: ['INKSPIRE Pen', 'INKSPIRE Pen'],
+    name: ["The INKSPIRE Signature Pen", "Pena Dakwat INKSPIRE"],
     description: [
-      'Maroon and gold INKSPIRE pen in a coffin-shaped case.',
-      'Pen INKSPIRE maroon dan emas, dalam kotak berbentuk keranda.',
+      "A weighted matte-burgundy metal pen with a fine-flowing nib, honoring the craft of storytelling and editorial inquiry behind every INKSPIRE publication.",
+      "Pena logam maroon dengan mata dakwat halus yang meluncur lancar, simbol seni penulisan dan penceritaan di sebalik setiap naskhah terbitan INKSPIRE.",
     ],
     price_cents: 5990,
   },

@@ -1,3 +1,4 @@
+import { Editions } from '@/components/showcase';
 import { Text, useWindowDimensions, View } from 'react-native';
 import { PageHead } from '@/components/editorial';
 import { Merch3D } from '@/components/Merch3D';
@@ -35,14 +36,15 @@ export default function Shop() {
   return (
     <Screen>
       <PageHead
-        kicker={t('SIRAT merch', 'Barangan SIRAT')}
-        title={t('Five pieces from SIRAT 01', 'Lima barangan SIRAT 01')}
-        intro={t(
-          'A jacket, a hand mirror, a diary, a candle and a pen, designed alongside the issue.',
-          'Jaket, cermin tangan, diari, lilin dan pen, direka bersama isu ini.',
-        )}
+        kicker={t('Collection', 'Koleksi')}
+        title={t('The SIRAT Collection', 'Koleksi Eksklusif SIRAT')}
       />
       <ErrorText text={error} />
+      <Editions />
+      <Text style={{ fontFamily: fonts.display, fontSize: 26, color: colors.ink, marginTop: space.xxl, marginBottom: space.xs }}>{t('SIRAT Companion Collectibles', 'Koleksi Pendamping SIRAT')}</Text>
+      <Text style={{ fontFamily: fonts.sans, fontSize: 15, lineHeight: 23, color: colors.muted, marginBottom: space.lg }}>
+        {t('Objects drawn from the stories in the magazine: a jacket, a hand mirror, a journal, a candle and a pen.', 'Objek pilihan yang lahir daripada kisah-kisah dalam majalah ini: jaket, cermin tangan, diari, lilin dan pena.')}
+      </Text>
       {merch.length > 0 && <MerchShowcase items={merch} width={inner} />}
       <Text style={{ fontFamily: fonts.sansSemi, fontSize: 11, letterSpacing: 1.6, color: colors.rose, textTransform: 'uppercase', marginTop: space.xl, marginBottom: space.sm }}>
         {t('3D studio · drag to spin', 'Studio 3D · seret untuk pusing')}

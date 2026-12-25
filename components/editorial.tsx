@@ -88,7 +88,7 @@ export function PodcastCover({ ep, size = 160 }: { ep: Episode; size?: number })
         style={{
           flex: 1,
           borderWidth: 1,
-          borderColor: 'rgba(198,161,91,0.45)',
+          borderColor: 'rgba(239,68,68,0.45)',
           borderRadius: 12 * s,
           alignItems: 'center',
           justifyContent: 'center',
@@ -145,7 +145,7 @@ export function PodcastPlayer({ ep, player }: { ep: Episode; player?: VideoPlaye
     );
 
   return (
-    <View style={{ backgroundColor: colors.plumDeep, padding: space.lg, borderWidth: 1, borderColor: 'rgba(198,161,91,0.35)' }}>
+    <View style={{ backgroundColor: colors.plumDeep, padding: space.lg, borderWidth: 1, borderColor: 'rgba(239,68,68,0.35)' }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: space.lg }}>
         <Pressable
           accessibilityLabel={t('Play episode', 'Main episod')}
