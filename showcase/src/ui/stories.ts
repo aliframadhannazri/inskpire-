@@ -71,7 +71,7 @@ export const initStories = (player: Player, scroll: Scroll): void => {
   const list = $('.contents');
   list.innerHTML = STORIES.map(
     (s) => `<li class="entry" data-id="${s.id}" data-house="${s.house}">
-      <h3>${bi(s.title)}</h3><q lang="ms">${s.saying}</q><span class="entry-by">${s.writer}</span>
+      <h3>${bi(s.title)}</h3><q>${bi(s.saying)}</q><span class="entry-by">${s.writer}</span>
       <span class="entry-do"><button type="button" data-do="watch">${bi({ ms: 'Tonton', en: 'Watch' })}</button><button type="button" data-do="read"></button></span>
     </li>`,
   ).join('');
@@ -79,14 +79,20 @@ export const initStories = (player: Player, scroll: Scroll): void => {
   watch('unlocked', (unlocked) =>
     $$('[data-do="read"]', list).forEach((b) => (b.innerHTML = unlocked ? bi({ ms: 'Baca kisah penuh', en: 'Read in full' }) : bi({ ms: 'Buka untuk baca', en: 'Unlock to read' }))),
   );
-  list.addEventListener('click', (e) => {
+  const feature = $('.feature');
+  watch('unlocked', (unlocked) => {
+    $('[data-do="read"]', feature).innerHTML = `<span>${bi(unlocked ? { ms: 'Baca kisah penuh', en: 'Read the full story' } : { ms: 'Buka Edisi Penuh', en: 'Read Full Issue' })}</span>`;
+  });
+  const act = (e: Event): void => {
     const button = (e.target as Element).closest<HTMLElement>('[data-do]');
-    const id = button?.closest<HTMLElement>('.entry')?.dataset.id;
+    const id = button?.closest<HTMLElement>('[data-id]')?.dataset.id;
     if (!button || !id) return;
     if (button.dataset.do === 'watch') player.open(id);
     else if (get('unlocked')) read(id);
     else scroll.to($('#unlock'));
-  });
+  };
+  list.addEventListener('click', act);
+  feature.addEventListener('click', act);
 
   const filters = $('.filters');
   const options: [House | 'all', { ms: string; en: string }][] = [

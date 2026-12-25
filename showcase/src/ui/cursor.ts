@@ -1,67 +1,127 @@
 import { Spring } from '../three/math';
-import { watch } from '../state/store';
-import type { Bilingual } from '../types';
-import { finePointer, reducedMotion } from './dom';
-import { t } from './i18n';
+import { $, finePointer, reducedMotion } from './dom';
 
-const LABELS: Record<string, Bilingual> = {
-  book: { ms: 'Selak', en: 'Turn' },
-  turn: { ms: 'Pusing', en: 'Spin' },
-  drag: { ms: 'Seret', en: 'Drag' },
+interface Dot {
+  x: number;
+  y: number;
+  at: number;
+  /** Opening dot of a stroke: nothing joins it to the one before. */
+  lift: boolean;
+  ink: string;
+}
+
+const GOLD = '197 160 89';
+const OXBLOOD = '94 11 21';
+/** Gold everywhere except on gold itself and on pale paper, where it would vanish. */
+const inkFor = (el: Element): string => {
+  if (el.closest('.btn-gold, .btn-parchment, .flip')) return OXBLOOD;
+  if (el.closest('.btn-oxblood')) return GOLD;
+  return el.closest('[data-tone="light"]') ? OXBLOOD : GOLD;
 };
 
-/** A bead that tracks the pointer exactly and a ring that chases it on a spring, stretching with speed. */
+const LIFE = 1000;
+/** Where the pen writes: anything that can be pressed, turned or dragged. */
+const PAPER = 'a, button, label, select, [data-ink]';
+const NIB = Math.PI / 4;
+const REST = 0.92;
+
+/**
+ * A fountain pen in place of the arrow. The point of the nib is the exact
+ * pointer position; the barrel swings behind it, and gold ink dries off the
+ * page about a second after it is laid down.
+ */
 export class Cursor {
-  private readonly root = document.querySelector<HTMLElement>('.cursor')!;
-  private readonly ring = this.root.querySelector('i')!;
-  private readonly bead = this.root.querySelector('b')!;
-  private readonly label = document.createElement('span');
-  private readonly x = new Spring(0, 210, 20);
-  private readonly y = new Spring(0, 210, 20);
-  private kind = '';
-  private active = false;
+  private readonly pen = document.querySelector<SVGSVGElement>('.pen')!;
+  private readonly sheet = $<HTMLCanvasElement>('.ink');
+  private readonly ctx = this.sheet.getContext('2d');
+  private readonly tilt = new Spring(REST, 120, 13);
+  private readonly dots: Dot[] = [];
+  private x = 0;
+  private y = 0;
   private press = 1;
+  private down = false;
+  private writing = false;
+  private active = false;
+  private clean = true;
 
   constructor() {
-    this.label.className = 'cursor-label';
-    this.root.append(this.label);
     if (!finePointer.matches || reducedMotion) return;
-    addEventListener('pointermove', (e) => {
-      if (e.pointerType !== 'mouse') return;
-      if (!this.active) {
-        this.active = true;
-        this.x.value = e.clientX;
-        this.y.value = e.clientY;
-        document.documentElement.classList.add('has-cursor');
-      }
-      this.x.target = e.clientX;
-      this.y.target = e.clientY;
-      const el = e.target as Element;
-      const control = el.closest?.('a, button, label, select');
-      const kind = el.closest?.<HTMLElement>('[data-cursor]')?.dataset.cursor ?? '';
-      this.kind = control && kind !== 'drag' ? '' : kind;
-      this.root.dataset.state = this.kind ? 'label' : control ? 'link' : '';
-      if (this.kind) this.label.textContent = t(LABELS[this.kind]);
-    }, { passive: true });
-    addEventListener('pointerdown', () => this.root.classList.add('down'));
-    addEventListener('pointerup', () => this.root.classList.remove('down'));
-    document.addEventListener('pointerleave', () => (this.root.style.opacity = '0'));
-    document.addEventListener('pointerenter', () => (this.root.style.opacity = '1'));
-    watch('lang', () => {
-      if (this.kind) this.label.textContent = t(LABELS[this.kind]);
-    });
+    this.resize();
+    addEventListener('resize', () => this.resize());
+    addEventListener('pointermove', (e) => this.move(e), { passive: true });
+    addEventListener('pointerdown', () => (this.down = true));
+    addEventListener('pointerup', () => (this.down = false));
+    addEventListener('pointercancel', () => (this.down = false));
+    document.documentElement.addEventListener('pointerleave', () => this.show(false));
+    document.documentElement.addEventListener('pointerenter', () => this.show(true));
+  }
+
+  private show(on: boolean): void {
+    this.pen.style.opacity = on ? '1' : '0';
+    this.writing = false;
+  }
+
+  private resize(): void {
+    const dpr = Math.min(devicePixelRatio, 2);
+    this.sheet.width = innerWidth * dpr;
+    this.sheet.height = innerHeight * dpr;
+    this.ctx?.scale(dpr, dpr);
+  }
+
+  private move(e: PointerEvent): void {
+    if (e.pointerType !== 'mouse') return;
+    if (!this.active) {
+      this.active = true;
+      document.documentElement.classList.add('has-cursor');
+    }
+    const el = e.target as Element;
+    const inDialog = Boolean(el.closest?.('dialog'));
+    this.pen.style.visibility = inDialog ? 'hidden' : 'visible';
+    const over = !inDialog && Boolean(el.closest?.(PAPER));
+    if (over) {
+      this.dots.push({ x: e.clientX, y: e.clientY, at: performance.now(), lift: !this.writing, ink: inkFor(el) });
+    }
+    this.writing = over;
+    this.tilt.target = REST + Math.max(-0.5, Math.min(0.5, (e.clientX - this.x) * 0.014 - (e.clientY - this.y) * 0.01));
+    this.x = e.clientX;
+    this.y = e.clientY;
   }
 
   frame(dt: number): void {
     if (!this.active) return;
-    const x = this.x.step(dt);
-    const y = this.y.step(dt);
-    const speed = Math.hypot(this.x.velocity, this.y.velocity);
-    const stretch = Math.min(speed / 5200, 0.32);
-    this.press += ((this.root.classList.contains('down') ? 0.84 : 1) - this.press) * Math.min(1, dt * 18);
-    const angle = Math.atan2(this.y.velocity, this.x.velocity);
-    this.ring.style.transform = `translate(${x}px, ${y}px) rotate(${angle}rad) scale(${this.press * (1 + stretch)}, ${this.press * (1 - stretch)})`;
-    this.label.style.transform = `translate(${x}px, ${y}px)`;
-    this.bead.style.transform = `translate(${this.x.target}px, ${this.y.target}px)`;
+    this.press += ((this.down ? 0.9 : 1) - this.press) * Math.min(1, dt * 18);
+    const angle = this.tilt.step(dt);
+    this.tilt.target += (REST - this.tilt.target) * Math.min(1, dt * 9);
+    this.pen.style.transform = `translate(${this.x}px, ${this.y - 9}px) rotate(${angle.toFixed(4)}rad) scale(${this.press.toFixed(3)})`;
+    this.draw();
+  }
+
+  private draw(): void {
+    const { ctx, dots } = this;
+    if (!ctx || (this.clean && !dots.length)) return;
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    const now = performance.now();
+    while (dots.length && now - dots[0].at > LIFE) dots.shift();
+    this.clean = !dots.length;
+    ctx.lineCap = 'round';
+    for (let i = 1; i < dots.length; i++) {
+      const a = dots[i - 1];
+      const b = dots[i];
+      if (b.lift) continue;
+      const left = Math.max(0, 1 - (now - b.at) / LIFE);
+      const dx = b.x - a.x;
+      const dy = b.y - a.y;
+      // A broad nib held at 45 degrees: thin one way, full the other, thinner when hurried.
+      const broad = Math.abs(Math.sin(Math.atan2(dy, dx) + NIB));
+      const hurry = 1 / (1 + Math.hypot(dx, dy) / 46);
+      const joined = i > 1 && !a.lift;
+      const from = joined ? { x: (dots[i - 2].x + a.x) / 2, y: (dots[i - 2].y + a.y) / 2 } : a;
+      ctx.beginPath();
+      ctx.moveTo(from.x, from.y);
+      ctx.quadraticCurveTo(a.x, a.y, (a.x + b.x) / 2, (a.y + b.y) / 2);
+      ctx.lineWidth = (1.1 + 4 * broad * hurry) * (0.45 + 0.55 * left);
+      ctx.strokeStyle = `rgb(${b.ink} / ${(left * 0.92).toFixed(3)})`;
+      ctx.stroke();
+    }
   }
 }

@@ -107,149 +107,69 @@ export const SPREADS: { pages: [number, number]; story: string }[] = [
   { pages: [56, 57], story: 'i-gerhana' },
 ];
 
-export interface Hotspot {
-  /** Position in the model's own units, and which side it is read from. */
-  at: [number, number, number];
-  side: 'front' | 'back';
-  title: Bilingual;
-  text: Bilingual;
-}
-
 export interface Merch {
   id: MerchId;
   name: Bilingual;
   text: Bilingual;
-  /** Ringgit. Null while the price is still being decided. */
-  price: string | null;
+  price: string;
   image: string;
-  hotspots?: Hotspot[];
 }
 
 export const MERCH: Merch[] = [
   {
-    id: 'pin',
-    name: { ms: 'Pin Rama-rama SIRAT', en: 'SIRAT Moth Pin' },
-    text: {
-      ms: 'Rama-rama malam dalam enamel gelap, disempadani logam emas.',
-      en: 'A night moth in dark enamel, held in by lines of gold.',
-    },
-    price: null,
-    image: 'img/pin.webp',
-    hotspots: [
-      {
-        at: [-0.75, 0.3, 0.07],
-        side: 'front',
-        title: { ms: 'Sayap enamel', en: 'Enamel wings' },
-        text: { ms: 'Gelap dan krim, dipisahkan garisan logam timbul.', en: 'Dark and cream, kept apart by raised metal lines.' },
-      },
-      {
-        at: [0.39, -0.21, 0.07],
-        side: 'front',
-        title: { ms: 'Bulan sabit', en: 'Crescent moon' },
-        text: { ms: 'Satu pada setiap sayap bawah.', en: 'One on each lower wing.' },
-      },
-      {
-        at: [0.31, 0.58, 0.07],
-        side: 'front',
-        title: { ms: 'Sesungut', en: 'Antennae' },
-        text: { ms: 'Berukir seperti sepasang daun.', en: 'Engraved like a pair of leaves.' },
-      },
-    ],
-  },
-  {
-    id: 'jacket',
-    name: { ms: 'Jaket SIRAT', en: 'SIRAT Jacket' },
-    text: {
-      ms: 'Jaket zip maroon. Lambang INKSPIRE di dada, rama-rama SIRAT di belakang.',
-      en: 'A maroon zip jacket. The INKSPIRE emblem on the chest, the SIRAT moth across the back.',
-    },
-    price: 'RM89.90',
-    image: 'img/jacket.webp',
-    hotspots: [
-      {
-        at: [0.42, 0.5, 0.34],
-        side: 'front',
-        title: { ms: 'Lambang di dada', en: 'Chest emblem' },
-        text: { ms: 'Logo INKSPIRE dalam benang emas.', en: 'The INKSPIRE mark in gold thread.' },
-      },
-      {
-        at: [-0.02, 0.72, 0.36],
-        side: 'front',
-        title: { ms: 'Zip penuh', en: 'Full zip' },
-        text: { ms: 'Gigi logam dari hem ke kolar.', en: 'Metal teeth from hem to collar.' },
-      },
-      {
-        at: [0.34, 0.14, -0.36],
-        side: 'back',
-        title: { ms: 'Rama-rama SIRAT', en: 'The SIRAT moth' },
-        text: { ms: 'Rama-rama yang sama dicop pada kulit majalah ini.', en: 'The same moth stamped on the magazine above.' },
-      },
-    ],
-  },
-  {
-    id: 'mirror',
-    name: { ms: 'Cermin Tangan SIRAT', en: 'SIRAT Hand Mirror' },
-    text: {
-      ms: 'Tembaga antik dengan bingkai mawar dan daun. Elok disimpan jauh dari hujung katil.',
-      en: 'Antique brass in a frame of roses and leaves. Best kept away from the foot of the bed.',
-    },
-    price: 'RM29.90',
-    image: 'img/mirror.webp',
-    hotspots: [
-      {
-        at: [0.05, 1.25, 0.09],
-        side: 'front',
-        title: { ms: 'Rama-rama di puncak', en: 'Moth at the crown' },
-        text: { ms: 'Hinggap di atas kaca.', en: 'Resting at the top of the glass.' },
-      },
-      {
-        at: [-0.59, 0.86, 0.07],
-        side: 'front',
-        title: { ms: 'Bingkai mawar', en: 'Rose frame' },
-        text: { ms: 'Empat kuntum di antara daun yang melilit.', en: 'Four blooms between winding leaves.' },
-      },
-      {
-        at: [0, -0.43, 0.09],
-        side: 'front',
-        title: { ms: 'Batu pada tangkai', en: 'Stone in the handle' },
-        text: { ms: 'Pucat, dengan kilau ungu yang halus.', en: 'Pale, with a faint violet sheen.' },
-      },
-    ],
-  },
-  {
     id: 'diary',
-    name: { ms: 'Diari SIRAT', en: 'SIRAT Diary' },
+    name: { ms: 'Diari SIRAT', en: 'The SIRAT Journal' },
     text: {
-      ms: 'Untuk mencatat pantang larang keluarga anda sebelum tiada siapa lagi yang ingat.',
-      en: 'For writing down your family’s taboos before nobody remembers them.',
+      ms: 'Catatan peribadi berkulit keras dengan kemasan kerajang emas rama-rama. Dicipta untuk menyimpan rahsia, mimpi, dan pantang larang yang hanya berani anda luahkan di atas kertas.',
+      en: 'A clothbound hardcover journal stamped with our antique gold moth emblem—crafted to hold the quiet confessions, midnight thoughts, and unspoken superstitions you only dare trust to paper.',
     },
     price: 'RM39.90',
     image: 'img/journal.webp',
   },
   {
     id: 'candle',
-    name: { ms: 'Lilin Aromaterapi SIRAT', en: 'SIRAT Aromatherapy Candle' },
+    name: { ms: 'Lilin Aromaterapi SIRAT', en: 'The SIRAT Scented Candle' },
     text: {
-      ms: 'Amber dalam gelas merah pekat, berpenutup emas.',
-      en: 'Amber in deep red glass, with a gold lid.',
+      ms: 'Aroma hangat kayu cendana, kemenyan halus, dan rempah malam yang membangkitkan suasana rumah lama—menemani saat anda menyelak setiap halaman SIRAT dalam cahaya temaram.',
+      en: 'A warm, grounding blend of sandalwood, subtle incense, and midnight spice designed to evoke the quiet stillness of an ancestral home as you read by candlelight.',
     },
     price: 'RM14.90',
     image: 'img/candle.webp',
   },
   {
     id: 'pen',
-    name: { ms: 'INKSPIRE Pen', en: 'INKSPIRE Pen' },
+    name: { ms: 'Pena Dakwat INKSPIRE', en: 'The INKSPIRE Signature Pen' },
     text: {
-      ms: 'Pen maroon dan emas, dalam kotak berbentuk keranda.',
-      en: 'A maroon and gold pen, in a coffin-shaped case.',
+      ms: 'Pena logam hitam kusam dengan mata dakwat halus yang meluncur lancar—simbol seni penulisan dan penceritaan di sebalik setiap naskhah terbitan INKSPIRE.',
+      en: 'A weighted matte-obsidian metal pen with a fine-flowing nib, honoring the craft of storytelling and editorial inquiry behind every INKSPIRE publication.',
     },
     price: 'RM59.90',
     image: 'img/pen.webp',
   },
+  {
+    id: 'jacket',
+    name: { ms: 'Jaket Zip SIRAT', en: 'The SIRAT Embroidered Zip Jacket' },
+    text: {
+      ms: 'Jaket potongan santai rona hitam pekat dengan sulaman halus lambang rama-rama SIRAT di dada—selesa dipakai sepanjang hari, penuh karakter apabila melangkah di malam hari.',
+      en: 'A relaxed-fit matte black zip jacket finished with intricate antique-gold moth embroidery on the chest—understated enough for everyday wear, unmistakable after dark.',
+    },
+    price: 'RM89.90',
+    image: 'img/jacket.webp',
+  },
+  {
+    id: 'mirror',
+    name: { ms: 'Cermin Tangan SIRAT', en: 'The SIRAT Keepsake Hand Mirror' },
+    text: {
+      ms: 'Cermin tangan berbingkai klasik yang mengimbau kepercayaan lama tentang pantang larang cermin di waktu malam—objek koleksi penuh simbolik buat peminat seni dan warisan.',
+      en: 'A vintage-inspired pocket hand mirror echoing old-world superstitions surrounding reflections after dusk—a tactile collector’s piece blending folklore with everyday ritual.',
+    },
+    price: 'RM29.90',
+    image: 'img/mirror.webp',
+  },
 ];
 
-export const merchById = (id: MerchId): Merch => {
-  const item = MERCH.find((m) => m.id === id);
-  if (!item) throw new Error(`Unknown item: ${id}`);
-  return item;
+/** The printed magazine, at the prices on its own back cover. */
+export const PRINT = {
+  name: { ms: 'SIRAT Isu 01, edisi bercetak + pin percuma', en: 'SIRAT Issue 01 in print + free pin' },
+  price: 'RM19.90',
 };

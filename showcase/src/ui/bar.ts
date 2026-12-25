@@ -21,11 +21,11 @@ export const initBar = (scroll: Scroll): ((y: number) => void) => {
       button.focus();
     }
   });
-  matchMedia('(min-width: 1081px)').addEventListener('change', () => toggle(false));
+  matchMedia('(min-width: 1241px)').addEventListener('change', () => toggle(false));
 
   // Colour follows whatever sheet is under the bar.
   const sheets = $$('[data-tone]').filter((el) => el !== bar);
-  const targets = links.map((a) => [a, $(a.getAttribute('href') ?? '')] as const);
+  const targets = links.filter((a) => !a.classList.contains('btn')).map((a) => [a, $(a.getAttribute('href') ?? '')] as const);
   let last = 0;
   let checked = -1000;
   return (y) => {

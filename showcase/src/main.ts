@@ -18,7 +18,7 @@ const player = new Player();
 const checkout = new Checkout(scroll);
 const hero = initHero();
 const syncHouses = initHouses(scroll, player);
-const merch = initMerch(checkout);
+initMerch(checkout);
 initStories(player, scroll);
 const syncBar = initBar(scroll);
 const cursor = new Cursor();
@@ -62,16 +62,13 @@ const startStage = async (): Promise<void> => {
     const next = new Stage({
       canvas: $<HTMLCanvasElement>('#world'),
       hero: $('#top'),
-      threshold: $('#threshold'),
+      heroText: $('.hero-tag'),
+      feature: $('#feature'),
       chambers: [$('#malay'), $('#chinese'), $('#indian')],
-      merch: $('#merch'),
       bookPad: $('.book-pad'),
-      tablePad: $('.table-pad'),
-      onHotspots: merch.place,
     });
     await next.load();
     hero.attach(next);
-    merch.attach(next);
     stage = next;
     root.classList.add('gl-ready');
     void document.fonts.ready.then(() => next.measure());

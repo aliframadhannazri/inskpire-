@@ -18,7 +18,7 @@ export const initHouses = (scroll: Scroll, player: Player): (() => void) => {
       .map(({ story, line }) => {
         const s = storyById(story);
         return `<article class="beat">
-          <p class="beat-saying" lang="ms">${s.saying}</p>
+          <p class="beat-saying">${bi(s.saying)}</p>
           <p class="beat-line">${bi(line)}</p>
           <p class="beat-foot"><button type="button" class="link" data-play="${story}">${bi({ ms: 'Tonton kisah', en: 'Watch tale' })}</button><span>${bi({ ms: `Kisah oleh ${s.writer}`, en: `Story by ${s.writer}` })}</span></p>
         </article>`;

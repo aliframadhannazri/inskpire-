@@ -27,7 +27,7 @@ export const initLanguage = (): void => {
     root.lang = root.dataset.lang = lang;
     buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setLang === lang)));
     document.title = lang === 'ms' ? 'SIRAT Isu 01 | INKSPIRE' : 'SIRAT Issue 01 | INKSPIRE';
-    document.querySelector('.masthead')?.setAttribute('aria-label', lang === 'ms' ? 'Benar atau bisikan?' : 'Real or ritual?');
+    document.querySelector('.masthead')?.setAttribute('aria-label', lang === 'ms' ? 'Hakikat atau firasat?' : 'Truth or intuition?');
     relabel();
   });
 };

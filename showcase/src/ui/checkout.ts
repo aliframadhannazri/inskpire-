@@ -41,12 +41,12 @@ export class Checkout {
     const button = $('#buy-issue');
     button.addEventListener('click', () => {
       if (get('unlocked')) scroll.to($('#stories'));
-      else this.open({ kind: 'issue', name: { ms: 'SIRAT Isu 01, isu penuh', en: 'SIRAT Issue 01, full issue' }, price: 'RM13.90' });
+      else this.open({ kind: 'issue', name: { ms: 'SIRAT Isu 01, edisi penuh', en: 'SIRAT Issue 01, full issue' }, price: 'RM13.90' });
     });
     watch('unlocked', (unlocked) => {
       $('span', button).innerHTML = unlocked
-        ? bi({ ms: 'Isu ini sudah dibuka. Pilih kisah', en: 'This issue is open. Choose a story' })
-        : bi({ ms: 'Buka isu penuh', en: 'Unlock the full issue' });
+        ? bi({ ms: 'Edisi penuh sudah dibuka. Pilih kisah', en: 'Your issue is unlocked. Pick a story' })
+        : bi({ ms: 'Buka Edisi Penuh • RM13.90', en: 'Read Full Issue • RM13.90' });
     });
   }
 
@@ -66,11 +66,11 @@ export class Checkout {
     if (!this.order) return;
     const issue = this.order.kind === 'issue';
     const done = $('[data-step-name="done"]', this.dialog);
-    $('h2', done).innerHTML = issue ? bi({ ms: 'Isu 01 sudah dibuka', en: 'Issue 01 is unlocked' }) : bi({ ms: 'Tempahan demo selesai', en: 'Demo order complete' });
+    $('h2', done).innerHTML = issue ? bi({ ms: 'Edisi penuh kini terbuka', en: 'Issue 01 is unlocked' }) : bi({ ms: 'Tempahan demo selesai', en: 'Demo order complete' });
     $('p', done).innerHTML = issue
       ? bi({ ms: 'Kesemua 25 kisah kini boleh dibaca pada peranti ini.', en: 'All 25 stories can now be read on this device.' })
-      : bi({ ms: 'Tiada bayaran diambil dan tiada barang akan dihantar.', en: 'No payment was taken and nothing will be shipped.' });
-    $('[data-done] span', done).innerHTML = issue ? bi({ ms: 'Pilih kisah', en: 'Choose a story' }) : bi({ ms: 'Selesai', en: 'Done' });
+      : bi({ ms: 'Tiada caj dikenakan dan tiada barang akan dihantar.', en: 'You were not charged and nothing will be shipped.' });
+    $('[data-done] span', done).innerHTML = issue ? bi({ ms: 'Pilih kisah', en: 'Pick a story' }) : bi({ ms: 'Selesai', en: 'Done' });
     this.step('done');
     if (issue) set('unlocked', true);
   }

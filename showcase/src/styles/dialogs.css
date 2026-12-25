@@ -31,7 +31,7 @@ dialog[open] { animation: rise 460ms var(--out); }
 .pay { width: min(94vw, 460px); padding: 28px; }
 .pay-demo { padding-right: 56px; color: var(--gold); font-size: 0.95rem; line-height: 1.45; min-height: 48px; }
 .pay h2 { font-size: 1.9rem; margin-top: 20px; }
-.pay-price { font: 400 2.6rem / 1.1 var(--serif); margin: 6px 0 20px; }
+.pay-price { font: 500 2.6rem / 1.1 var(--serif); margin: 6px 0 20px; }
 .pay form { display: grid; gap: 18px; }
 .pay legend { font-weight: 600; margin-bottom: 4px; padding: 0; }
 .pay fieldset label { display: flex; align-items: center; gap: 12px; min-height: 48px; border-bottom: 1px solid rgb(232 222 200 / 0.2); }
