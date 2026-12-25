@@ -97,7 +97,7 @@ function HouseCard({ house, width }: { house: House; width: number }) {
   const beat = house.beats[at];
   return (
     <View style={{ width, backgroundColor: house.color, borderRadius: 16, overflow: 'hidden', borderWidth: 1, borderColor: 'rgba(245,242,235,0.14)' }}>
-      <Image source={beat.art} accessibilityIgnoresInvertColors style={{ width: width - 2, height: (width - 2) / 1.5, opacity: 0.85 }} />
+      <Image source={beat.art} accessibilityIgnoresInvertColors style={{ width: width - 2, height: (width - 2) / 1.5 }} />
       <View style={{ padding: space.xl, gap: space.sm, flex: 1 }}>
         <Kicker color={PAPER_FAINT} style={{ marginBottom: 0 }}>
           {pick(t, house.name)}

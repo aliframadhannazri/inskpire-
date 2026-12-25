@@ -1,7 +1,7 @@
 // ✏️  Words and pictures shared with the SIRAT showcase website (PR 18, showcase/src/data).
 //     Pairs are [English, BM]. Keep them in step with the website when either changes.
 
-/** Shadow-play art for each featured taboo (from the website's 3D houses). */
+/** Shadow-screen art for each featured taboo: the website's silhouettes on a lamp-lit screen (Alif's reference video). */
 const SHADOW: Record<string, any> = {
   'm-bersiul': require('../assets/showcase/shadow/m-bersiul.jpg'),
   'm-sapu-malam': require('../assets/showcase/shadow/m-sapu-malam.jpg'),
