@@ -140,8 +140,8 @@ export const MERCH: Merch[] = [
     id: 'pen',
     name: { ms: 'Pena Dakwat INKSPIRE', en: 'The INKSPIRE Signature Pen' },
     text: {
-      ms: 'Pena logam hitam kusam dengan mata dakwat halus yang meluncur lancar—simbol seni penulisan dan penceritaan di sebalik setiap naskhah terbitan INKSPIRE.',
-      en: 'A weighted matte-obsidian metal pen with a fine-flowing nib, honoring the craft of storytelling and editorial inquiry behind every INKSPIRE publication.',
+      ms: 'Pena logam maroon dengan mata dakwat halus yang meluncur lancar—simbol seni penulisan dan penceritaan di sebalik setiap naskhah terbitan INKSPIRE.',
+      en: 'A weighted maroon metal pen with a fine-flowing nib, honoring the craft of storytelling and editorial inquiry behind every INKSPIRE publication.',
     },
     price: 'RM59.90',
     image: 'img/pen.webp',
@@ -150,8 +150,8 @@ export const MERCH: Merch[] = [
     id: 'jacket',
     name: { ms: 'Jaket Zip SIRAT', en: 'The SIRAT Embroidered Zip Jacket' },
     text: {
-      ms: 'Jaket potongan santai rona hitam pekat dengan sulaman halus lambang rama-rama SIRAT di dada—selesa dipakai sepanjang hari, penuh karakter apabila melangkah di malam hari.',
-      en: 'A relaxed-fit matte black zip jacket finished with intricate antique-gold moth embroidery on the chest—understated enough for everyday wear, unmistakable after dark.',
+      ms: 'Jaket potongan santai rona maroon pekat dengan sulaman halus lambang rama-rama SIRAT di dada—selesa dipakai sepanjang hari, penuh karakter apabila melangkah di malam hari.',
+      en: 'A relaxed-fit deep maroon zip jacket finished with intricate antique-gold moth embroidery on the chest—understated enough for everyday wear, unmistakable after dark.',
     },
     price: 'RM89.90',
     image: 'img/jacket.webp',
@@ -168,7 +168,7 @@ export const MERCH: Merch[] = [
   },
 ];
 
-/** The printed magazine, at the prices on its own back cover. */
+/** The printed magazine, at one price across Malaysia. */
 export const PRINT = {
   name: { ms: 'SIRAT Isu 01, edisi bercetak + pin percuma', en: 'SIRAT Issue 01 in print + free pin' },
   price: 'RM19.90',
