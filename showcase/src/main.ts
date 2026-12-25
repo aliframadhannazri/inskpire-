@@ -1,3 +1,4 @@
+import type { Vitrine } from './three/shop/Vitrine';
 import type { Stage } from './three/Stage';
 import { initBar } from './ui/bar';
 import { Checkout } from './ui/checkout';
@@ -26,6 +27,7 @@ magnetise();
 relabel();
 
 let stage: Stage | null = null;
+let vitrine: Vitrine | null = null;
 
 // One loop drives everything, so scroll, camera and text always agree.
 let last = performance.now();
@@ -44,12 +46,15 @@ const loop = (now: number): void => {
   cursor.frame(dt);
   frameMagnets(dt);
   stage?.frame(now, y);
+  if (!paused) vitrine?.frame(dt);
 };
 requestAnimationFrame(loop);
 
+let paused = false;
 const dialogs = $$<HTMLDialogElement>('dialog');
 new MutationObserver(() => {
   const open = dialogs.some((d) => d.open);
+  paused = open;
   scroll.lock(open);
   if (stage) stage.paused = open;
 }).observe(document.body, { attributes: true, attributeFilter: ['open'], subtree: true });
@@ -82,3 +87,20 @@ const startStage = async (): Promise<void> => {
   }
 };
 void startStage();
+
+/** The shop's own 3D arrives when the reader is a screen or two away from it. */
+const startVitrine = (): void => {
+  const near = new IntersectionObserver((entries) => {
+    if (!entries.some((e) => e.isIntersecting)) return;
+    near.disconnect();
+    import('./three/shop/Vitrine')
+      .then(({ Vitrine }) => {
+        vitrine = new Vitrine($$('.turn'));
+        if (import.meta.env.DEV) Object.assign(window, { vitrine });
+      })
+      .catch((error) => console.warn('The collection stays as still pictures.', error));
+  }, { rootMargin: '150% 0px' });
+  near.observe($('#shop'));
+  near.observe($('#collection'));
+};
+startVitrine();

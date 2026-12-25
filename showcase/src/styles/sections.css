@@ -14,6 +14,7 @@
 
 /* The collection: every object stands on one gold shelf line. */
 .shelf { background: var(--obsidian); }
+.shelf-head p { margin-top: 18px; font-size: var(--t-lead); line-height: 1.6; max-width: 33em; }
 .shelf-row { margin-top: clamp(40px, 8vh, 96px); display: grid; grid-template-columns: repeat(12, 1fr); gap: 0 clamp(24px, 3.4vw, 56px); }
 .ware { grid-column: span 4; grid-row: span 4; display: grid; grid-template-rows: subgrid; }
 .ware:nth-child(n + 3) { margin-top: clamp(64px, 11vh, 128px); }
@@ -21,23 +22,34 @@
 .ware:nth-child(2) { grid-column: span 5; }
 .ware figure { margin: 0; height: clamp(240px, 27vw, 440px); display: grid; grid-template-rows: 100%; border-bottom: 1px solid var(--gold); }
 .ware:nth-child(-n + 2) figure { height: clamp(300px, 38vw, 620px); }
-.ware img { min-height: 0; height: 100%; width: 100%; object-fit: contain; object-position: 50% 100%; transform-origin: 50% 100%; transition: transform 900ms var(--out); }
-@media (hover: hover) { .ware:hover img { transform: scale(1.035); } }
 .ware h3 { font-size: clamp(1.45rem, 1.9vw, 1.95rem); margin-top: 26px; }
 .ware p { max-width: 34em; margin-top: 12px; line-height: 1.65; }
 .ware-buy { display: flex; align-items: center; gap: 28px; margin-top: 14px; min-height: 52px; }
 .ware-buy strong { font: 500 1.5rem/1 var(--serif); }
 .ware-buy .link { color: var(--gold); font-weight: 600; }
 
-.offer { position: relative; background: var(--oxblood); padding: clamp(64px, 11vh, 140px) var(--gutter); display: grid; grid-template-columns: 5fr 7fr; gap: 40px clamp(32px, 6vw, 104px); align-items: center; }
-.offer-pics { position: relative; justify-self: center; width: min(100%, 380px); margin-block: calc(clamp(64px, 11vh, 140px) * -1 - 36px) 0; }
-.offer-pics img:first-child { width: 100%; box-shadow: 0 34px 60px rgb(10 10 12 / 0.55); }
-.offer-pics img:last-child { position: absolute; width: 72%; right: -24%; bottom: -9%; rotate: -9deg; filter: drop-shadow(0 18px 18px rgb(10 10 12 / 0.6)); }
+.offer { position: relative; background: var(--oxblood); padding: clamp(72px, 12vh, 150px) var(--gutter); display: grid; grid-template-columns: 6fr 7fr; gap: 40px clamp(32px, 5vw, 88px); align-items: center; }
+.offer-pics .turn { height: clamp(420px, 76vh, 760px); }
 .offer h2 { font-size: var(--t-display); max-width: 11em; }
 .offer-text > p { font-size: var(--t-lead); line-height: 1.6; margin-top: 22px; max-width: 33em; }
-.offer dl { display: flex; flex-wrap: wrap; gap: 14px 48px; margin: 30px 0 34px; }
-.offer dt { font-size: 0.95rem; }
-.offer dd { margin: 4px 0 0; font: 500 2.2rem/1 var(--serif); }
+.offer dl { display: flex; flex-wrap: wrap; gap: 18px 56px; margin: 30px 0 34px; }
+.offer dt { font-size: 0.95rem; max-width: 19em; }
+.offer dl > div { display: flex; flex-direction: column; justify-content: space-between; }
+.offer dd { margin: 8px 0 0; font: 500 2.2rem/1 var(--serif); }
+.offer-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 34px; }
+.offer-acts .link { font-weight: 600; }
+.gift { display: grid; grid-template-columns: minmax(150px, 230px) 1fr; gap: 28px; align-items: center; margin-top: 44px; padding-top: 32px; border-top: 1px solid rgb(197 160 89 / 0.55); }
+.gift .turn { height: 150px; }
+.gift h3 { font-size: 1.45rem; }
+.gift p { margin-top: 8px; line-height: 1.6; max-width: 34em; }
+
+/* A piece you can turn: the photo holds the place until its 3D model is ready. */
+.turn { position: relative; margin: 0; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; }
+.turn:active { cursor: grabbing; }
+.turn img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; transition: opacity 500ms; }
+.turn canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 500ms; }
+.turn.is-3d canvas { opacity: 1; }
+.turn.is-3d img { opacity: 0; }
 .offer .btn { min-height: 56px; padding: 0 32px; }
 
 .shorts { background: var(--plum); padding-inline: 0; }
@@ -135,8 +147,10 @@
   .shelf-row .ware:nth-child(n + 2) { margin-top: 64px; }
   .ware figure, .ware:nth-child(-n + 2) figure { height: min(82vw, 400px); }
   .ware h3 { font-size: 1.6rem; margin-top: 20px; }
-  .offer { grid-template-columns: 1fr; padding-top: 0; }
-  .offer-pics { width: 58vw; margin-top: -28px; margin-left: -14vw; margin-bottom: 24px; }
+  .offer { grid-template-columns: 1fr; padding-top: 56px; }
+  .offer-pics .turn { height: min(118vw, 62vh); }
+  .gift { grid-template-columns: 1fr; gap: 18px; }
+  .gift .turn { height: 170px; }
   .shorts-head, .listen, .about, .whisper, .foot { grid-template-columns: 1fr; }
   .shorts-head p { justify-self: start; }
   .short { flex-basis: 62vw; }

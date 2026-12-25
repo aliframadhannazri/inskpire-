@@ -7,7 +7,7 @@ export const initMerch = (checkout: Checkout): void => {
   const shelf = $('.shelf-row');
   shelf.innerHTML = MERCH.map(
     (m) => `<li class="ware">
-      <figure><img src="${m.image}" alt="" loading="lazy"></figure>
+      <figure class="turn" data-model="${m.id}" data-ink tabindex="0" role="img" data-label-ms="${m.name.ms}, boleh dipusing" data-label-en="${m.name.en}, can be turned around"><img src="${m.image}" alt="" loading="lazy"></figure>
       <h3>${bi(m.name)}</h3><p>${bi(m.text)}</p>
       <div class="ware-buy"><strong>${m.price}</strong><button type="button" class="link" data-buy="${m.id}">${bi({ ms: 'Dapatkan Sekarang', en: 'Order Now' })}</button></div>
     </li>`,

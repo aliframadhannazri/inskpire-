@@ -70,7 +70,7 @@ html[data-lang='en'] .bar-lang i { transform: translateX(44px); }
 .ink { z-index: 99; width: 100vw; height: 100vh; max-width: none; }
 .pen { z-index: 100; overflow: visible; transform-origin: 0 50%; stroke-linejoin: round; stroke-linecap: round; filter: drop-shadow(0 3px 5px rgb(0 0 0 / 0.45)); }
 .has-cursor .ink, .has-cursor .pen { display: block; }
-.has-cursor, .has-cursor a, .has-cursor button, .has-cursor label, .has-cursor .book-pad, .has-cursor .reel { cursor: none; }
+.has-cursor, .has-cursor a, .has-cursor button, .has-cursor label, .has-cursor .book-pad, .has-cursor .turn, .has-cursor .turn:active, .has-cursor .reel { cursor: none; }
 .has-cursor dialog, .has-cursor dialog * { cursor: auto; }
 .pen-barrel { fill: var(--obsidian); stroke: var(--parchment); stroke-width: 0.7; }
 .pen-ring, .pen-nib { fill: var(--gold); stroke: var(--obsidian); stroke-width: 0.6; }

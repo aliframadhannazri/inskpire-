@@ -124,7 +124,7 @@ export const MERCH: Merch[] = [
       en: 'A clothbound hardcover journal stamped with our antique gold moth emblem—crafted to hold the quiet confessions, midnight thoughts, and unspoken superstitions you only dare trust to paper.',
     },
     price: 'RM39.90',
-    image: 'img/journal.webp',
+    image: 'img/diary.webp',
   },
   {
     id: 'candle',
