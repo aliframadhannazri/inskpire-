@@ -19,6 +19,7 @@ export class Dust {
       uniforms: {
         uTime: { value: 0 },
         uSize: { value: 26 },
+        uRise: { value: 0 },
         uCamera: { value: new Vector3() },
         uLight: { value: new Vector3() },
         uLightPower: { value: 0.6 },
@@ -30,12 +31,13 @@ export class Dust {
     this.points.renderOrder = 20;
   }
 
-  update(time: number, camera: Vector3, light: Vector3, power: number, pixels: number): void {
+  update(time: number, camera: Vector3, light: Vector3, power: number, pixels: number, rise: number): void {
     const u = this.material.uniforms;
     u.uTime.value = time;
     u.uCamera.value.copy(camera);
     u.uLight.value.copy(light);
     u.uLightPower.value = power;
     u.uSize.value = pixels * 0.03;
+    u.uRise.value = rise;
   }
 }

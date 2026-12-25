@@ -49,7 +49,7 @@ export const MERCH: Merch[] = [
     name: { ms: 'Pena Dakwat INKSPIRE', en: 'The INKSPIRE Signature Pen' },
     text: {
       ms: 'Pena logam maroon dengan mata dakwat halus yang meluncur lancar—simbol seni penulisan dan penceritaan di sebalik setiap naskhah terbitan INKSPIRE.',
-      en: 'A weighted maroon metal pen with a fine-flowing nib, honoring the craft of storytelling and editorial inquiry behind every INKSPIRE publication.',
+      en: 'A weighted matte-maroon metal pen with a fine-flowing nib, honoring the craft of storytelling and editorial inquiry behind every INKSPIRE publication.',
     },
     price: 'RM59.90',
     image: 'img/pen.webp',

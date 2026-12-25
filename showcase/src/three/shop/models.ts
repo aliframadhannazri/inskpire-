@@ -7,10 +7,13 @@ import {
   Color,
   CylinderGeometry,
   DoubleSide,
+  DynamicDrawUsage,
   ExtrudeGeometry,
   Group,
+  InstancedMesh,
   LatheGeometry,
   MathUtils,
+  Matrix4,
   Mesh,
   MeshPhysicalMaterial,
   MeshStandardMaterial,
@@ -101,8 +104,8 @@ const magazine: Build = async () => {
   return bind(coated(front), coated(back));
 };
 
-/** The issue still to come: a dark cover that gives away nothing but the moth, in foil. */
-const next: Build = async () => {
+/** An issue still to come: a dark cover that gives away nothing but the moth, in foil. */
+const sealed = (issue: string, ink: string, foilColour: string): Build => async () => {
   const [moth] = await Promise.all([loadImage('tex/moth.svg'), document.fonts.load('500 200px "Playfair Display"')]);
   const [w, h] = [840, 1188];
   const [foil, f] = canvas(w, h);
@@ -111,17 +114,17 @@ const next: Build = async () => {
   f.font = '500 208px "Playfair Display", serif';
   f.fillText('SIRAT', w / 2, 300);
   f.font = '500 60px "Playfair Display", serif';
-  f.fillText('02', w / 2, 1060);
+  f.fillText(issue, w / 2, 1060);
   f.globalCompositeOperation = 'source-in';
-  f.fillStyle = '#c5a059';
+  f.fillStyle = foilColour;
   f.fillRect(0, 0, w, h);
   const [colour, c] = canvas(w, h);
-  c.fillStyle = '#1c0d18';
+  c.fillStyle = ink;
   c.fillRect(0, 0, w, h);
   c.drawImage(foil, 0, 0);
   // Green is roughness, blue is metalness.
   const [surface, s] = canvas(w, h);
-  s.fillStyle = 'rgb(0 150 0)';
+  s.fillStyle = 'rgb(0 205 0)';
   s.fillRect(0, 0, w, h);
   f.fillStyle = 'rgb(0 70 255)';
   f.fillRect(0, 0, w, h);
@@ -129,9 +132,15 @@ const next: Build = async () => {
   const cover = coated(canvasTexture(colour, true));
   cover.roughnessMap = cover.metalnessMap = canvasTexture(surface);
   cover.roughness = cover.metalness = 1;
-  cover.envMapIntensity = 1;
-  return bind(cover, coated(null, '#1c0d18'));
+  cover.envMapIntensity = 0.7;
+  const back = coated(null, ink);
+  back.envMapIntensity = 0.3;
+  return bind(cover, back);
 };
+
+const next = sealed('02', '#1f050b', '#c5a059');
+/** Further off, so its foil has barely caught the light. */
+const later = sealed('03', '#070406', '#86662f');
 
 // ---- moth pin --------------------------------------------------------------
 
@@ -672,5 +681,81 @@ const mirror: Build = async (columns) => {
   return group;
 };
 
-export const BUILDERS = { magazine, next, pin, diary, candle, pen, jacket, mirror } satisfies Record<string, Build>;
+// ---- sound wave ------------------------------------------------------------
+
+/**
+ * The podcast's sound as rows of gold reeds. The front row is what is playing
+ * now, and each row behind it is a moment earlier.
+ */
+const wave: Build = async (columns) => {
+  const [across, rows] = columns > 120 ? [48, 11] : [36, 8];
+  const [width, depth] = [4.9, 1.9];
+  const reed = new CylinderGeometry(0.028, 0.028, 1, 8);
+  const reeds = new InstancedMesh(reed, new MeshStandardMaterial({ color: '#ffffff', metalness: 0.75, roughness: 0.34 }), across * rows);
+  reeds.instanceMatrix.setUsage(DynamicDrawUsage);
+  reeds.frustumCulled = false;
+  const [near, away, tint] = [new Color('#e2b45c'), new Color('#7a1420'), new Color()];
+  const past: Float32Array[] = Array.from({ length: rows }, () => new Float32Array(across).fill(0.02));
+  for (let r = 0; r < rows; r++) for (let i = 0; i < across; i++) reeds.setColorAt(r * across + i, tint.copy(near).lerp(away, (r / (rows - 1)) ** 0.7));
+  const m = new Matrix4();
+  const group = new Group();
+  group.add(reeds);
+  let clock = 0;
+  let carry = 0;
+  const pose = (dt: number, levels: Float32Array | null): void => {
+    clock += dt;
+    carry += dt;
+    if (carry > 0.07) {
+      carry %= 0.07;
+      const oldest = past.pop() as Float32Array;
+      oldest.set(past[0]);
+      past.unshift(oldest);
+    }
+    const front = past[0];
+    for (let i = 0; i < across; i++) {
+      const mid = Math.abs(i / (across - 1) - 0.5) * 2;
+      // Speech sits low in the range, so the low notes go to the middle.
+      const heard = levels ? levels[Math.floor(mid * (levels.length - 1))] : 0;
+      const rest = 0.17 + 0.15 * Math.sin(i * 0.42 + clock * 1.3) * Math.sin(i * 0.17 - clock * 0.7);
+      const goal = Math.max(rest, heard * (1 - mid * 0.45) * 1.25);
+      front[i] += (goal - front[i]) * Math.min(1, dt * (goal > front[i] ? 26 : 9));
+    }
+    for (let r = 0; r < rows; r++) {
+      for (let i = 0; i < across; i++) {
+        const h = 0.05 + past[r][i] * 1.5 * (1 - (r / rows) * 0.45);
+        m.makeScale(1, h, 1).setPosition((i / (across - 1) - 0.5) * width, 0, depth / 2 - (r / (rows - 1)) * depth);
+        reeds.setMatrixAt(r * across + i, m);
+      }
+    }
+    reeds.instanceMatrix.needsUpdate = true;
+  };
+  // A shape to start from, so it never opens as a flat grid.
+  for (let i = 0; i < 40; i++) pose(0.08, null);
+  group.userData.tick = pose;
+  return group;
+};
+
+// ---- emblem ----------------------------------------------------------------
+
+/** The moth and its ring, struck in gold foil, for the back of the About section. */
+const emblem: Build = async (columns) => {
+  const moth = await pin(columns);
+  const group = new Group();
+  moth.scale.setScalar(0.92);
+  group.add(moth);
+  for (const [r, tube, tilt] of [[1.52, 0.018, 0], [1.62, 0.008, 0]]) {
+    const ring = new Mesh(new TorusGeometry(r, tube, 10, 160), brightGold());
+    ring.rotation.x = tilt;
+    group.add(ring);
+  }
+  const orbit = new Mesh(new TorusGeometry(1.86, 0.011, 10, 180), brightGold());
+  orbit.rotation.set(1.15, 0.4, 0);
+  group.add(orbit);
+  group.userData.tick = (dt: number) => {
+    orbit.rotation.z += dt * 0.12;
+  };
+  return group;
+};
+
+export const BUILDERS = { magazine, next, later, pin, diary, candle, pen, jacket, mirror, wave, emblem } satisfies Record<string, Build>;
 export type ModelId = keyof typeof BUILDERS;

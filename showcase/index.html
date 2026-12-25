@@ -51,7 +51,7 @@
 <canvas id="world" aria-hidden="true"></canvas>
 
 <main>
-  <section class="hero" id="top">
+  <section class="hero" id="top" data-set="hero">
     <img class="hero-still" src="./img/cover.webp" alt="" width="900" height="1273">
     <div class="book-pad" data-ink></div>
     <p class="hero-tag">{{Jangan bersiul di malam hari. Jangan menyapu selepas Maghrib. Jangan hadiahkan jam tangan. Kita patuh dahulu, bertanya kemudian.||Don’t whistle after dark. Don’t sweep at dusk. Never gift a watch. For generations, we obeyed first and asked questions later.}}</p>
@@ -66,7 +66,7 @@
     </div>
   </section>
 
-  <section class="feature" id="feature" data-tone="light" data-id="m-sapu-malam">
+  <section class="feature" id="feature" data-set="feature" data-tone="light" data-id="m-sapu-malam">
     <h2><span>{{Sapu Sampah di Waktu Malam, Rezeki Lari?||Sweeping at Night, Losing Your Fortune?}}</span></h2>
     <img class="feature-pic" src="./img/sapu.webp" width="800" height="533" data-alt-ms="Dua batang penyapu lidi bersandar pada dinding lama" data-alt-en="Two stick brooms leaning against an old wall" alt="">
     <div class="feature-text">
@@ -77,13 +77,13 @@
     </div>
   </section>
 
-  <section class="editions" id="collection" data-tone="dark">
+  <section class="editions" id="collection" data-set="collection" data-tone="dark">
     <header class="tier-head">
       <h2>{{Naskhah Penerbitan||The Publication}}</h2>
       <p>{{SIRAT ialah majalah budaya terbitan INKSPIRE. Setiap isu mengumpulkan satu tema besar untuk dibaca, disimpan dan dibualkan.||SIRAT is the culture magazine published by INKSPIRE. Each issue gathers one big theme to read, keep and talk about.}}</p>
     </header>
     <div class="editions-row">
-      <article class="edition edition-now">
+      <article class="edition edition-now" data-tilt>
         <figure class="turn" data-model="magazine" data-ink tabindex="0" role="img" data-label-ms="Majalah SIRAT Isu 01, boleh dipusing" data-label-en="SIRAT magazine Issue 01, can be turned around"><img src="./img/cover.webp" width="900" height="1273" alt="" loading="lazy"></figure>
         <div class="edition-text">
           <h3>{{SIRAT, Isu 01||SIRAT, Issue 01}}</h3>
@@ -100,13 +100,20 @@
           <small>{{Harga naskhah sama di Semenanjung, Sabah dan Sarawak.||Same hardcopy price in Peninsular Malaysia, Sabah and Sarawak.}}</small>
         </div>
       </article>
-      <article class="edition edition-next">
+      <article class="edition edition-next edition-next" data-tilt>
         <figure class="turn" data-model="next" data-ink tabindex="0" role="img" data-label-ms="Kulit SIRAT Isu 02 yang masih dirahsiakan" data-label-en="The cover of SIRAT Issue 02, still under wraps"><img src="./img/next.webp" alt="" loading="lazy"></figure>
         <div class="edition-text">
           <h3>{{SIRAT, Isu 02||SIRAT, Issue 02}}</h3>
           <p class="edition-kind"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3"/></svg>{{Akan Datang||Coming Soon}}</p>
-          <p>{{Temanya masih kami simpan. Pantang larang yang anda kongsi mungkin mengisi halamannya.||We’re keeping the theme to ourselves for now. A taboo you share could end up in its pages.}}</p>
-          <a class="link" href="#submit">{{Kongsi Tanpa Nama||Submit Anonymously}}</a>
+          <p>{{Temanya masih kami simpan. Tunggu sehingga kulitnya dibuka.||We’re keeping the theme to ourselves for now. Wait for the cover to open.}}</p>
+        </div>
+      </article>
+      <article class="edition edition-next edition-later" data-tilt>
+        <figure class="turn" data-model="later" data-ink tabindex="0" role="img" data-label-ms="Kulit SIRAT Isu 03 yang masih dirahsiakan" data-label-en="The cover of SIRAT Issue 03, still under wraps"><img src="./img/later.webp" alt="" loading="lazy"></figure>
+        <div class="edition-text">
+          <h3>{{SIRAT, Isu 03||SIRAT, Issue 03}}</h3>
+          <p class="edition-kind"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3"/></svg>{{Akan Datang||Coming Soon}}</p>
+          <p>{{Masih jauh dalam bayang. Hanya lambangnya yang sudah kelihatan.||Still deep in shadow. Only the emblem has shown itself so far.}}</p>
         </div>
       </article>
     </div>
@@ -119,33 +126,34 @@
     </aside>
   </section>
 
-  <section class="shelf" id="merch" data-tone="dark">
+  <section class="shelf" id="merch" data-set="merch" data-tone="dark">
     <header class="tier-head">
-      <h2>{{Barangan SIRAT||SIRAT Merchandise}}</h2>
-      <p>{{Barangan iringan yang diilhamkan oleh majalahnya. Seret mana-mana barang untuk memusingkannya.||Companion pieces inspired by the magazine. Drag any of them to turn it around.}}</p>
+      <h2>{{Koleksi Pendamping SIRAT||SIRAT Companion Collectibles}}</h2>
+      <p>{{Objek pilihan yang lahir daripada kisah-kisah dalam majalah ini. Seret mana-mana satu untuk memusingkannya.||Objects drawn from the stories in the magazine. Drag any of them to turn it around.}}</p>
     </header>
     <ul class="shelf-row"></ul>
   </section>
 
-  <section class="shorts" id="shorts" data-tone="dark">
+  <section class="shorts" id="shorts" data-set="shorts" data-tone="dark">
     <div class="shorts-head">
       <h2>{{Bayang di sebalik pantang.||Shadows behind the taboo.}}</h2>
-      <p>{{Setiap pantang, satu bayang. Hidupkan bunyi.||Every taboo, a shadow. Sound on.}}</p>
+      <div class="shorts-side">
+        <p>{{Setiap pantang, satu bayang. Hidupkan bunyi.||Every taboo, a shadow. Sound on.}}</p>
+        <button type="button" class="sound" id="sound" aria-pressed="false"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span></span></button>
+      </div>
     </div>
     <div class="reel" tabindex="0" data-ink data-label-ms="Lensa SIRAT" data-label-en="SIRAT reels"></div>
   </section>
 
-  <section class="index" id="stories" data-tone="light">
+  <section class="index" id="stories" data-set="stories" data-tone="dark">
     <div class="index-head">
       <h2>{{Nukilan||Chronicles}}</h2>
       <div class="filters" role="group" data-label-ms="Tapis nukilan" data-label-en="Filter chronicles"></div>
     </div>
     <ol class="contents"></ol>
-    <div class="peek" aria-hidden="true"><img alt=""></div>
   </section>
 
-  <section class="unlock" id="unlock" data-tone="dark">
-    <img class="unlock-moth" src="./tex/moth.svg" alt="" loading="lazy" width="1011" height="504">
+  <section class="unlock" id="unlock" data-set="unlock" data-tone="dark">
     <div class="unlock-in">
       <h2>{{Baca kesemua 25 nukilan||Read all 25 chronicles}}</h2>
       <p>{{Dari mana datangnya setiap pantang larang, dan apa yang terbongkar apabila penulis kami mula bertanya. Setiap halaman seperti edisi cetak, terus di telefon atau komputer anda.||Where each taboo began, and what our writers uncovered once they started asking. Every page as it appears in print, on your phone or computer.}}</p>
@@ -158,11 +166,21 @@
     </div>
   </section>
 
-  <section class="listen" id="podcast" data-tone="dark">
+  <section class="listen" id="podcast" data-set="podcast" data-tone="dark">
     <div class="listen-pod">
       <h2>{{Pantang larang zaman kecil kita, dibualkan semula||The taboos we grew up with, talked through}}</h2>
-      <a class="ep" href="https://sirat-inkspire-app.netlify.app/podcast" target="_blank" rel="noopener"><span>{{Episod 1||Episode 1}}</span><b>{{Mistik atau logik?||Myth or logic?}}</b></a>
-      <a class="ep" href="https://sirat-inkspire-app.netlify.app/podcast" target="_blank" rel="noopener"><span>{{Episod 2||Episode 2}}</span><b>{{Takut atau terlindung?||Fear or protection?}}</b></a>
+      <figure class="turn wave" data-model="wave" data-ink tabindex="0" role="img" data-label-ms="Gelombang bunyi siniar dalam 3D, boleh dipusing" data-label-en="The podcast’s sound wave in 3D, can be turned around"></figure>
+      <div class="deck">
+        <button type="button" class="round deck-play" id="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5l11 7-11 7z"/><path class="i-pause" d="M8 5v14M16 5v14"/></svg></button>
+        <input type="range" id="seek" min="0" max="1000" value="0" step="1" data-label-ms="Kedudukan dalam episod" data-label-en="Position in the episode">
+        <output id="clock">0:00</output>
+      </div>
+      <div class="eps" role="group" data-label-ms="Pilih episod" data-label-en="Choose an episode">
+        <button type="button" class="ep" data-ep="1" aria-pressed="true"><span>{{Episod 1||Episode 1}}</span><b>{{Mistik atau logik?||Myth or logic?}}</b><small>29:19</small></button>
+        <button type="button" class="ep" data-ep="2" aria-pressed="false"><span>{{Episod 2||Episode 2}}</span><b>{{Takut atau terlindung?||Fear or protection?}}</b><small>10:14</small></button>
+      </div>
+      <a class="link" href="https://sirat-inkspire-app.netlify.app/podcast" target="_blank" rel="noopener">{{Tonton video penuh dalam aplikasi||Watch the full video in the app}}</a>
+      <audio id="pod" preload="none"></audio>
     </div>
     <div class="listen-app" id="app">
       <img src="./img/app-qr.png" width="900" height="900" loading="lazy" data-alt-ms="Kod QR untuk membuka aplikasi Inkspire" data-alt-en="QR code that opens the Inkspire app" alt="">
@@ -174,8 +192,9 @@
     </div>
   </section>
 
-  <section class="about" id="about" data-tone="light">
-    <img class="about-logo" src="./img/logo.png" width="512" height="447" alt="INKSPIRE" loading="lazy">
+  <section class="about" id="about" data-set="about" data-tone="dark">
+    <figure class="turn emblem" data-model="emblem" aria-hidden="true"></figure>
+    <i class="frame" aria-hidden="true"></i>
     <div class="about-vision">
       <h2>{{Visi||Vision}}</h2>
       <p>{{Menjadi sebuah syarikat penerbitan majalah yang berpengaruh dalam membuka perspektif masyarakat melalui penyampaian kandungan yang berani, kreatif dan bermakna.||To be an influential magazine publisher that opens up society’s perspectives through bold, creative and meaningful content.}}</p>
@@ -186,15 +205,16 @@
     </div>
   </section>
 
-  <section class="whisper" id="submit" data-tone="dark">
-    <h2>{{Apa pantang larang di rumah anda?||What were you told never to do?}}</h2>
-    <p>{{Kongsikan satu pantang larang yang anda dengar sejak kecil. Rakam suara atau taip sahaja. Kami tidak akan bertanya nama anda, dan kisah terpilih mungkin disiarkan dalam Isu 02.||Share one taboo you grew up with. Record it or write it down. We’ll never ask for your name, and selected stories may appear in Issue 02.}}</p>
+  <section class="whisper" id="submit" data-set="submit" data-tone="dark">
+    <i class="frame" aria-hidden="true"></i>
+    <h2>{{Apa pantang larang di rumah anda?||What’s an unspoken rule in your home?}}</h2>
+    <p>{{Kongsikan satu pantang larang yang anda dengar sejak kecil. Rakam suara atau taip sahaja. Kami tidak akan bertanya nama anda, dan kisah terpilih bakal menghiasi edisi akan datang.||Share a superstition or pantang larang you grew up hearing. Record a voice note or write it down anonymously—selected stories will be featured in our upcoming edition.}}</p>
     <a class="btn btn-gold" href="https://form.jotform.com/263422969777071" target="_blank" rel="noopener" data-magnetic><span>{{Kongsi Tanpa Nama||Submit Anonymously}}</span></a>
     <small>{{Borang Jotform akan dibuka di tab baharu. Tidak perlu log masuk.||Opens a Jotform page in a new tab. No sign-in needed.}}</small>
   </section>
 </main>
 
-<footer class="foot" id="contact" data-tone="dark">
+<footer class="foot" id="contact" data-set="contact" data-tone="dark">
   <h2>{{Hubungi kami||Contact us}}</h2>
   <address>
     <p>Lot 12, Tingkat 1, Pusat Perniagaan Sintok,<br>06010 Sintok, Kedah Darul Aman</p>

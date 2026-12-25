@@ -1,7 +1,7 @@
 import { FILTERS, HOUSES } from '../data/content';
 import { STORIES, storyById } from '../data/stories';
 import { get, watch } from '../state/store';
-import { $, $$, closable, finePointer } from './dom';
+import { $, $$, closable } from './dom';
 import { bi, t } from './i18n';
 import type { Player } from './player';
 import type { Scroll } from './scroll';
@@ -51,54 +51,15 @@ const reader = (player: Player, scroll: Scroll): ((id: string) => void) => {
 export const initStories = (player: Player, scroll: Scroll): void => {
   const read = reader(player, scroll);
 
-  // ---- shorts rail
-  const reel = $('.reel');
-  reel.innerHTML = STORIES.map(
-    (s) => `<button type="button" class="short" data-play="${s.id}">
-      <span class="short-pic"><img src="shorts/${s.id}.jpg" alt="" loading="lazy" draggable="false" width="540" height="960"></span>
-      <span class="short-t">${bi(s.title)}</span><small>${bi(HOUSES[s.house])}</small>
-    </button>`,
-  ).join('');
-  let moved = 0;
-  if (finePointer.matches) {
-    let from = 0;
-    let start = 0;
-    let down = false;
-    reel.addEventListener('pointerdown', (e) => {
-      if (e.pointerType !== 'mouse') return;
-      down = true;
-      moved = 0;
-      from = e.clientX;
-      start = reel.scrollLeft;
-    });
-    addEventListener('pointermove', (e) => {
-      if (!down) return;
-      moved = Math.max(moved, Math.abs(e.clientX - from));
-      if (moved > 6) {
-        reel.classList.add('dragging');
-        reel.scrollLeft = start - (e.clientX - from) * 1.25;
-      }
-    });
-    addEventListener('pointerup', () => {
-      down = false;
-      // Let the click that ends a drag pass before cards respond again.
-      setTimeout(() => {
-        reel.classList.remove('dragging');
-        moved = 0;
-      });
-    });
-  }
-  reel.addEventListener('click', (e) => {
-    const id = (e.target as Element).closest<HTMLElement>('[data-play]')?.dataset.play;
-    if (id && moved <= 6) player.open(id);
-  });
-
   // ---- contents page
   const list = $('.contents');
   list.innerHTML = STORIES.map(
-    (s) => `<li class="entry" data-id="${s.id}" data-house="${s.house}">
-      <h3><button type="button" data-do="read">${bi(s.title)}</button></h3><q>${bi(s.saying)}</q><span class="entry-by">${bi({ ms: `Oleh ${s.writer}`, en: `By ${s.writer}` })}</span>
-      <span class="entry-do"><button type="button" data-do="watch">${bi({ ms: 'Tonton', en: 'Watch' })}</button><button type="button" data-do="read" class="entry-read"></button></span>
+    (s) => `<li class="entry" data-id="${s.id}" data-house="${s.house}" data-tilt>
+      <span class="entry-pic"><img src="shorts/${s.id}.jpg" alt="" loading="lazy" width="540" height="960"></span>
+      <h3><button type="button" data-do="read">${bi(s.title)}</button></h3>
+      <q>${bi(s.saying)}</q>
+      <span class="entry-by">${bi({ ms: `Oleh ${s.writer}`, en: `By ${s.writer}` })}</span>
+      <span class="entry-do"><button type="button" data-do="read" class="entry-read"></button><button type="button" data-do="watch">${bi({ ms: 'Tonton klip', en: 'Watch the reel' })}</button></span>
     </li>`,
   ).join('');
   const entries = $$('.entry', list);
@@ -128,22 +89,4 @@ export const initStories = (player: Player, scroll: Scroll): void => {
     $$('button', filters).forEach((b) => b.setAttribute('aria-pressed', String(b === chosen)));
     entries.forEach((el) => (el.hidden = chosen.dataset.filter !== 'all' && el.dataset.house !== chosen.dataset.filter));
   });
-
-  // ---- a poster that rides beside the pointer
-  if (finePointer.matches) {
-    const peek = $('.peek');
-    const img = $<HTMLImageElement>('img', peek);
-    list.addEventListener('pointermove', (e) => {
-      const entry = (e.target as Element).closest<HTMLElement>('.entry');
-      if (!entry) return;
-      const src = `shorts/${entry.dataset.id}.jpg`;
-      if (!img.src.endsWith(src)) img.src = src;
-      const x = Math.min(e.clientX + 36, innerWidth - 210);
-      const y = Math.max(16, Math.min(e.clientY - 130, innerHeight - 290));
-      peek.style.transform = `translate(${x}px, ${y}px)`;
-      peek.classList.toggle('on', !(e.target as Element).closest('.entry-do'));
-    });
-    list.addEventListener('pointerleave', () => peek.classList.remove('on'));
-    addEventListener('scroll', () => peek.classList.remove('on'), { passive: true });
-  }
 };

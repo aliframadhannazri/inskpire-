@@ -4,6 +4,7 @@ import { canvas, canvasTexture, loadImage } from './textures';
 
 interface Moth {
   group: Group;
+  size: number;
   left: Group;
   right: Group;
   phase: number;
@@ -54,13 +55,12 @@ export class Moths {
       left.add(new Mesh(geometries[0], material));
       right.add(new Mesh(geometries[1], material));
       group.add(left, right);
-      group.scale.setScalar(0.34 + i * 0.1);
-      this.moths.push({ group, left, right, phase: i * 2.4, orbit: new Vector3(1.5 + i * 0.35, 0.9 + i * 0.22, 0.7) });
+      this.moths.push({ group, size: 0.34 + i * 0.1, left, right, phase: i * 2.4, orbit: new Vector3(1.5 + i * 0.35, 0.9 + i * 0.22, 0.7) });
       this.group.add(group);
     }
   }
 
-  update(time: number, dt: number, light: { x: number; y: number }, still: boolean): void {
+  update(time: number, dt: number, light: { x: number; y: number }, still: boolean, size = 1): void {
     this.lure.x = damp(this.lure.x, light.x * 2.1, 0.9, dt);
     this.lure.y = damp(this.lure.y, light.y * 1.2, 0.9, dt);
     for (const m of this.moths) {
@@ -74,6 +74,7 @@ export class Moths {
       m.group.position.lerp(this.next, still ? 1 : 1 - Math.exp(-3 * dt));
       m.group.rotation.set(-0.55, 0, Math.max(-0.8, Math.min(0.8, -dx * 1.8)));
       const flap = still ? 0.5 : Math.sin(time * 11 + m.phase * 5) * 0.75 + 0.35;
+      m.group.scale.setScalar(m.size * size);
       m.left.rotation.y = flap;
       m.right.rotation.y = -flap;
     }

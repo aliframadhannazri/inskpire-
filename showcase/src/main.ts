@@ -9,16 +9,22 @@ import { initLanguage, relabel } from './ui/i18n';
 import { frameMagnets, magnetise } from './ui/magnetic';
 import { initMerch } from './ui/merch';
 import { Player } from './ui/player';
+import { Podcast } from './ui/podcast';
 import { Scroll } from './ui/scroll';
+import { initReels } from './ui/reels';
 import { initStories } from './ui/stories';
+import { initTilt } from './ui/tilt';
 
 initLanguage();
 const scroll = new Scroll();
 const player = new Player();
+const podcast = new Podcast();
 const checkout = new Checkout(scroll);
 const hero = initHero();
 initMerch(checkout);
 initStories(player, scroll);
+const reels = initReels(player, podcast);
+initTilt();
 const syncBar = initBar(scroll);
 const cursor = new Cursor();
 magnetise();
@@ -54,6 +60,8 @@ new MutationObserver(() => {
   paused = open;
   scroll.lock(open);
   if (stage) stage.paused = open;
+  if (open) reels.hush();
+  if ($<HTMLDialogElement>('#player').open) podcast.pause();
 }).observe(document.body, { attributes: true, attributeFilter: ['open'], subtree: true });
 
 /** Three.js is most of the weight, so it arrives after the page can be read. */
@@ -91,11 +99,14 @@ const startVitrine = (): void => {
     import('./three/shop/Vitrine')
       .then(({ Vitrine }) => {
         vitrine = new Vitrine($$('.turn'));
+        vitrine.sound = () => podcast.levels();
         if (import.meta.env.DEV) Object.assign(window, { vitrine });
       })
       .catch((error) => console.warn('The collection stays as still pictures.', error));
   }, { rootMargin: '150% 0px' });
   near.observe($('#collection'));
   near.observe($('#merch'));
+  near.observe($('#podcast'));
+  near.observe($('#about'));
 };
 startVitrine();

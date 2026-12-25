@@ -15,6 +15,7 @@ import {
   WebGLRenderer,
 } from 'three';
 import { get, set } from '../state/store';
+import { Backdrop } from './Backdrop';
 import { additive } from './blending';
 import { Dust } from './Dust';
 import { buildEnvironment } from './environment';
@@ -40,14 +41,17 @@ const newPose = (): Pose => ({ position: new Vector3(), target: new Vector3(), s
 export interface StageElements {
   canvas: HTMLCanvasElement;
   heroText: HTMLElement;
-  /** A solid sheet that slides over the magazine. */
+  /** The section that slides up over the magazine. */
   feature: HTMLElement;
   bookPad: HTMLElement;
 }
 
 export class Stage {
   private readonly renderer: WebGLRenderer;
+  /** The magazine's scene, and the air in front of the whole page. */
   private readonly scene = new Scene();
+  private readonly air = new Scene();
+  private readonly backdrop = new Backdrop();
   private readonly camera = new PerspectiveCamera(FOV, 1, 0.1, 80);
   private readonly quality = pickQuality();
   private readonly magazine = new Magazine();
@@ -70,6 +74,7 @@ export class Stage {
   private scroll = 0;
   private last = 0;
   private time = 0;
+  private odd = false;
   private open = 0;
   /** Scroll position at which the hero starts to leave, and at which it is covered. */
   private leaves = 0;
@@ -84,6 +89,7 @@ export class Stage {
     this.renderer.toneMapping = ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.12;
     this.renderer.setClearColor(0x000000, 0);
+    this.renderer.autoClear = false;
     this.renderer.shadowMap.enabled = this.quality.shadows;
     this.renderer.shadowMap.type = PCFSoftShadowMap;
     this.renderer.shadowMap.autoUpdate = false;
@@ -99,11 +105,12 @@ export class Stage {
     const wall = new Mesh(new PlaneGeometry(14, 9), this.lattice);
     wall.position.set(0.4, 0.2, -3.2);
     wall.renderOrder = -2;
-    this.heroGroup.add(wall, this.magazine.group, this.moths.group);
+    this.heroGroup.add(wall, this.magazine.group);
     this.scene.add(this.heroGroup);
 
     this.dust = new Dust(this.quality.dust);
-    this.scene.add(this.dust.points);
+    this.air.add(this.dust.points, this.moths.group);
+    this.air.environment = this.scene.environment;
 
     this.key.castShadow = this.quality.shadows;
     this.key.shadow.mapSize.set(1024, 1024);
@@ -122,7 +129,7 @@ export class Stage {
   }
 
   async load(): Promise<void> {
-    await Promise.all([this.magazine.loadCover(), this.moths.load()]);
+    await Promise.all([this.magazine.loadCover(), this.moths.load(), this.backdrop.load()]);
     await this.renderer.compileAsync(this.scene, this.camera).catch(() => undefined);
   }
 
@@ -168,6 +175,7 @@ export class Stage {
     const to = this.height - 116 - this.width * 0.16;
     this.room.share = clamp((to - from) / this.height, 0.3, 0.5);
     this.room.shift = 0.5 - (from + to) / 2 / this.height;
+    this.backdrop.measure(this.width, this.height);
     this.applySize();
   }
 
@@ -244,13 +252,13 @@ export class Stage {
   /** Called once per animation frame by the page's single loop. */
   frame(now: number, scroll: number): void {
     const ms = now - this.last;
+    const moving = Math.abs(scroll - this.scroll) > 0.1;
+    // Past the magazine only slow things move, which half the frames can carry while the page is still.
+    this.odd = !this.odd;
+    if (this.paused || (this.odd && !moving && scroll > this.covered)) return;
     this.last = now;
     this.scroll = scroll;
-    // Nothing to draw once a solid sheet covers the canvas.
-    const covered = scroll > this.covered;
-    this.el.canvas.style.visibility = covered ? 'hidden' : 'visible';
-    if (covered || this.paused) return;
-    this.governor.sample(ms);
+    if (moving || scroll <= this.covered) this.governor.sample(ms);
     this.render(Math.min(ms / 1000, 0.05));
   }
 
@@ -287,8 +295,6 @@ export class Stage {
       const e = smooth(leaving);
       this.magazine.group.position.set(-1.4 * e, -3.6 * e, 1.2 * e);
       this.magazine.group.rotation.x -= e * 0.7;
-      this.moths.update(time, dt, { x: this.eased.x, y: -this.eased.y }, still);
-      this.moths.group.position.y = e * 1.5;
       this.lattice.uniforms.uTime.value = still ? 4 : time;
       this.lattice.uniforms.uStrength.value = 1 - e;
     }
@@ -298,13 +304,29 @@ export class Stage {
     this.key.intensity = 58 * power;
     this.rim.intensity = 26 * power;
 
-    this.dust.update(time, this.camera.position, this.key.target.position, 0.5, this.height * this.renderer.getPixelRatio());
+    // Smaller past the headline, so they never sit across a line of text.
+    this.moths.update(time, dt, { x: this.eased.x, y: -this.eased.y }, still, 1 - 0.55 * smooth(leaving));
+    this.backdrop.update(still ? 4 : time, dt, this.scroll, still ? { x: 0, y: 0 } : this.eased);
+    const rise = still ? 0 : (this.scroll / this.height) * 2.6;
+    this.dust.update(time, this.camera.position, this.key.target.position, 0.5, this.height * this.renderer.getPixelRatio(), rise);
 
     if (this.quality.shadows && this.heroGroup.visible && this.magazine.needsShadow) {
       this.renderer.shadowMap.needsUpdate = true;
       this.magazine.needsShadow = false;
     }
-    this.renderer.render(this.scene, this.camera);
+
+    this.renderer.setScissorTest(false);
+    this.renderer.clear();
+    this.backdrop.render(this.renderer);
+    if (this.heroGroup.visible) {
+      // The next section slides over the magazine like a sheet, so cut it off at the seam.
+      const seam = Math.min(1, this.backdrop.seam) * this.height;
+      this.renderer.setScissorTest(true);
+      this.renderer.setScissor(0, this.height - seam, this.width, seam);
+      this.renderer.render(this.scene, this.camera);
+      this.renderer.setScissorTest(false);
+    }
+    this.renderer.render(this.air, this.camera);
   }
 
   /** 0 when the magazine is shut, 1 when a spread is lying open. */

@@ -8,16 +8,24 @@ import { BUILDERS, type ModelId } from './models';
 const VIEW: Record<ModelId, { width: number; height: number; tilt: number; yaw: number }> = {
   magazine: { width: 2.5, height: 3.1, tilt: 0.06, yaw: -0.42 },
   next: { width: 2.5, height: 3.1, tilt: 0.06, yaw: 0.42 },
+  later: { width: 2.5, height: 3.1, tilt: 0.06, yaw: -0.36 },
   pin: { width: 2.62, height: 1.62, tilt: 0.05, yaw: 0.3 },
   diary: { width: 2.5, height: 3.45, tilt: 0.16, yaw: 0.5 },
   candle: { width: 3.1, height: 2.5, tilt: 0.24, yaw: 0 },
   pen: { width: 2.95, height: 3.05, tilt: 0.12, yaw: -0.3 },
   jacket: { width: 2.5, height: 3, tilt: 0.04, yaw: -0.38 },
   mirror: { width: 1.6, height: 3.05, tilt: 0.04, yaw: 0.36 },
+  wave: { width: 5, height: 2.1, tilt: 0.42, yaw: 0.3 },
+  emblem: { width: 3.8, height: 3.8, tilt: 0.05, yaw: 0 },
 };
 
 const FOV = 20;
 const TAN = Math.tan((FOV * Math.PI) / 360);
+
+/** Pieces that turn by themselves, in radians a second. */
+const SPIN: Partial<Record<ModelId, number>> = { emblem: 0.24 };
+
+type Tick = (dt: number, levels: Float32Array | null) => void;
 
 interface Piece {
   id: ModelId;
@@ -52,6 +60,8 @@ export class Vitrine {
   private readonly still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   private readonly size = { w: 0, h: 0 };
   private odd = false;
+  /** What the podcast sounds like right now, or null while it is quiet. */
+  sound: () => Float32Array | null = () => null;
 
   constructor(figures: HTMLElement[]) {
     const quality = pickQuality();
@@ -179,7 +189,7 @@ export class Vitrine {
     this.camera.updateProjectionMatrix();
     this.camera.position.set(0, Math.sin(view.tilt) * distance, Math.cos(view.tilt) * distance);
     this.camera.lookAt(0, 0, 0);
-    const sway = this.still ? 0 : Math.sin(piece.phase) * 0.2 * clamp(piece.idle / 2);
+    const sway = this.still || SPIN[piece.id] ? 0 : Math.sin(piece.phase) * 0.2 * clamp(piece.idle / 2);
     model.rotation.set(piece.pitch, piece.yaw + sway, 0);
     model.visible = true;
     this.renderer.setViewport(0, 0, canvas.width, canvas.height);
@@ -194,6 +204,7 @@ export class Vitrine {
 
   frame(dt: number): void {
     this.odd = !this.odd;
+    const levels = this.sound();
     for (const piece of this.pieces) {
       if (!piece.visible || !piece.model) continue;
       const spinning = piece.dragging || Math.abs(piece.velocity) > 0.02;
@@ -209,8 +220,12 @@ export class Vitrine {
           piece.phase += dt * 0.55 * clamp(piece.idle / 2);
         }
       }
+      const tick = piece.model.userData.tick as Tick | undefined;
+      const heard = piece.id === 'wave' ? levels : null;
+      if (!this.still || heard) tick?.(dt, heard);
+      if (!this.still) piece.yaw += (SPIN[piece.id] ?? 0) * dt;
       // A piece at rest only sways, which half the frames can carry.
-      if (spinning || piece.dirty || (!this.still && this.odd)) this.draw(piece);
+      if (spinning || heard || piece.dirty || (!this.still && this.odd)) this.draw(piece);
     }
   }
 }

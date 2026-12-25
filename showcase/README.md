@@ -21,3 +21,10 @@ npm run build    # writes dist/, which is what Netlify serves
 - `models.ts` builds each piece from real geometry; `relief.ts` raises the jacket and mirror from their outlines, with the edge cut as geometry so no photo fringe can show.
 - `Vitrine.ts` draws them all with one renderer into a plain canvas per item, only while they are on screen. The `<img>` in each figure is the fallback when WebGL is missing.
 - `tools/merch.py <photo folder>` turns the product photos (kept in the team's Drive) into the textures in `public/tex/shop`.
+
+## The shadow theatre behind the page
+
+- `src/three/Backdrop.ts` draws one lit cloth behind every section on the fixed canvas. Each section names its set with `data-set`, and `src/three/backdrops.ts` holds the lamp, colours and puppet positions for each one, with a `narrow` version for phones.
+- `tools/shadows.py` draws the puppets (gunungan, prince, dancer) and the gold borders. Run it again after changing a shape.
+- Without WebGL, the `[data-set]::before` rules in `sections.css` show a still version.
+- `public/audio` holds the two podcast episodes as sound only, taken from the app's videos. `src/ui/podcast.ts` plays them and feeds the 3D wave.
