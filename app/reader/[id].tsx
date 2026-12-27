@@ -1,7 +1,8 @@
 import { useLang } from '@/lib/i18n';
-import { useLocalSearchParams } from 'expo-router';
+import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { FlatList, Image, ScrollView, Text, useWindowDimensions, View } from 'react-native';
+import { canOpenRoom, ReadingRoom } from '@/components/ReadingRoom';
 import { UnlockCard } from '@/components/Unlock';
 import { Empty, ErrorText, Loading, Screen } from '@/components/ui';
 import { useAuth } from '@/lib/auth';
@@ -13,7 +14,8 @@ import { useQuery } from '@/lib/useQuery';
 import { orOffline } from '@/lib/offline';
 
 /**
- * In-app reader for a bought issue. Pages are short-lived signed links from a
+ * In-app reader for a bought issue. On the web SIRAT 01 opens in the website's 3D reading room
+ * (components/ReadingRoom.web.tsx); everything else, and phones without WebGL, get the flat pages below. Pages are short-lived signed links from a
  * private bucket, there is no download button, and each page carries a light
  * watermark with the reader's email to discourage sharing screenshots.
  */
@@ -24,6 +26,7 @@ export default function Reader() {
   const { unlocked } = useDemoUnlock();
   const { width, height } = useWindowDimensions();
   const [page, setPage] = useState(1);
+  const [room, setRoom] = useState(canOpenRoom);
   // Pages only load for someone who has unlocked the issue.
   const { data, loading, error } = useQuery(async () => {
     const owned = demoOwns(unlocked, id) || (await orOffline(async () => (await ownedIssueIds(session?.user.id)).has(id), false));
@@ -44,8 +47,18 @@ export default function Reader() {
 
   const mark = session?.user.email ?? '';
 
+  // The room's narrator knows the words of the bundled pages, so it only opens for those.
+  if (room && data === SIRAT01_PAGES)
+    return (
+      <>
+        <Stack.Screen options={{ headerShown: false }} />
+        <ReadingRoom pages={data} mark={mark} onClose={leave} onFail={() => setRoom(false)} />
+      </>
+    );
+
   return (
     <View style={{ flex: 1, backgroundColor: '#111' }}>
+      <Stack.Screen options={{ headerShown: true }} />
       <FlatList
         data={data}
         horizontal
@@ -70,15 +83,21 @@ export default function Reader() {
                 color: 'rgba(255,255,255,0.35)',
                 fontSize: 11,
               }}>
-              Licensed to {mark}
+              {t(`Licensed to ${mark}`, `Dilesenkan kepada ${mark}`)}
             </Text>
             )}
           </ScrollView>
         )}
       />
       <Text style={{ color: '#aaa', textAlign: 'center', padding: 10 }}>
-        Page {data[page - 1]?.page ?? page} · {page} / {data.length}
+        {t('Page', 'Halaman')} {data[page - 1]?.page ?? page} · {page} / {data.length}
       </Text>
     </View>
   );
+}
+
+/** Back to where the reader came from, or to the Read tab when the page was opened directly. */
+function leave() {
+  if (router.canGoBack()) router.back();
+  else router.replace('/read');
 }

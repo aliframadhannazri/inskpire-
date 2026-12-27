@@ -1,12 +1,14 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { Image, View } from 'react-native';
+import { Image, Text, View } from 'react-native';
 import { Placeholder } from '@/components/ProductCard';
 import { UnlockCard } from '@/components/Unlock';
 import { Badge, Body, Button, Card, ErrorText, Loading, Screen, Title } from '@/components/ui';
 import { useAuth } from '@/lib/auth';
 import { demoOwns, useDemoUnlock } from '@/lib/demoUnlock';
 import { ownedIssueIds } from '@/lib/issues';
-import { issueCover } from '@/lib/mockIssue';
+import { colors, fonts, space } from '@/constants/theme';
+import { EDITORIAL_NOTE_SHORT, NOTE_TITLE } from '@/lib/editorialNote';
+import { issueCover, isMockIssue } from '@/lib/mockIssue';
 import { shortDate } from '@/lib/money';
 import { supabase } from '@/lib/supabase';
 import type { Issue } from '@/lib/types';
@@ -68,6 +70,12 @@ export default function IssuePage() {
         )}
       </View>
 
+      {isMockIssue(issue.id) && (
+        <Text style={{ fontFamily: fonts.sans, fontSize: 13, lineHeight: 21, color: colors.muted, marginTop: space.xl }}>
+          <Text style={{ fontFamily: fonts.sansSemi, color: colors.ink }}>{t(...NOTE_TITLE)}. </Text>
+          {t(...EDITORIAL_NOTE_SHORT)}
+        </Text>
+      )}
     </Screen>
   );
 }

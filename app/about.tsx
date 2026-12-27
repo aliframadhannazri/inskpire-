@@ -3,9 +3,10 @@ import { Image, Text, useWindowDimensions, View } from 'react-native';
 import { Button, Gradient, Kicker, Rule, Screen } from '@/components/ui';
 import { colors, fonts, space } from '@/constants/theme';
 import { LOGO, MISI, VISI } from '@/lib/brand';
+import { EDITORIAL_NOTE, NOTE_TITLE } from '@/lib/editorialNote';
 import { useLang } from '@/lib/i18n';
 
-/** About Inkspire: the logo, Visi and Misi. */
+/** About Inkspire: the logo, Visi, Misi and the SIRAT 01 Editorial Note. */
 export default function About() {
   const { t, lang } = useLang();
   const { width } = useWindowDimensions();
@@ -32,6 +33,14 @@ export default function About() {
         <Button title={t('Watch Reels', 'Tonton Lensa')} onPress={() => router.push('/shorts')} />
         <Button title={t('Unlock SIRAT 01', 'Buka SIRAT 01')} variant="secondary" onPress={() => router.push('/read')} />
       </View>
+
+      <Rule />
+      <Text accessibilityRole="header" style={{ fontFamily: fonts.displaySemi, fontSize: 18, color: colors.ink, textAlign: 'center' }}>
+        {NOTE_TITLE[k]}
+      </Text>
+      <Text style={{ fontFamily: fonts.sans, fontSize: 14, lineHeight: 23, color: colors.muted, textAlign: 'center', marginTop: space.sm, marginBottom: space.xl, maxWidth: 560, alignSelf: 'center' }}>
+        {EDITORIAL_NOTE[k]}
+      </Text>
     </Screen>
   );
 }

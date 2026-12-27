@@ -7,11 +7,15 @@ import { useVideoPlayer, VideoView } from 'expo-video';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Animated, FlatList, Platform, Pressable, Share, Text, View, type LayoutChangeEvent } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { canStage, ReelStage } from '@/components/ReelStage';
 import { ShortLinks } from '@/components/shorts';
 import { useLang } from '@/lib/i18n';
 import { colors, fonts } from '@/constants/theme';
 import { SERIES, SHORTS, storyFor, type Short } from '@/lib/shorts';
 
+// On the web the tab opens on the website's 3D stage (components/ReelStage.web.tsx). "Watch full screen"
+// opens the feed below at that reel, and the 3D button goes back. Phones without WebGL only get the feed.
+//
 // TikTok-style feed: one full-screen short at a time, swipe (or scroll) up for the next.
 // Tap to pause, double-tap to like, buttons down the right side. Arrow keys work on a computer.
 // The clips are listed in lib/shorts.ts: edit that file to add more.
@@ -19,11 +23,15 @@ import { SERIES, SHORTS, storyFor, type Short } from '@/lib/shorts';
 const LIKES_KEY = 'inkspire-liked-shorts';
 
 export default function Shorts() {
+  const { t } = useLang();
+  const insets = useSafeAreaInsets();
   const focused = useIsFocused();
   const { start } = useLocalSearchParams<{ start?: string }>();
   const list = useRef<FlatList<Short>>(null);
   const [size, setSize] = useState({ w: 0, h: 0 });
   const [index, setIndex] = useState(0);
+  const [stageOk, setStageOk] = useState(canStage);
+  const [stage, setStage] = useState(() => !start && canStage());
   const [muted, setMuted] = useState(true); // browsers only autoplay muted video
   const [liked, setLiked] = useState<Record<string, boolean>>({});
   const lastWheel = useRef(0);
@@ -46,14 +54,14 @@ export default function Shorts() {
     if (width !== size.w || height !== size.h) setSize({ w: width, h: height });
   };
 
-  // Jump to the clip picked on Home or Read.
+  // Jump to the clip picked on Home or Read. It plays full screen, so the stage makes way for the feed.
   useEffect(() => {
-    if (!start || !size.h) return;
+    if (!start) return;
     const i = SHORTS.findIndex((s) => s.id === start);
-    if (i >= 0) {
-      list.current?.scrollToIndex({ index: i, animated: false });
-      setIndex(i);
-    }
+    if (i < 0) return;
+    setStage(false);
+    setIndex(i);
+    if (size.h) list.current?.scrollToIndex({ index: i, animated: false });
   }, [start, size.h]);
 
   const go = useCallback((i: number) => {
@@ -62,9 +70,18 @@ export default function Shorts() {
     setIndex(i);
   }, []);
 
+  const toFeed = useCallback((i: number) => {
+    setIndex(i);
+    setStage(false);
+  }, []);
+  const toStage = () => {
+    router.setParams({ start: undefined });
+    setStage(true);
+  };
+
   // Up / down arrow keys on a computer.
   useEffect(() => {
-    if (Platform.OS !== 'web' || !focused) return;
+    if (Platform.OS !== 'web' || !focused || stage) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'ArrowDown' || e.key === 'PageDown') {
         e.preventDefault();
@@ -76,11 +93,11 @@ export default function Shorts() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [focused, index, go]);
+  }, [focused, stage, index, go]);
 
   // Mouse wheel / trackpad on a computer: one flick moves exactly one short.
   useEffect(() => {
-    if (Platform.OS !== 'web' || !focused) return;
+    if (Platform.OS !== 'web' || !focused || stage) return;
     // A trackpad keeps sending wheel events for a while after one flick, so a new move
     // only counts after a short pause in the events.
     const onWheel = (e: WheelEvent) => {
@@ -93,15 +110,32 @@ export default function Shorts() {
     };
     window.addEventListener('wheel', onWheel, { passive: false });
     return () => window.removeEventListener('wheel', onWheel);
-  }, [focused, index, go]);
+  }, [focused, stage, index, go]);
 
   const wide = size.w >= 760;
+
+  if (stage)
+    return (
+      <ReelStage
+        start={index}
+        active={focused}
+        muted={muted}
+        setMuted={setMuted}
+        onFront={setIndex}
+        onOpen={toFeed}
+        onFail={() => {
+          setStageOk(false);
+          setStage(false);
+        }}
+      />
+    );
 
   return (
     <View style={{ flex: 1, backgroundColor: '#000' }} onLayout={onLayout}>
       {size.h > 0 && (
         <FlatList
           ref={list}
+          initialScrollIndex={index}
           data={SHORTS}
           keyExtractor={(s) => s.id}
           pagingEnabled
@@ -134,6 +168,30 @@ export default function Shorts() {
             />
           )}
         />
+      )}
+
+      {/* Back to the 3D stage, at the reel being watched. */}
+      {stageOk && (
+        <Pressable
+          onPress={toStage}
+          accessibilityRole="button"
+          accessibilityLabel={t('Back to the 3D stage', 'Kembali ke pentas 3D')}
+          style={({ pressed }) => ({
+            position: 'absolute',
+            right: 12,
+            top: insets.top + 108, // under the title drawn into each clip
+            minHeight: 40,
+            paddingHorizontal: 14,
+            borderRadius: 20,
+            flexDirection: 'row',
+            alignItems: 'center',
+            gap: 6,
+            backgroundColor: 'rgba(0,0,0,0.55)',
+            opacity: pressed ? 0.6 : 1,
+          })}>
+          <SymbolView name={{ ios: 'view.3d', android: 'view_in_ar', web: 'view_in_ar' }} tintColor={colors.parchment} size={20} />
+          <Text style={{ fontFamily: fonts.sansSemi, fontSize: 12, color: colors.parchment }}>{t('3D stage', 'Pentas 3D')}</Text>
+        </Pressable>
       )}
 
       {/* Computer: round up / down buttons at the right edge, like TikTok on the web. */}

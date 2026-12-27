@@ -14,7 +14,7 @@ h=open(os.path.join(dst,'index.html')).read()
 scripts=re.findall(r'<script src="/__BASE__/([^"]+)" defer></script>',h)
 h=re.sub(r'<script src="/__BASE__/[^"]+" defer></script>','',h)
 h=h.replace('<link rel="icon" href="/__BASE__/favicon.ico"/>','<link rel="icon" href="favicon.ico"/><meta name="theme-color" content="#2D030B"/>')
-h=h.replace('<title>Inkspire</title>','<title>Inkspire</title>\n    <meta name="claude:search" content="The Inkspire mobile app for the SIRAT magazine: Wayang Kulit shorts about Malaysian pantang larang, a shop with the SIRAT merch, the podcast and a RM19.90 unlock for the full issue. Burgundy and gold, phone-first.">')
+h=h.replace('<title>Inkspire</title>','<title>Inkspire</title>\n    <meta name="claude:search" content="The Inkspire mobile app for the SIRAT magazine: a 3D stage of 25 short reels about Malaysian pantang larang, a 3D reading room with an audiobook narrator, a shop with the SIRAT merch, the podcast and a demo RM13.90 unlock for the full issue. Crimson, burgundy and off-white, phone-first.">')
 h=h.replace('httpEquiv','http-equiv')
 boot='''<script>
 (function(){
