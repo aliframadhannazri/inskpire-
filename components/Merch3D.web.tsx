@@ -10,7 +10,7 @@ export function Merch3D() {
   const ref = useRef<HTMLIFrameElement>(null);
   const narrow = width < 680;
   const inner = Math.min(width, 960) - 48;
-  const height = narrow ? inner + 330 : Math.min(580, inner * 0.58);
+  const height = narrow ? inner + 410 : Math.min(580, inner * 0.58);
 
   useEffect(() => {
     ref.current?.contentWindow?.postMessage({ inkspireLang: lang }, '*');

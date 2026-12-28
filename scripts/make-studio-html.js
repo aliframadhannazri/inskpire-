@@ -10,26 +10,31 @@ const html = `<!DOCTYPE html><html lang="ms"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@700&display=swap">
 <style>
-:root{--gold:#c6a15b;--ink:#1c1917;--parch:#f6f1e7}
-*{box-sizing:border-box}html,body{margin:0;background:#2D030B;color:var(--parch);font:15px/1.55 Inter,system-ui,sans-serif;overflow:hidden}
+:root{--gold:#dc2626;--ink:#09090b;--parch:#f5f2eb}
+*{box-sizing:border-box}html,body{margin:0;background:#09090B;color:var(--parch);font:15px/1.55 Inter,system-ui,sans-serif;overflow:hidden}
 .studio{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center;padding:18px}
-.stage3d{position:relative;aspect-ratio:1/1;width:100%;max-height:520px;margin-inline:auto;border-radius:18px;background:radial-gradient(70% 70% at 50% 40%,#800020,#5E0B15 45%,#2D030B 80%);border:1px solid #c6a15b44;overflow:hidden}
+.stage3d{position:relative;aspect-ratio:1/1;width:100%;max-height:520px;margin-inline:auto;border-radius:18px;background:radial-gradient(70% 70% at 50% 40%,#6B0F1A,#4A040E 45%,#09090B 80%);border:1px solid #dc262644;overflow:hidden;transition:box-shadow .3s}
 #merch3d{width:100%;height:100%;display:block;touch-action:none;cursor:grab}#merch3d:active{cursor:grabbing}
-.spin{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;align-items:center;gap:14px;font-size:13px;color:#e9dfcf;pointer-events:none}
-.spin button{pointer-events:auto;width:44px;height:44px;border-radius:50%;border:1.5px solid #c6a15b99;background:#3B0712cc;color:var(--parch);font-size:22px;cursor:pointer}
+.modes{position:absolute;top:12px;left:50%;transform:translateX(-50%);display:flex;gap:4px;padding:4px;border-radius:999px;background:#09090Bdd;border:1px solid #f5f2eb33;z-index:2;white-space:nowrap}
+.modes button{min-height:34px;padding:0 12px;border-radius:999px;border:0;background:none;color:var(--parch);font:600 12px Inter,sans-serif;cursor:pointer}
+.modes button[aria-pressed=true]{background:#b91c1c;color:#fff}
+.spin{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;align-items:center;gap:14px;font-size:13px;color:#e8e2da;pointer-events:none}
+.spin button{pointer-events:auto;width:44px;height:44px;border-radius:50%;border:1.5px solid #f5f2eb88;background:#4A040Ecc;color:var(--parch);font-size:22px;cursor:pointer}
 .mpick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-.mpick button{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid #c6a15b88;background:none;color:var(--parch);font:500 14px Inter,sans-serif;cursor:pointer}
-.mpick button[aria-pressed=true]{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.mpick button{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid #f5f2eb66;background:none;color:var(--parch);font:500 14px Inter,sans-serif;cursor:pointer}
+.mpick button[aria-pressed=true]{background:#b91c1c;color:#fff;border-color:#b91c1c}
 button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-h3{font:700 28px/1.2 "Playfair Display",Georgia,serif;color:var(--gold);margin:0 0 8px}
-p{margin:0;color:#e2d5c0}.mprice{margin-top:10px;font:700 20px Inter,sans-serif;color:var(--parch)}
+h3{font:700 28px/1.2 "Playfair Display",Georgia,serif;color:var(--parch);margin:0 0 8px}
+p{margin:0;color:#ddd6cf}.mprice{margin-top:10px;font:700 20px Inter,sans-serif;color:var(--parch)}
+.mtip{margin-top:12px;padding-left:12px;border-left:2px solid #b91c1c;color:#f5f2eb;font-style:italic}
 @media(max-width:640px){.studio{grid-template-columns:1fr;gap:16px;padding:12px}}
 </style></head><body>
 <div class="studio">
  <div class="stage3d"><canvas id="merch3d" aria-label="3D merch"></canvas>
+  <div class="modes" role="group" aria-label="Mode"><button id="mStudio" aria-pressed="true">Paparan Studio</button><button id="mUse" aria-pressed="false">Cara Guna / Pakai</button></div>
   <div class="spin"><button id="kspinL" aria-label="Rotate left">‹</button><span id="hint">Pusing untuk melihat</span><button id="kspinR" aria-label="Rotate right">›</button></div>
  </div>
- <div><div class="mpick" id="mpick" role="group"></div><h3 id="mname"></h3><p id="mdesc"></p><p id="mprice" class="mprice"></p></div>
+ <div><div class="mpick" id="mpick" role="group"></div><h3 id="mname"></h3><p id="mdesc"></p><p id="mprice" class="mprice"></p><p id="mtip" class="mtip"></p></div>
 </div>
 <script>
 function setLang(l){document.documentElement.lang=l;document.getElementById('hint').textContent=l==='ms'?'Seret untuk pusing':'Drag to rotate'}
