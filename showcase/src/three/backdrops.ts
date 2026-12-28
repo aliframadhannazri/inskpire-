@@ -131,7 +131,7 @@ export const SETS = {
     narrow: { lamp: [0.05, 0.24, 0.32, 0.95], gunungan: [0.02, 0.25, 0.36, 0.85], prince: [-0.62, 0.22, 0.38, 0.95], dancer: [0.64, 0.22, 0.38, 0.95] },
   },
   /** Night, once the play is over. */
-  contact: {
+  app: {
     motif: 'moon',
     deep: rgb('#050506'),
     mid: rgb('#111012'),

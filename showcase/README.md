@@ -34,6 +34,10 @@ npm run build    # writes dist/, which is what Netlify serves
 - Without WebGL, the `[data-set]::before` rules in `sections.css` show a still version.
 - `public/audio` holds the two podcast episodes as sound only, taken from the app's videos. `src/ui/podcast.ts` plays them and feeds the 3D wave.
 
+## Trust and navigation
+
+The brand order (INKSPIRE, SIRAT, companion collectibles), the INKSPIRE App section, the FAQ and the footer are plain HTML in `index.html`. The FAQ uses `<details>`, so it works without script. Keep prices there in step with `src/data/content.ts`. `public/img/app-qr.png` is the printed QR code: don't redraw it.
+
 ## The reading room
 
 - `src/room/` opens after the (demo) checkout: `Book.ts` is the 72-page book, `Narrator.ts` reads aloud with the device's own voices, `Room.ts` ties them to the controls and `chapters.ts` lists the chapter drawer.

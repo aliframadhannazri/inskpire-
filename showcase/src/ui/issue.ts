@@ -28,6 +28,10 @@ export const initIssue = (checkout: Checkout): void => {
       else checkout.open({ kind: 'issue', ...ISSUE });
     }),
   );
+  $('[data-open-room]').addEventListener('click', () => {
+    if (get('unlocked')) void enterRoom();
+    else checkout.open({ kind: 'issue', ...ISSUE });
+  });
   // The lead story opens at its own page once the issue is paid for.
   const lead = $('[data-open-lead]');
   const { pages } = storyById(LEAD);
