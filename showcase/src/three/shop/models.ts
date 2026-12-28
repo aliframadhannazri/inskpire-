@@ -19,17 +19,21 @@ import {
   MeshStandardMaterial,
   MirroredRepeatWrapping,
   Path,
+  Quaternion,
   RepeatWrapping,
   Shape,
   ShapeGeometry,
   TorusGeometry,
   Vector2,
+  Vector3,
+  type InterleavedBufferAttribute,
   type Material,
   type Texture,
 } from 'three';
 import outline from '../../data/pin-outline.json';
-import { clamp } from '../math';
+import { clamp, lerp } from '../math';
 import { canvas, canvasTexture, loadImage, loadTexture } from '../textures';
+import { apparition, desk, dressForm, flame, grip, leaf, paper, part, ribbonOf, type Use } from './inuse';
 import { loadShape, relief } from './relief';
 
 /** Each builder returns a model about 3 units tall, centred on its turning axis. */
@@ -209,16 +213,19 @@ const moth = async (plate: [number, number, number], metal: () => MeshPhysicalMa
 
 // ---- diary -----------------------------------------------------------------
 
-const pin: Build = () => moth([246, 200, 118], brightGold);
+let struck: Promise<Group> | undefined;
+/** Struck once, then shared by the gift card and the jacket. */
+const pin: Build = async () => (await (struck ??= moth([246, 200, 118], brightGold))).clone();
 
 const diary: Build = async () => {
-  const [front, frontBump, orm, back, backBump, leather] = await Promise.all([
+  const [front, frontBump, orm, back, backBump, leather, sheet] = await Promise.all([
     shop('diary-front', true),
     shop('diary-front'),
     shop('diary-orm'),
     shop('diary-back', true),
     shop('diary-back'),
     leatherOf(0.75),
+    paper(true),
   ]);
   const [w, h, t] = [1.84, 2.88, 0.46];
   const board = 0.05;
@@ -247,18 +254,30 @@ const diary: Build = async () => {
       metalnessMap: gilt ? orm : null,
       envMapIntensity: 0.8,
     });
+  const hinge = new Group();
   for (const side of [1, -1] as const) {
     const cover = new Group();
     const skin = new Mesh(face, side === 1 ? cloth(front, frontBump, true) : cloth(back, backBump, false));
     skin.position.z = board + 0.0008;
     cover.add(new Mesh(slab, leather), skin);
+    if (side === 1) {
+      // The front board swings on its hinge, with the endpaper on the inside.
+      const lining = new Mesh(new BoxGeometry(w - 0.1, h - 0.1, 0.004), sheet);
+      lining.position.z = -0.002;
+      cover.add(lining);
+      cover.position.x = w / 2;
+      hinge.position.set(-w / 2, 0, z);
+      hinge.add(cover);
+      group.add(hinge);
+      continue;
+    }
     cover.position.z = side * z;
-    if (side === -1) cover.rotation.y = Math.PI;
+    cover.rotation.y = Math.PI;
     group.add(cover);
   }
 
   const page = [0, 1, 2, 3].map((i) => new MeshStandardMaterial({ map: pageEdge(i < 2), color: '#f0e2c2', roughness: 0.85 }));
-  const block = new Mesh(new BoxGeometry(w - 0.02, h - 0.1, t - 0.002), [page[0], page[1], page[2], page[3], page[0], page[0]]);
+  const block = new Mesh(new BoxGeometry(w - 0.02, h - 0.1, t - 0.03), [page[0], page[1], page[2], page[3], sheet, page[0]]);
   block.position.x = -0.06;
   group.add(block);
 
@@ -321,30 +340,40 @@ const diary: Build = async () => {
     group.add(cap);
   }
 
-  const ribbon = new BufferGeometry();
-  const rp: number[] = [];
-  const ri: number[] = [];
-  for (let i = 0; i <= 14; i++) {
-    const k = i / 14;
-    const x = -0.52 + 0.16 * k ** 1.5;
-    const y = -h / 2 + 0.08 - 0.36 * k;
-    const zz = 0.05 + 0.1 * Math.sin(k * 2.4);
-    const notch = i === 14 ? 0.05 : 0;
-    rp.push(x - 0.05, y, zz, x, y + notch, zz + 0.004, x + 0.05, y, zz);
-    if (i) {
-      const p = i * 3;
-      ri.push(p - 3, p, p - 2, p - 2, p, p + 1, p - 2, p + 1, p - 1, p - 1, p + 1, p + 2);
-    }
-  }
-  ribbon.setAttribute('position', new BufferAttribute(new Float32Array(rp), 3));
-  ribbon.setIndex(ri);
-  ribbon.computeVertexNormals();
+  // The ribbon marks the page: tucked under the cover, loose below it.
+  const top0 = z - 0.011;
+  const ribbon = ribbonOf([[-0.62, h / 2 - 0.05, top0], [-0.6, 0.6, top0], [-0.5, -0.5, top0], [-0.46, -h / 2 + 0.1, top0], [-0.43, -h / 2 - 0.04, top0 - 0.03], [-0.36, -h / 2 - 0.3, top0 - 0.1]], 0.1);
   group.add(new Mesh(ribbon, new MeshPhysicalMaterial({ color: '#6e0f1c', roughness: 0.55, sheen: 0.6, sheenColor: new Color('#c4475a'), side: DoubleSide })));
+
+  const leaves = [0, 1, 2, 3, 4].map((i) => {
+    const l = leaf(w - 0.1, h - 0.1, sheet);
+    l.mesh.position.set(-w / 2 + 0.01, 0, z - 0.008);
+    l.mesh.visible = false;
+    group.add(l.mesh);
+    return { ...l, i };
+  });
   group.children.forEach((c) => (c.position.x += 0.12));
+  // Everything sits in one holder, so the open book still turns about its middle.
+  const book = new Group();
+  book.add(...group.children);
+  group.add(book);
+  const use: Use = (t) => {
+    const open = part(t, 0, 0.72);
+    hinge.rotation.y = -open * 2.86;
+    book.position.x = open * 0.72;
+    for (const { mesh, turn, i } of leaves) {
+      const k = part(t, 0.16 + i * 0.06, 0.74 + i * 0.065);
+      mesh.visible = k > 0.002;
+      turn(k * (2.8 - i * 0.05), Math.sin(k * Math.PI) * 0.9);
+    }
+  };
+  group.userData.use = use;
   return group;
 };
 
 // ---- candle ----------------------------------------------------------------
+
+const lit = new Color('#ff9a45');
 
 const candle: Build = async () => {
   const labelMap = await shop('label', true);
@@ -448,12 +477,28 @@ const candle: Build = async () => {
   lid.rotation.set(0, 0, Math.PI / 2 - lean);
   const stand = new Group();
   stand.add(lid);
-  lid.position.set(-(R + 0.02 + Rl * Math.sin(lean) + (thick / 2) * Math.cos(lean)), y(Rl * Math.cos(lean) + (thick / 2) * Math.sin(lean)), 0);
+  const rest = { x: -(R + 0.02 + Rl * Math.sin(lean) + (thick / 2) * Math.cos(lean)), y: y(Rl * Math.cos(lean) + (thick / 2) * Math.sin(lean)) };
   stand.rotation.y = MathUtils.degToRad(24);
   group.add(stand);
-  const shift = 0.3;
-  jar.position.x = shift;
-  stand.position.x = shift;
+  const fire = flame();
+  fire.group.position.y = y(waxTop + 0.13);
+  jar.add(fire.group);
+  const use: Use = (t, dt) => {
+    // Up and clear of the glass first, then over and down to lean on the jar.
+    const up = part(t, 0, 0.26);
+    const over = part(t, 0.16, 0.56);
+    const down = part(t, 0.38, 0.8);
+    lid.position.set(rest.x * over, lerp(y(H) + thick / 2 + up * 0.42, rest.y, down), 0);
+    lid.rotation.z = (Math.PI / 2 - lean) * part(t, 0.2, 0.7);
+    jar.position.x = stand.position.x = 0.36 * part(t, 0.1, 0.7);
+    const glow = fire.burn(part(t, 0.76, 1), dt);
+    wax.material.emissive.set('#5a2a18').lerp(lit, glow);
+    wax.material.emissiveIntensity = 0.25 + glow * 0.55;
+    body.material.emissiveIntensity = 0.28 + glow * 0.95;
+    group.userData.glow = glow;
+  };
+  use(0, 0);
+  group.userData.use = use;
   return group;
 };
 
@@ -468,16 +513,21 @@ const coffin = (inset: number): Vector2[] => {
   );
 };
 
-const buildPen = async (): Promise<Group> => {
+/** Photo pixels to model units, for everything measured on the pen. */
+const PX = 2.8 / 1659;
+
+const buildPen = async (): Promise<{ group: Group; cap: Group }> => {
   const [nibMap, bandMap] = await Promise.all([shop('nib', true), shop('band', true)]);
-  const s = 2.8 / 1659;
+  const s = PX;
   const group = new Group();
+  const cap = new Group();
+  group.add(cap);
   const lacquer = new MeshPhysicalMaterial({ color: '#4a0710', roughness: 0.16, clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 0.95 });
   const gold = brightGold();
   /** Radius and distance from the cap's top, measured in photo pixels. */
-  const turn = (points: [number, number][], material: Material) => {
+  const turn = (points: [number, number][], material: Material, into = group) => {
     const mesh = new Mesh(new LatheGeometry(points.map(([r, d]) => new Vector2(r * s, (700 - d) * s)).reverse(), 48), material);
-    group.add(mesh);
+    into.add(mesh);
     return mesh;
   };
   const domeTop: [number, number][] = [];
@@ -485,10 +535,14 @@ const buildPen = async (): Promise<Group> => {
     const a = (i / 12) * (Math.PI / 2);
     domeTop.push([Math.sin(a) * 68, 25 + (1 - Math.cos(a)) * 52]);
   }
-  turn(domeTop, lacquer);
-  turn([[68, 76], [72, 78], [73.5, 85], [73.5, 92], [72, 98], [70, 100]], gold);
-  turn([[72, 99], [73, 200], [75, 400], [76, 506]], lacquer);
-  turn([[76, 504], [80, 505], [82, 510], [82, 516], [80, 520], [80, 582], [82, 586], [82, 598], [80, 608], [68, 612]], gold);
+  turn(domeTop, lacquer, cap);
+  turn([[68, 76], [72, 78], [73.5, 85], [73.5, 92], [72, 98], [70, 100]], gold, cap);
+  turn([[72, 99], [73, 200], [75, 400], [76, 506]], lacquer, cap);
+  turn([[76, 504], [80, 505], [82, 510], [82, 516], [80, 520], [80, 582], [82, 586], [82, 598], [80, 608], [68, 612]], gold, cap);
+  // The dark inside of the cap, seen once it is off.
+  turn([[67, 611], [66, 110], [0, 90]], new MeshStandardMaterial({ color: '#120305', roughness: 0.8 }), cap);
+  // The barrel's far end, which the cap covers when it is posted.
+  turn([[0, 158], [30, 161], [50, 172], [59, 192], [61, 215], [64, 420], [65.5, 612]], lacquer);
   const bandGold = brightGold();
   bandGold.color.set('#ffffff');
   const relieved = bandMap.clone();
@@ -499,7 +553,7 @@ const buildPen = async (): Promise<Group> => {
   bandGold.bumpMap = relieved;
   bandGold.bumpScale = 2;
   bandGold.roughness = 0.28;
-  turn([[80.6, 521], [80.6, 581]], bandGold);
+  turn([[80.6, 521], [80.6, 581]], bandGold, cap);
   turn([[67, 610], [68, 700], [68, 800], [66, 903], [64.5, 906], [65, 909], [61, 1000], [59, 1070], [60, 1132]], lacquer);
   turn([[60, 1131], [63, 1134], [63.5, 1148], [62, 1160], [58, 1164]], gold);
   turn([[56, 1163], [52, 1178], [44, 1184], [0, 1186]], new MeshPhysicalMaterial({ color: '#0d0a0c', roughness: 0.3, clearcoat: 0.6 }));
@@ -554,18 +608,19 @@ const buildPen = async (): Promise<Group> => {
   polished.envMapIntensity = 1.5;
   const blade = new Mesh(new ExtrudeGeometry(clip, { depth: 6 * s, bevelThickness: 5 * s, bevelSize: 5 * s, bevelOffset: -5 * s, bevelSegments: 4 }), polished);
   blade.position.z = 82 * s;
-  group.add(blade);
-  return group;
+  cap.add(blade);
+  return { group, cap };
 };
 
 const pen: Build = async () => {
-  const [lidMap, lidBump, lidOrm, fleece, leather, instrument] = await Promise.all([
+  const [lidMap, lidBump, lidOrm, fleece, leather, { group: instrument, cap }, table] = await Promise.all([
     shop('box-lid', true),
     shop('box-lid'),
     shop('box-orm'),
     shop('fleece', true),
     leatherOf(0.8, '#cfb0b4'),
     buildPen(),
+    desk(),
   ]);
   const group = new Group();
   const soft = { bevelThickness: 0.014, bevelSize: 0.014, bevelOffset: -0.014, bevelSegments: 3 };
@@ -589,8 +644,7 @@ const pen: Build = async () => {
   base.position.z = -0.01;
   const bed = new Mesh(new ShapeGeometry(new Shape(coffin(0.09))), cream);
   bed.position.z = 0.06;
-  instrument.position.set(0, -0.02, 0.215);
-  tray.add(walls, lining, base, bed, instrument);
+  tray.add(walls, lining, base, bed);
 
   const lid = new Group();
   const block = new Mesh(new ExtrudeGeometry(new Shape(coffin(0)), { depth: 0.2, ...soft }), leather);
@@ -605,28 +659,128 @@ const pen: Build = async () => {
   tray.rotation.z = 0.018;
   lid.position.set(0.69, 0, -0.1);
   lid.rotation.z = -0.03;
-  group.add(tray, lid);
+  table.group.rotation.x = -0.82;
+  table.group.position.set(-0.1, -0.72, 0);
+  table.group.updateMatrix();
+  group.add(tray, lid, table.group, instrument);
+
+  // In the box the cap covers the nib; in use it sits on the other end.
+  const laid = { p: new Vector3(0, 0.18, 0.215).applyAxisAngle(new Vector3(0, 0, 1), tray.rotation.z).add(tray.position), q: new Quaternion().setFromAxisAngle(new Vector3(0, 0, 1), tray.rotation.z) };
+  const held = new Vector3(-0.35, 0.1, 0.75);
+  const up = new Vector3(0, 0, 1).transformDirection(table.group.matrix);
+  const axis = new Vector3(0.3, 0.5, 0.78).transformDirection(table.group.matrix);
+  const writing = grip(axis, up, new Quaternion());
+  const tip = new Vector3(0, (700 - 1412) * PX, 10 * PX);
+  const [nib, home] = [new Vector3(), new Vector3()];
+  let written = 0;
+  const use: Use = (t, dt) => {
+    const away = part(t, 0.04, 0.34);
+    for (const [box, dir] of [[tray, -1], [lid, 1]] as const) {
+      box.visible = away < 0.999;
+      box.scale.setScalar(Math.max(0.001, 1 - away));
+      box.position.set(dir * (0.69 + away * 1.1), -away * 0.5, -0.12 - away * 1.6);
+    }
+    const page = part(t, 0.42, 0.78);
+    table.group.visible = page > 0.001;
+    table.group.scale.setScalar(Math.max(0.001, 0.6 + 0.4 * page));
+    table.group.position.y = lerp(-3.4, -0.72, page);
+    table.group.updateMatrix();
+
+    // Off along the barrel, round the side, and on to the far end.
+    const off = part(t, 0.24, 0.46);
+    const round = part(t, 0.4, 0.64);
+    const post = part(t, 0.6, 0.76);
+    cap.position.set(Math.sin(round * Math.PI) * 0.55, lerp((-112 - off * 640) * PX, (1 - post) * 640 * PX, round), Math.sin(round * Math.PI) * 0.35);
+    cap.rotation.z = Math.PI * (1 - round);
+
+    written = t < 1 ? 0 : Math.min(1, written + dt / 6.5);
+    nib.copy(table.write(written));
+    nib.z += 0.012 + 0.5 * (1 - part(t, 0.8, 1));
+    nib.applyMatrix4(table.group.matrix);
+    const lift = part(t, 0.02, 0.24);
+    const set = part(t, 0.62, 0.98);
+    instrument.quaternion.copy(laid.q).slerp(writing, set);
+    home.copy(tip).applyQuaternion(writing);
+    instrument.position.copy(laid.p).lerp(held, lift).lerp(nib.sub(home), set);
+  };
+  use(0, 0);
+  group.userData.use = use;
+  /** While the nib is moving, every frame counts. */
+  group.userData.busy = () => written > 0 && written < 1;
   return group;
 };
 
 // ---- jacket ----------------------------------------------------------------
 
+/** How far the zip is pulled down, as a share of the jacket's height, and how wide it falls open at the neck. */
+const ZIP = { from: 0.12, to: 0.5, gap: 0.15 };
+
+/** Adds the worn shape: a rounder body, a fuller sleeve and the front falling open. */
+const wear = (g: BufferGeometry, side: 1 | -1, w: number, h: number, columns: number): void => {
+  const rest = g.attributes.position;
+  const shape = new Float32Array(rest.count * 3);
+  for (let i = 0; i < rest.count; i++) {
+    let [x, y, z] = [rest.getX(i), rest.getY(i), rest.getZ(i)];
+    const [u, v] = [x / w, 0.5 - y / h];
+    // Chest and back round out; the hem gathers in a little.
+    const body = Math.max(0, 1 - (u / 0.32) ** 2);
+    // The far side of the hood shows through the neck, so it has to stay behind the form.
+    const neck = side === 1 ? clamp(((0.2 - v) * 1.02 - Math.abs(u)) / 0.012) * clamp((v - 0.05) / 0.05) : 0;
+    z = lerp(z * (1.28 + 0.24 * body * (1 - 0.5 * v)), -0.27, neck);
+    if (side === 1) {
+      const k = clamp((ZIP.to - v) / (ZIP.to - ZIP.from));
+      const near = Math.exp(-((u / 0.13) ** 2));
+      const open = ZIP.gap * k ** 1.25 * near;
+      if (Math.abs(u) > 0.5 / columns) x += Math.sign(u) * open * w * 0.5;
+      z += open * 0.22;
+    }
+    shape.set([x, y, z], i * 3);
+  }
+  const worn = g.clone();
+  worn.setAttribute('position', new BufferAttribute(shape, 3));
+  g.morphAttributes.position = [worn.attributes.position as BufferAttribute];
+};
+
+/** The depth of the cloth nearest a point on the front. */
+const surfaceAt = (p: BufferAttribute | InterleavedBufferAttribute, x: number, y: number): number => {
+  let [near, z] = [Infinity, 0];
+  for (let i = 0; i < p.count; i++) {
+    const d = (p.getX(i) - x) ** 2 + (p.getY(i) - y) ** 2;
+    if (d < near) [near, z] = [d, p.getZ(i)];
+  }
+  return z;
+};
+
+/** Cuts the front along the zip once it is open, so the layer underneath shows. */
+const unzip = (material: MeshPhysicalMaterial, columns: number, worn: { value: number }): void => {
+  material.onBeforeCompile = (shader) => {
+    shader.uniforms.uWorn = worn;
+    shader.fragmentShader = `uniform float uWorn;\n${shader.fragmentShader}`.replace(
+      '#include <map_fragment>',
+      `if (uWorn > .02 && abs(vMapUv.x - .5) < ${(1 / columns).toFixed(5)} && 1. - vMapUv.y < ${ZIP.to.toFixed(3)}) discard;
+      #include <map_fragment>`,
+    );
+  };
+};
+
 const jacket: Build = async (columns) => {
   const group = new Group();
   const H = 2.9;
   const W = (H * 892) / 1114;
-  await Promise.all(
-    ([['front', 1], ['back', -1]] as const).map(async ([name, side]) => {
+  const worn = { value: 0 };
+  const cloth: Mesh[] = [];
+  const [badge] = await Promise.all([
+    pin(columns),
+    ...([['front', 1], ['back', -1]] as const).map(async ([name, side]) => {
       const [shape, map, bumpMap, orm] = await Promise.all([
         loadShape(`jacket-${name}-shape`),
         shop(`jacket-${name}`, true),
         shop(`jacket-${name}`),
         shop(`jacket-${name}-orm`),
       ]);
-      group.add(
-        new Mesh(
-          relief(shape, W, H, 0.34, side, columns),
-          new MeshPhysicalMaterial({
+      const geometry = relief(shape, W, H, 0.34, side, columns);
+      wear(geometry, side, W, H, columns);
+      const material = new MeshPhysicalMaterial({
             map,
             bumpMap,
             bumpScale: 2.2,
@@ -639,18 +793,49 @@ const jacket: Build = async (columns) => {
             sheenColor: new Color('#8d3346'),
             envMapIntensity: 0.8,
             side: DoubleSide,
-          }),
-        ),
-      );
+          });
+      if (side === 1) unzip(material, columns, worn);
+      const mesh = new Mesh(geometry, material);
+      cloth[side === 1 ? 0 : 1] = mesh;
+      group.add(mesh);
     }),
-  );
+  ]);
+  const form = dressForm(brightGold());
+  group.add(form);
+  // Opposite the INKSPIRE crest.
+  const front = cloth[0].geometry.morphAttributes.position![0];
+  const [left, middle, right] = [-0.55, -0.4, -0.25].map((x) => surfaceAt(front, x, 0.5));
+  const chest = Math.max(middle, (left + right) / 2) + 0.045;
+  badge.position.set(-0.4, 0.5, chest);
+  badge.rotation.set(-0.06, -Math.atan2(right - left, 0.3) * 0.5, 0.08);
+  group.add(badge);
+  const use: Use = (t) => {
+    // The form rises into the jacket, which then fills out around it.
+    const rise = part(t, 0, 0.6);
+    form.visible = rise > 0.001;
+    form.position.y = (1 - rise) * -0.5;
+    form.scale.set(lerp(0.7, 1, rise), lerp(0.7, 1, rise), lerp(0.35, 1, rise));
+    worn.value = part(t, 0.18, 0.78);
+    for (const m of cloth) if (m.morphTargetInfluences) m.morphTargetInfluences[0] = worn.value;
+    const pinned = part(t, 0.74, 1);
+    badge.visible = pinned > 0.001;
+    badge.scale.setScalar(0.155 * pinned + 0.0001);
+    badge.position.z = chest + (1 - pinned) * 0.5;
+  };
+  use(0, 0);
+  group.userData.use = use;
   return group;
 };
 
 // ---- mirror ----------------------------------------------------------------
 
 const mirror: Build = async (columns) => {
-  const [shape, map, bumpMap] = await Promise.all([loadShape('mirror-shape'), shop('mirror', true), shop('mirror')]);
+  const [shape, map, bumpMap, ...figures] = await Promise.all([
+    loadShape('mirror-shape'),
+    shop('mirror', true),
+    shop('mirror'),
+    ...['gunungan', 'prince', 'dancer'].map((n) => loadTexture(`shadow/${n}.webp`)),
+  ]);
   const H = 2.98;
   const W = (H * 1042) / 2122;
   const brass = new MeshPhysicalMaterial({
@@ -683,6 +868,11 @@ const mirror: Build = async (columns) => {
   const silver = new MeshPhysicalMaterial({ map: canvasTexture(c, true), metalness: 0.55, roughness: 0.04, clearcoat: 1, clearcoatRoughness: 0.02, envMapIntensity: 1.2 });
   place(new Mesh(oval, silver), 0.01);
   place(new Mesh(oval, new MeshPhysicalMaterial({ color: '#94794f', metalness: 0.8, roughness: 0.45 })), -0.01).rotation.y = Math.PI;
+  const ghosts = apparition(figures);
+  place(ghosts.mesh, 0.014);
+  const use: Use = (t, dt) => ghosts.show(part(t, 0.1, 1), Math.atan2(Math.sin(group.rotation.y), Math.cos(group.rotation.y)) + group.rotation.x * 0.7, dt);
+  use(0, 0);
+  group.userData.use = use;
   return group;
 };
 

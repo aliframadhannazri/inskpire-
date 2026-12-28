@@ -20,6 +20,7 @@ npm run build    # writes dist/, which is what Netlify serves
 
 - `models.ts` builds each piece from real geometry; `relief.ts` raises the jacket and mirror from their outlines, with the edge cut as geometry so no photo fringe can show.
 - `Vitrine.ts` draws them all with one renderer into a plain canvas per item, only while they are on screen. The `<img>` in each figure is the fallback when WebGL is missing.
+- `inuse.ts` holds what each item needs to be shown in use (journal pages, flame, desk and handwriting, tailor's form, figures in the glass). A builder sets `group.userData.use(t, dt)`, where `t` runs from 0 (studio) to 1 (in use); `IN_USE` in `Vitrine.ts` sets the view and timing. The switch and the one-line tips are in `src/ui/merch.ts` and `src/data/content.ts`.
 - `tools/merch.py <photo folder>` turns the product photos (kept in the team's Drive) into the textures in `public/tex/shop`.
 
 ## The shadow theatre behind the page

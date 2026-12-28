@@ -1,7 +1,8 @@
 import { DirectionalLight, Group, NeutralToneMapping, PerspectiveCamera, Scene, WebGLRenderer } from 'three';
 import { buildEnvironment } from '../environment';
-import { clamp, damp } from '../math';
+import { clamp, damp, lerp, smooth } from '../math';
 import { pickQuality } from '../quality';
+import type { Use } from './inuse';
 import { BUILDERS, type ModelId } from './models';
 
 /** How each piece is first shown: its size, the height it is seen from and its resting turn. */
@@ -11,12 +12,21 @@ const VIEW: Record<ModelId, { width: number; height: number; tilt: number; yaw: 
   later: { width: 2.5, height: 3.1, tilt: 0.06, yaw: -0.36 },
   pin: { width: 2.62, height: 1.62, tilt: 0.05, yaw: 0.3 },
   diary: { width: 2.5, height: 3.45, tilt: 0.16, yaw: 0.5 },
-  candle: { width: 3.1, height: 2.5, tilt: 0.24, yaw: 0 },
+  candle: { width: 2.6, height: 2.95, tilt: 0.24, yaw: 0 },
   pen: { width: 2.95, height: 3.05, tilt: 0.12, yaw: -0.3 },
   jacket: { width: 2.5, height: 3, tilt: 0.04, yaw: -0.38 },
   mirror: { width: 1.6, height: 3.05, tilt: 0.04, yaw: 0.36 },
   wave: { width: 5, height: 2.1, tilt: 0.42, yaw: 0.3 },
   emblem: { width: 3.8, height: 3.8, tilt: 0.05, yaw: 0 },
+};
+
+/** The same, while a piece is being used, with how far it rocks, how many seconds the change takes and the extra room its parts need on the way. */
+const IN_USE: Partial<Record<ModelId, { width: number; height: number; tilt: number; yaw: number; y: number; sway: number; time: number; room?: number }>> = {
+  diary: { width: 3.9, height: 3.95, tilt: 0.5, yaw: 0.1, y: 0.12, sway: 0.1, time: 2.2, room: 1.1 },
+  candle: { width: 3.2, height: 3.05, tilt: 0.24, yaw: 0, y: -0.2, sway: 0.12, time: 2.4, room: 1.2 },
+  pen: { width: 3, height: 3.15, tilt: 0.1, yaw: 0, y: -0.08, sway: 0.06, time: 3.4, room: 0.5 },
+  jacket: { width: 2.6, height: 3.5, tilt: 0.05, yaw: 0.24, y: 0.08, sway: 0.24, time: 2 },
+  mirror: { width: 1.6, height: 3.05, tilt: 0.04, yaw: 0, y: 0, sway: 0.52, time: 1.1 },
 };
 
 const FOV = 20;
@@ -44,6 +54,12 @@ interface Piece {
   phase: number;
   dragging: boolean;
   dirty: boolean;
+  /** Whether it should be in use, and how far along the change is. */
+  using: boolean;
+  t: number;
+  /** The turn it is heading for after a change, until the reader takes hold. */
+  aim: number | null;
+  glow: HTMLElement | null;
 }
 
 /**
@@ -105,20 +121,26 @@ export class Vitrine {
     const piece: Piece = {
       id, figure, canvas, ctx, model: null, requested: false, visible: false, width: 0, height: 0,
       yaw: VIEW[id].yaw, pitch: 0, velocity: 0, idle: 0, phase: i * 1.7, dragging: false, dirty: true,
+      using: false, t: 0, aim: null, glow: figure.parentElement?.querySelector<HTMLElement>('.ware-glow') ?? null,
     };
+    figure.addEventListener('use', () => this.use(piece));
     let pointer = -1;
     let x = 0;
     let y = 0;
+    let travel = 0;
     figure.addEventListener('pointerdown', (e) => {
       if (pointer !== -1 || e.button !== 0 || !piece.model) return;
       pointer = e.pointerId;
       [x, y] = [e.clientX, e.clientY];
       figure.setPointerCapture(pointer);
       piece.dragging = true;
+      piece.aim = null;
+      travel = 0;
       piece.velocity = 0;
     });
     figure.addEventListener('pointermove', (e) => {
       if (e.pointerId !== pointer) return;
+      travel += Math.abs(e.clientX - x) + Math.abs(e.clientY - y);
       const turn = ((e.clientX - x) / Math.max(200, piece.width)) * Math.PI * 1.25;
       piece.yaw += turn;
       piece.velocity = turn * 60;
@@ -133,16 +155,42 @@ export class Vitrine {
       piece.dragging = false;
       piece.velocity = clamp(piece.velocity, -7, 7);
     };
-    figure.addEventListener('pointerup', stop);
+    figure.addEventListener('pointerup', (e) => {
+      if (e.pointerId === pointer && travel < 8) figure.dispatchEvent(new Event('tap'));
+      stop(e);
+    });
     figure.addEventListener('pointercancel', stop);
     figure.addEventListener('keydown', (e) => {
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
       e.preventDefault();
+      piece.aim = null;
       piece.velocity = e.key === 'ArrowRight' ? 2.4 : -2.4;
       piece.idle = 0;
       piece.dirty = true;
     });
     return piece;
+  }
+
+  /** Starts the change to or from being used, turning the short way round to its best side. */
+  private use(piece: Piece): void {
+    const view = IN_USE[piece.id];
+    if (!view) return;
+    piece.using = piece.figure.dataset.using === 'true';
+    const goal = piece.using ? view.yaw : VIEW[piece.id].yaw;
+    piece.aim = goal + Math.round((piece.yaw - goal) / (Math.PI * 2)) * Math.PI * 2;
+    piece.velocity = 0;
+    piece.dirty = true;
+    if (!this.still) return;
+    piece.t = piece.using ? 1 : 0;
+    piece.yaw = piece.aim;
+    piece.aim = null;
+    this.pose(piece, 60);
+  }
+
+  private pose(piece: Piece, dt: number): void {
+    const use = piece.model?.userData.use as Use | undefined;
+    use?.(piece.t, dt);
+    if (piece.glow) piece.glow.style.opacity = String(piece.model?.userData.glow ?? 0);
   }
 
   private load(piece: Piece): void {
@@ -156,6 +204,7 @@ export class Vitrine {
         model.visible = false;
         this.scene.add(model);
         this.measure(piece);
+        this.use(piece);
         this.draw(piece);
         piece.figure.classList.add('is-3d');
       })
@@ -176,7 +225,12 @@ export class Vitrine {
   private draw(piece: Piece): void {
     const { model, canvas } = piece;
     if (!model || !canvas.width) return;
-    const view = VIEW[piece.id];
+    const rest = VIEW[piece.id];
+    const used = IN_USE[piece.id];
+    const k = smooth(piece.t);
+    const mix = (a: number, b: number | undefined) => lerp(a, b ?? a, k);
+    const room = (used?.room ?? 0) * Math.sin(Math.PI * piece.t ** 0.75);
+    const view = { width: mix(rest.width, used?.width), height: mix(rest.height, used?.height) + room, tilt: mix(rest.tilt, used?.tilt) };
     if (canvas.width > this.size.w || canvas.height > this.size.h) {
       this.size.w = Math.max(this.size.w, canvas.width);
       this.size.h = Math.max(this.size.h, canvas.height);
@@ -189,8 +243,9 @@ export class Vitrine {
     this.camera.updateProjectionMatrix();
     this.camera.position.set(0, Math.sin(view.tilt) * distance, Math.cos(view.tilt) * distance);
     this.camera.lookAt(0, 0, 0);
-    const sway = this.still || SPIN[piece.id] ? 0 : Math.sin(piece.phase) * 0.2 * clamp(piece.idle / 2);
+    const sway = this.still || SPIN[piece.id] ? 0 : Math.sin(piece.phase) * mix(0.2, used?.sway) * clamp(piece.idle / 2);
     model.rotation.set(piece.pitch, piece.yaw + sway, 0);
+    model.position.y = mix(0, used?.y);
     model.visible = true;
     this.renderer.setViewport(0, 0, canvas.width, canvas.height);
     this.renderer.setScissor(0, 0, canvas.width, canvas.height);
@@ -220,12 +275,26 @@ export class Vitrine {
           piece.phase += dt * 0.55 * clamp(piece.idle / 2);
         }
       }
+      const used = IN_USE[piece.id];
+      let busy = false;
+      if (used && !this.still) {
+        const goal = piece.using ? 1 : 0;
+        busy = piece.t !== goal;
+        // Putting things back is quicker than taking them out.
+        if (busy) piece.t = piece.using ? Math.min(1, piece.t + dt / used.time) : Math.max(0, piece.t - (dt * 1.5) / used.time);
+        if (busy || piece.t) this.pose(piece, dt);
+        busy ||= Boolean((piece.model.userData.busy as (() => boolean) | undefined)?.());
+        if (piece.aim !== null) {
+          piece.yaw = damp(piece.yaw, piece.aim, 3.2, dt);
+          if (Math.abs(piece.yaw - piece.aim) < 0.002) piece.aim = null;
+        }
+      }
       const tick = piece.model.userData.tick as Tick | undefined;
       const heard = piece.id === 'wave' ? levels : null;
       if (!this.still || heard) tick?.(dt, heard);
       if (!this.still) piece.yaw += (SPIN[piece.id] ?? 0) * dt;
       // A piece at rest only sways, which half the frames can carry.
-      if (spinning || heard || piece.dirty || (!this.still && this.odd)) this.draw(piece);
+      if (spinning || busy || heard || piece.dirty || (!this.still && this.odd)) this.draw(piece);
     }
   }
 }
