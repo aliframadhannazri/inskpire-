@@ -9,18 +9,18 @@ export const SPEEDS = [1, 1.25, 1.5] as const;
 
 export const VOICE_STYLES = {
   warm: {
-    label: 'Warm Storyteller',
+    label: ['Warm Storyteller', 'Pencerita Mesra'],
     pitch: 0.92,
     rate: 0.92,
-    prefer: ['Google UK English Female', 'Hazel', 'Sonia', 'Libby', 'Serena', 'Karen', 'Samantha', 'Female'],
-    lang: 'en-GB',
+    prefer: ['Yasmin', 'Amira', 'Google Bahasa Indonesia', 'Gadis', 'Damayanti', 'Female'],
+    lang: 'ms-MY',
   },
   clear: {
-    label: 'Clear Narrator',
+    label: ['Clear Narrator', 'Narator Jelas'],
     pitch: 1.0,
     rate: 1.0,
-    prefer: ['Google US English', 'Zira', 'Aria', 'Jenny', 'Daniel', 'David', 'Alex'],
-    lang: 'en-US',
+    prefer: ['Osman', 'Google Bahasa Indonesia', 'Ardi', 'Andika', 'Male'],
+    lang: 'ms-MY',
   },
 } as const;
 export type VoiceStyle = keyof typeof VOICE_STYLES;
@@ -50,14 +50,21 @@ async function voices(): Promise<Speech.Voice[]> {
   return [];
 }
 
+// The stories are in Bahasa Melayu, so a Malay voice is used first, then Indonesian
+// (close enough to read BM well), and only then whatever English voice the device has.
 async function pickVoice(style: VoiceStyle): Promise<string | undefined> {
-  const all = (await voices()).filter((v) => v.language?.toLowerCase().startsWith('en'));
+  const list = await voices();
   const s = VOICE_STYLES[style];
-  for (const name of s.prefer) {
-    const hit = all.find((v) => v.name?.includes(name));
-    if (hit) return hit.identifier;
+  for (const prefix of ['ms', 'id', 'en']) {
+    const all = list.filter((v) => v.language?.toLowerCase().startsWith(prefix));
+    if (!all.length) continue;
+    for (const name of s.prefer) {
+      const hit = all.find((v) => v.name?.includes(name));
+      if (hit) return hit.identifier;
+    }
+    return all[0].identifier;
   }
-  return (all.find((v) => v.language?.replace('_', '-') === s.lang) ?? all[0])?.identifier;
+  return undefined;
 }
 
 export type NarratorStatus = 'idle' | 'playing' | 'paused' | 'done';
@@ -114,7 +121,7 @@ export function useNarrator(paragraphs: string[]) {
         },
         onError: () => {
           if (g !== gen.current) return;
-          setError('This device could not play the voice. Try another browser, or check the sound is on.');
+          setError('voice');
           setStatus('paused');
         },
       });

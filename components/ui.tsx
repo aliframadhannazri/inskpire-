@@ -12,7 +12,38 @@ import {
   View,
   ViewStyle,
 } from 'react-native';
-import { colors, fonts, maxWidth, radius, space } from '@/constants/theme';
+import { LinearGradient } from 'expo-linear-gradient';
+import { colors, fonts, gradients, maxWidth, radius, space } from '@/constants/theme';
+
+/** The website's burgundy gradient (or another from constants/theme). */
+export function Gradient({
+  children,
+  style,
+  kind = 'brand',
+  horizontal,
+}: {
+  children?: ReactNode;
+  style?: StyleProp<ViewStyle>;
+  kind?: keyof typeof gradients;
+  horizontal?: boolean;
+}) {
+  const g = gradients[kind];
+  return (
+    <LinearGradient
+      colors={g.colors as unknown as [string, string, ...string[]]}
+      locations={g.locations as unknown as [number, number, ...number[]]}
+      start={{ x: 0, y: 0 }}
+      end={horizontal ? { x: 1, y: 0 } : kind === 'blush' ? { x: 0, y: 1 } : { x: 1, y: 1 }}
+      style={style}>
+      {children}
+    </LinearGradient>
+  );
+}
+
+/** Faint pink fade at the top of light screens, like the website's light bands. */
+function Blush() {
+  return <Gradient kind="blush" style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 320 }} />;
+}
 
 /** Custom fonts carry their own weight, so map a requested fontWeight to the matching Inter file. */
 function sans(style?: StyleProp<TextStyle>): TextStyle {
@@ -38,11 +69,20 @@ export function Screen({
   wide?: boolean;
 }) {
   const inner = [!wide && styles.column, !wide && styles.pad, style];
-  if (!scroll) return <View style={[styles.screen, ...inner]}>{children}</View>;
+  if (!scroll)
+    return (
+      <View style={styles.screen}>
+        <Blush />
+        <View style={[{ flex: 1 }, ...inner]}>{children}</View>
+      </View>
+    );
   return (
-    <ScrollView style={styles.screen} contentContainerStyle={[...inner, { paddingBottom: 64 }]}>
-      {children}
-    </ScrollView>
+    <View style={styles.screen}>
+      <Blush />
+      <ScrollView style={{ flex: 1 }} contentContainerStyle={[...inner, { paddingBottom: 64 }]}>
+        {children}
+      </ScrollView>
+    </View>
   );
 }
 
@@ -103,23 +143,28 @@ export function Rule({ ornament, style, color = colors.line }: { ornament?: bool
 export function SectionHeader({
   kicker,
   title,
+  subtitle,
   action,
   onAction,
   dark,
 }: {
   kicker?: string;
   title: string;
+  subtitle?: string;
   action?: string;
   onAction?: () => void;
   dark?: boolean;
 }) {
   return (
     <View style={{ marginTop: space.xxl, marginBottom: space.lg }}>
-      {kicker ? <Kicker color={colors.gold}>{kicker}</Kicker> : null}
+      {kicker ? <Kicker color={dark ? colors.gold : colors.crimson}>{kicker}</Kicker> : null}
       <View style={{ flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', gap: space.md }}>
         <Text style={[styles.sectionTitle, dark && { color: colors.parchment }]}>{title}</Text>
         {action && onAction ? <LinkText label={action} onPress={onAction} light={dark} /> : null}
       </View>
+      {subtitle ? (
+        <Text style={{ fontFamily: fonts.sans, fontSize: 15, lineHeight: 22, color: dark ? 'rgba(246,241,231,0.8)' : colors.muted, marginTop: 4 }}>{subtitle}</Text>
+      ) : null}
       <View style={{ height: 1, backgroundColor: dark ? 'rgba(246,241,231,0.25)' : colors.ink, marginTop: space.sm }} />
     </View>
   );
@@ -161,11 +206,11 @@ export function Button({
   style?: StyleProp<ViewStyle>;
 }) {
   const map = {
-    primary: [colors.plum, colors.plum, colors.parchment],
+    primary: [colors.crimson, colors.crimson, '#fff'],
     secondary: ['transparent', colors.ink, colors.ink],
     danger: [colors.danger, colors.danger, '#fff'],
-    gold: [colors.gold, colors.gold, colors.plumDeep],
-    light: ['transparent', colors.parchment, colors.parchment],
+    gold: [colors.crimson, colors.crimson, '#fff'],
+    light: [colors.parchment, colors.parchment, colors.burgundy],
   } as const;
   const [bg, border, fg] = map[variant];
   return (
@@ -189,7 +234,7 @@ export function Field({ label, hint, ...props }: TextInputProps & { label: strin
     <View style={{ marginBottom: space.lg }}>
       <Text style={styles.label}>{label}</Text>
       <TextInput
-        placeholderTextColor="#A39886"
+        placeholderTextColor="#9A9490"
         {...props}
         style={[styles.input, props.multiline && { minHeight: 120, textAlignVertical: 'top' }, props.style]}
       />
@@ -200,15 +245,14 @@ export function Field({ label, hint, ...props }: TextInputProps & { label: strin
 
 export function Chip({ label, selected, onPress }: { label: string; selected?: boolean; onPress?: () => void }) {
   return (
-    <Pressable
-      onPress={onPress}
-      style={[styles.chip, selected && { backgroundColor: colors.ink, borderColor: colors.ink }]}>
+    <Pressable onPress={onPress} style={[styles.chip, selected && { borderColor: colors.rose, overflow: 'hidden' }]}>
+      {selected && <Gradient kind="header" style={StyleSheet.absoluteFill} />}
       <Text style={[styles.chipText, { color: selected ? colors.parchment : colors.ink }]}>{label}</Text>
     </Pressable>
   );
 }
 
-/** Category tag, e.g. "Malay heritage". Outline style, like a magazine section marker. */
+/** Category tag, e.g. "Malay Chronicles". Outline style, like a magazine section marker. */
 export function Tag({ label, color = colors.plum, solid }: { label: string; color?: string; solid?: boolean }) {
   return (
     <View
@@ -229,7 +273,7 @@ export function Badge({ label, tone = 'neutral' }: { label: string; tone?: 'neut
   const map = {
     neutral: [colors.line, colors.ink],
     good: ['#E1ECE3', colors.success],
-    warn: [colors.goldSoft, '#6E521C'],
+    warn: [colors.goldSoft, '#7F1D1D'],
     bad: ['#F4DEDB', colors.danger],
   } as const;
   const [bg, fg] = map[tone];
@@ -265,7 +309,7 @@ export function ErrorText({ text }: { text: string | null }) {
 export function PlaceholderNote({ text }: { text: string }) {
   return (
     <View style={{ borderLeftWidth: 2, borderLeftColor: colors.gold, paddingLeft: 10, paddingVertical: 4, marginVertical: space.sm }}>
-      <Text style={{ fontFamily: fonts.sansMedium, fontSize: 12, color: '#7A6234' }}>{text}</Text>
+      <Text style={{ fontFamily: fonts.sansMedium, fontSize: 12, color: colors.burgundy }}>{text}</Text>
     </View>
   );
 }
@@ -279,7 +323,7 @@ const styles = StyleSheet.create({
     fontSize: 11,
     letterSpacing: 2.4,
     textTransform: 'uppercase',
-    color: colors.plum,
+    color: colors.rose,
     marginBottom: space.sm,
   },
   display: { fontFamily: fonts.display, fontSize: 40, lineHeight: 46, color: colors.ink },
@@ -287,7 +331,7 @@ const styles = StyleSheet.create({
   heading: { fontFamily: fonts.displaySemi, fontSize: 20, lineHeight: 26, color: colors.ink, marginTop: space.xl, marginBottom: space.sm },
   sectionTitle: { fontFamily: fonts.display, fontSize: 24, lineHeight: 30, color: colors.ink, flexShrink: 1 },
   body: { fontSize: 15, lineHeight: 24, color: colors.ink },
-  link: { fontFamily: fonts.sansSemi, fontSize: 12, letterSpacing: 1.2, textTransform: 'uppercase', color: colors.plum },
+  link: { fontFamily: fonts.sansSemi, fontSize: 12, letterSpacing: 1.2, textTransform: 'uppercase', color: colors.rose },
   card: {
     backgroundColor: colors.card,
     borderRadius: radius,
@@ -297,14 +341,16 @@ const styles = StyleSheet.create({
     borderColor: colors.line,
   },
   button: {
-    paddingVertical: 14,
-    paddingHorizontal: space.xl,
-    borderRadius: 2,
+    minHeight: 46,
+    justifyContent: 'center',
+    paddingVertical: 12,
+    paddingHorizontal: 22,
+    borderRadius: 999,
+    borderWidth: 1.5,
     alignItems: 'center',
-    borderWidth: 1,
     marginVertical: space.xs,
   },
-  buttonText: { fontFamily: fonts.sansSemi, fontSize: 13, letterSpacing: 1.6, textTransform: 'uppercase' },
+  buttonText: { fontFamily: fonts.sansSemi, fontSize: 15 },
   label: { fontFamily: fonts.sansSemi, fontSize: 11, letterSpacing: 1.8, color: colors.muted, marginBottom: 6, textTransform: 'uppercase' },
   hint: { fontFamily: fonts.sans, fontSize: 12, color: colors.muted, marginTop: space.xs },
   input: {

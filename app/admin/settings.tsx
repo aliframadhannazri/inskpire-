@@ -51,7 +51,7 @@ export default function Settings() {
         <Field label="Delivery fee (RM)" value={fee} onChangeText={setFee} keyboardType="decimal-pad" />
         <Row style={{ marginBottom: 8 }}>
           <Switch value={pickup} onValueChange={setPickup} />
-          <Body>Offer campus pickup</Body>
+          <Body>Offer self pickup</Body>
         </Row>
         <Field label="Pickup location" value={location} onChangeText={setLocation} />
         <Field label="Story minimum words" value={minW} onChangeText={setMinW} keyboardType="number-pad" />

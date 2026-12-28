@@ -69,10 +69,9 @@ export function LangToggle({ dark }: { dark?: boolean }) {
 
 /** Culture group names, as on the website's filter. */
 export const CATEGORY_LABEL: Record<string, [string, string]> = {
-  'Malay heritage': ['Malay heritage', 'Warisan Melayu'],
-  'Chinese heritage': ['Chinese heritage', 'Warisan Cina'],
-  'Indian heritage': ['Indian heritage', 'Warisan India'],
-  'Jendela Loka': ['Jendela Loka · the world', 'Jendela Loka'],
+  'Malay Chronicles': ['Malay Segment', 'Segmen Melayu'],
+  'Chinese Chronicles': ['Chinese Segment', 'Segmen Cina'],
+  'Indian Chronicles': ['Indian Segment', 'Segmen India'],
 };
 
 export function useCategoryLabel() {
