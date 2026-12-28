@@ -8,6 +8,8 @@ interface Order {
   kind: 'issue' | 'merch';
   name: Bilingual;
   price: string;
+  /** Set where the price depends on where it is sent. */
+  regions?: { west: string; east: string };
 }
 
 type Step = 'form' | 'busy' | 'done';
@@ -29,6 +31,7 @@ export class Checkout {
     this.dialog.addEventListener('close', () => clearTimeout(this.timer));
     this.form.addEventListener('change', () => {
       $('.pay-bank', this.dialog).hidden = new FormData(this.form).get('method') !== 'fpx';
+      this.quote();
     });
     this.form.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -45,9 +48,23 @@ export class Checkout {
     this.order = order;
     this.page = page;
     $('[data-step-name="form"] h2', this.dialog).innerHTML = bi(order.name);
-    $('.pay-price', this.dialog).textContent = order.price;
+    const { regions } = order;
+    $('.pay-region', this.dialog).hidden = !regions;
+    if (regions) {
+      $<HTMLInputElement>('[name="region"][value="west"]', this.form).checked = true;
+      $$('.pay-region b', this.dialog).forEach((el, i) => (el.textContent = i ? regions.east : regions.west));
+    }
+    this.quote();
     this.step('form');
     this.dialog.showModal();
+  }
+
+  /** Shows the price for the place chosen. */
+  private quote(): void {
+    if (!this.order) return;
+    const { regions, price } = this.order;
+    const east = new FormData(this.form).get('region') === 'east';
+    $('.pay-price', this.dialog).textContent = regions ? regions[east ? 'east' : 'west'] : price;
   }
 
   private step(name: Step): void {

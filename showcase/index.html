@@ -129,14 +129,15 @@
           <p class="edition-kind">{{Edisi Cetak &amp; Digital. Kini di pasaran.||Print &amp; Digital Edition. Available now.}}</p>
           <p>{{25 pantang larang Melayu, Cina dan India, dikupas dalam 72 halaman.||25 Malay, Chinese and Indian taboos, unpacked across 72 pages.}}</p>
           <dl>
-            <div><dt>{{Naskhah bercetak||Hardcopy}}</dt><dd>RM19.90</dd></div>
+            <div><dt>{{Naskhah bercetak, Semenanjung||Hardcopy, Peninsular Malaysia}}</dt><dd>RM19.90</dd></div>
+            <div><dt>{{Naskhah bercetak, Sabah &amp; Sarawak||Hardcopy, Sabah &amp; Sarawak}}</dt><dd>RM21.90</dd></div>
             <div><dt>{{Edisi digital penuh||Full digital issue}}</dt><dd>RM13.90</dd></div>
           </dl>
           <div class="edition-acts">
             <button type="button" class="btn btn-white" id="buy-print" data-magnetic><span>{{Dapatkan Sekarang||Order Now}}</span></button>
             <button type="button" class="link" data-open-issue></button>
           </div>
-          <small>{{Harga naskhah sama di Semenanjung, Sabah dan Sarawak.||Same hardcopy price in Peninsular Malaysia, Sabah and Sarawak.}}</small>
+          <small>{{Harga edisi digital sama di seluruh Malaysia.||The digital issue is one price across Malaysia.}}</small>
         </div>
       </article>
       <aside class="gift">
@@ -285,6 +286,11 @@
     <h2></h2>
     <p class="pay-price"></p>
     <form>
+      <fieldset class="pay-region" hidden>
+        <legend>{{Hantar ke||Deliver to}}</legend>
+        <label><input type="radio" name="region" value="west" checked><span>{{Semenanjung||Peninsular Malaysia}}</span><b></b></label>
+        <label><input type="radio" name="region" value="east"><span>Sabah &amp; Sarawak</span><b></b></label>
+      </fieldset>
       <fieldset>
         <legend>{{Cara bayaran||Payment method}}</legend>
         <label><input type="radio" name="method" value="fpx" checked><span>{{Perbankan dalam talian FPX||FPX online banking}}</span></label>

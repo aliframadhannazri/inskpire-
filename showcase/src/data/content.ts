@@ -76,10 +76,11 @@ export const MERCH: Merch[] = [
   },
 ];
 
-/** The printed magazine, at one price across Malaysia. */
+/** The printed magazine. Sabah and Sarawak pay more than the peninsula. */
 export const PRINT = {
   name: { ms: 'SIRAT Isu 01, edisi bercetak + pin percuma', en: 'SIRAT Issue 01 in print + free pin' },
   price: 'RM19.90',
+  regions: { west: 'RM19.90', east: 'RM21.90' },
 };
 
 /** The digital issue, which opens the reading room. */
