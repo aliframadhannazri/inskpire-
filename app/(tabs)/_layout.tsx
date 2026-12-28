@@ -47,6 +47,7 @@ export default function TabLayout() {
   const { t, lang } = useLang();
   return (
     <Tabs
+      detachInactiveScreens
       screenOptions={{
         tabBarActiveTintColor: colors.rose,
         tabBarInactiveTintColor: '#8A8482',

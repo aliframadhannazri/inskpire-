@@ -41,7 +41,7 @@ function setLang(l){document.documentElement.lang=l;document.getElementById('hin
 addEventListener('message',function(e){if(e.data&&e.data.inkspireLang)setLang(e.data.inkspireLang)});
 setLang(location.hash==='#en'?'en':'ms');
 </script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="three.min.js"></script>
 <script>
 ${js}
 </script>
