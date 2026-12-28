@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ActivityIndicator, Modal, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import { Button, Gradient, Kicker } from '@/components/ui';
 import { colors, fonts, space } from '@/constants/theme';
@@ -33,6 +33,7 @@ export function MockCheckout({
   visible,
   kind,
   lines,
+  options,
   onClose,
   onPaid,
   onDone,
@@ -42,6 +43,8 @@ export function MockCheckout({
   /** 'issue' unlocks SIRAT 01; 'order' confirms a merch order. */
   kind: 'issue' | 'order';
   lines: CheckoutLine[];
+  /** Choices shown above the payment methods, such as the delivery region. */
+  options?: ReactNode;
   onClose: () => void;
   /** Called once the simulated payment goes through. */
   onPaid?: () => void;
@@ -162,6 +165,7 @@ export function MockCheckout({
           <ScrollView contentContainerStyle={{ padding: space.lg }} keyboardShouldPersistTaps="handled">
             {stage === 'form' && (
               <>
+                {options}
                 <View style={{ flexDirection: 'row', gap: space.sm, marginBottom: space.lg }}>
                   {(
                     [

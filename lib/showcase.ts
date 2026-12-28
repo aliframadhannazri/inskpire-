@@ -161,8 +161,13 @@ export const HERO = {
   ] as [string, string],
 };
 
-/** Printed and digital editions, same prices as the website. */
-export const PRINT_PRICE = 'RM19.90';
+/** Hardcopy price by delivery region. Same prices as the website. */
+export const PRINT_REGIONS = [
+  { id: 'peninsular', name: ['Peninsular Malaysia', 'Semenanjung'] as [string, string], price: 'RM19.90', cents: 1990 },
+  { id: 'east', name: ['Sabah & Sarawak', 'Sabah & Sarawak'] as [string, string], price: 'RM21.90', cents: 2190 },
+] as const;
+
+/** Digital edition, one price everywhere. */
 export const DIGITAL_PRICE = 'RM13.90';
 
 export const PIN = {

@@ -7,7 +7,7 @@ import { Button, Column, Gradient, Kicker } from '@/components/ui';
 import { colors, fonts, maxWidth, space } from '@/constants/theme';
 import { useLang } from '@/lib/i18n';
 import { MOCK_PAGES } from '@/lib/mockIssue';
-import { DIGITAL_PRICE, FEATURE, FEATURE_STORY_ID, HERO, HOUSES, NEXT_ISSUES, PIN, PRINT_PRICE, type House } from '@/lib/showcase';
+import { DIGITAL_PRICE, FEATURE, FEATURE_STORY_ID, HERO, HOUSES, NEXT_ISSUES, PIN, PRINT_REGIONS, type House } from '@/lib/showcase';
 
 const PAPER = colors.parchment;
 const PAPER_SOFT = 'rgba(245,242,235,0.82)';
@@ -178,6 +178,7 @@ export function Editions() {
   const { width } = useWindowDimensions();
   const wide = width >= 760;
   const [open, setOpen] = useState(false);
+  const [region, setRegion] = useState<(typeof PRINT_REGIONS)[number]>(PRINT_REGIONS[0]);
   return (
     <View style={{ marginTop: space.xxl }}>
       <Kicker color={colors.crimson}>{t('The Publication', 'Naskhah Penerbitan')}</Kicker>
@@ -200,11 +201,11 @@ export function Editions() {
           </Text>
           <View style={{ marginTop: space.md, borderTopWidth: 1, borderTopColor: 'rgba(245,242,235,0.2)' }}>
             {[
-              [t('Hardcopy', 'Naskhah bercetak'), PRINT_PRICE],
+              ...PRINT_REGIONS.map((r) => [`${t('Hardcopy', 'Naskhah bercetak')}, ${pick(t, r.name)}`, r.price]),
               [t('Full digital issue', 'Edisi digital penuh'), DIGITAL_PRICE],
             ].map(([k, v]) => (
-              <View key={k} style={{ flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: 'rgba(245,242,235,0.2)' }}>
-                <Text style={{ fontFamily: fonts.sansMedium, fontSize: 15, color: PAPER }}>{k}</Text>
+              <View key={k} style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: space.md, paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: 'rgba(245,242,235,0.2)' }}>
+                <Text style={{ flex: 1, fontFamily: fonts.sansMedium, fontSize: 15, color: PAPER }}>{k}</Text>
                 <Text style={{ fontFamily: fonts.display, fontSize: 18, color: PAPER }}>{v}</Text>
               </View>
             ))}
@@ -214,7 +215,7 @@ export function Editions() {
             <Button title={t(`Unlock digital · ${DIGITAL_PRICE}`, `Buka digital · ${DIGITAL_PRICE}`)} variant="gold" onPress={() => router.push('/read')} />
           </View>
           <Text style={{ fontFamily: fonts.sans, fontSize: 12, color: PAPER_FAINT, marginTop: space.sm }}>
-            {t('Same hardcopy price in Peninsular Malaysia, Sabah and Sarawak.', 'Harga naskhah sama di Semenanjung, Sabah dan Sarawak.')}
+            {t('Hardcopy price depends on where it is delivered.', 'Harga naskhah bercetak mengikut kawasan penghantaran.')}
           </Text>
         </View>
       </Gradient>
@@ -245,9 +246,30 @@ export function Editions() {
         visible={open}
         kind="order"
         lines={[
-          { label: t('SIRAT Issue 01 in print', 'SIRAT Isu 01, edisi bercetak'), amount_cents: 1990 },
+          { label: t('SIRAT Issue 01 in print', 'SIRAT Isu 01, edisi bercetak'), amount_cents: region.cents },
           { label: t('SIRAT Moth Enamel Pin (first 100 readers)', 'Pin Enamel Rama-rama SIRAT (100 pembeli terawal)'), amount_cents: 0 },
         ]}
+        options={
+          <View style={{ marginBottom: space.lg }}>
+            <Text style={{ fontFamily: fonts.sansSemi, fontSize: 13, color: colors.ink, marginBottom: 6 }}>{t('Deliver to', 'Hantar ke')}</Text>
+            <View accessibilityRole="radiogroup" style={{ flexDirection: 'row', gap: space.sm }}>
+              {PRINT_REGIONS.map((r) => {
+                const on = r.id === region.id;
+                return (
+                  <Pressable
+                    key={r.id}
+                    onPress={() => setRegion(r)}
+                    accessibilityRole="radio"
+                    accessibilityState={{ checked: on }}
+                    style={{ flex: 1, minHeight: 58, borderRadius: 12, borderWidth: 1.5, borderColor: on ? colors.rose : colors.line, backgroundColor: on ? colors.accentSoft : 'transparent', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 6 }}>
+                    <Text style={{ fontFamily: fonts.sansMedium, fontSize: 13, color: on ? colors.rose : colors.ink, textAlign: 'center' }}>{pick(t, r.name)}</Text>
+                    <Text style={{ fontFamily: fonts.sansBold, fontSize: 14, color: on ? colors.rose : colors.ink }}>{r.price}</Text>
+                  </Pressable>
+                );
+              })}
+            </View>
+          </View>
+        }
         onClose={() => setOpen(false)}
       />
     </View>
