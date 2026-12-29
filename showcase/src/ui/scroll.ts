@@ -1,21 +1,26 @@
 import Lenis from 'lenis';
-import { reducedMotion } from './dom';
+import { isStill, watchFlat } from '../a11y/prefs';
 
 /**
  * Inertial scrolling for wheels and trackpads. Touch keeps the phone's own
  * momentum, and reduced motion keeps the browser's default.
  */
 export class Scroll {
-  private readonly lenis: Lenis | null;
+  private lenis: Lenis | null = null;
 
   constructor() {
-    this.lenis = reducedMotion ? null : new Lenis({ lerp: 0.095, wheelMultiplier: 0.95, prevent: (node) => node.closest('dialog') !== null });
+    watchFlat(() => {
+      this.lenis?.destroy();
+      this.lenis = isStill() ? null : new Lenis({ lerp: 0.095, wheelMultiplier: 0.95, prevent: (node) => node.closest('dialog, #oku, .script-body') !== null });
+    });
     document.addEventListener('click', (e) => {
       const link = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
       const target = link && document.querySelector<HTMLElement>(link.getAttribute('href') ?? '');
       if (!link || !target) return;
       e.preventDefault();
       this.to(target);
+      // The keyboard goes where the page went.
+      if (target.matches('main')) target.focus({ preventScroll: true });
       history.replaceState(null, '', link.hash);
     });
   }

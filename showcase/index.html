@@ -17,12 +17,21 @@
   <script>
     // Set the saved language before first paint so nothing swaps in front of the reader.
     try { if (localStorage.getItem('inkspire-lang') === 'en') { document.documentElement.dataset.lang = document.documentElement.lang = 'en'; } } catch (e) {}
+    // The same for the accessibility settings. src/a11y/prefs.ts keeps them up to date.
+    try {
+      var r = document.documentElement, p = JSON.parse(localStorage.getItem('inkspire-oku') || '{}');
+      var still = typeof p.still === 'boolean' ? p.still : matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (p.size === 125 || p.size === 150) r.dataset.size = p.size;
+      if (p.contrast) r.classList.add('hc');
+      if (p.dyslexia) r.classList.add('dys');
+      if (still || p.contrast || p.size === 150) r.classList.add('flat', 'no-gl');
+    } catch (e) {}
     document.documentElement.classList.add('js');
   </script>
   <link rel="stylesheet" href="/src/styles/main.css">
 </head>
 <body>
-<a class="skip" href="#feature">{{Terus ke kandungan||Skip to content}}</a>
+<a class="skip" href="#main">{{Terus ke Kandungan Utama||Skip to Main Content}}</a>
 
 <header class="bar" data-tone="dark">
   <a class="bar-brand" href="#top" aria-label="INKSPIRE"><img src="./img/logo-mark.png" alt="" width="128" height="122"><span>INKSPIRE</span></a>
@@ -34,23 +43,26 @@
     <button type="button" class="btn btn-crimson menu-buy" data-open-issue><span></span></button>
   </nav>
   <div class="bar-lang" role="group" aria-label="Bahasa / Language">
-    <button type="button" data-set-lang="ms" aria-label="Bahasa Melayu">BM</button>
-    <button type="button" data-set-lang="en" aria-label="English">EN</button>
+    <button type="button" data-set-lang="ms" aria-label="BM, Bahasa Melayu">BM</button>
+    <button type="button" data-set-lang="en" aria-label="EN, English">EN</button>
     <i aria-hidden="true"></i>
   </div>
+  <button type="button" class="bar-oku" aria-expanded="false" aria-controls="oku" data-label-ms="OKU: menu kemudahan akses" data-label-en="OKU: accessibility menu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.600" r="1.900"/><path d="M4.500 8.800 12 10.200l7.500-1.400M12 10.200v4.600M12 14.800 8.600 21M12 14.800l3.400 6.200"/></svg><span>OKU</span></button>
   <button type="button" class="btn btn-crimson bar-buy" data-open-issue data-magnetic><span></span></button>
   <button class="bar-menu" type="button" aria-controls="menu" aria-expanded="false" data-label-ms="Buka menu" data-label-en="Open menu"><i></i><i></i></button>
 </header>
+<div class="oku" id="oku" role="dialog" aria-labelledby="oku-title" hidden></div>
 
-<h1 class="masthead" aria-label="Hakikat atau firasat?">
-  <span class="masthead-a" aria-hidden="true">{{Hakikat||Truth}}</span>
-  <span class="masthead-b" aria-hidden="true">{{atau||or}}</span>
-  <span class="masthead-c" aria-hidden="true">{{firasat?||intuition?}}</span>
-</h1>
+<div class="masthead" aria-hidden="true">
+  <span class="masthead-a">{{Hakikat||Truth}}</span>
+  <span class="masthead-b">{{atau||or}}</span>
+  <span class="masthead-c">{{firasat?||intuition?}}</span>
+</div>
 <canvas id="world" aria-hidden="true"></canvas>
 
-<main>
+<main id="main" tabindex="-1">
   <section class="hero" id="top" data-set="hero">
+    <h1 class="sr">{{SIRAT: Hakikat atau firasat?||SIRAT: Truth or intuition?}}</h1>
     <img class="hero-still" src="./img/cover.webp" alt="" width="900" height="1273">
     <div class="book-pad" data-ink></div>
     <p class="hero-tag">{{Jangan bersiul di malam hari. Jangan menyapu selepas Maghrib. Jangan hadiahkan jam tangan. Kita patuh dahulu, bertanya kemudian.||Don’t whistle after dark. Don’t sweep at dusk. Never gift a watch. For generations, we obeyed first and asked questions later.}}</p>
@@ -65,7 +77,17 @@
     </div>
   </section>
 
-  <section class="feature" id="feature" data-set="feature" data-tone="light">
+  <section class="pages" id="pages" data-tone="dark" data-label-ms="Halaman pilihan daripada majalah" data-label-en="Selected pages from the magazine">
+    <h2>{{Selak majalah, kad demi kad||Turn the pages, card by card}}</h2>
+    <div class="pages-ctl">
+      <button type="button" class="btn btn-white" data-page-step="-1"><span>{{Kad Sebelum||Previous Card}}</span></button>
+      <p class="pages-at" role="status"></p>
+      <button type="button" class="btn btn-white" data-page-step="1"><span>{{Kad Seterusnya||Next Card}}</span></button>
+    </div>
+    <div class="pages-card"></div>
+  </section>
+
+  <section class="feature" id="feature" data-set="feature" data-tone="light" data-listen="h2, .feature-text h3, .feature-text p">
     <h2><span>{{Sapu Sampah di Waktu Malam, Rezeki Lari?||Sweeping at Night, Losing Your Fortune?}}</span></h2>
     <img class="feature-pic" src="./img/sapu.webp" width="800" height="533" data-alt-ms="Dua batang penyapu lidi bersandar pada dinding lama" data-alt-en="Two stick brooms leaning against an old wall" alt="">
     <div class="feature-text">
@@ -77,22 +99,22 @@
   </section>
 
   <div class="houses" id="segments" data-set="houses" data-tone="dark">
-    <section class="house" id="malay" data-house="0"><div class="house-stick">
-      <div class="house-text">
+    <section class="house" id="malay" data-house="0" data-listen="h2, .house-lead, .beat-saying, .beat-line"><div class="house-stick">
+      <div class="house-text listen-here">
         <h2>{{Rumah Melayu||The Malay House}}</h2>
         <p class="house-lead">{{Selepas Maghrib, rumah ini memasang telinga.||Once Maghrib falls, this house begins to listen.}}</p>
         <div class="beats"></div>
       </div>
     </div></section>
-    <section class="house house-r" id="chinese" data-house="1"><div class="house-stick">
-      <div class="house-text">
+    <section class="house house-r" id="chinese" data-house="1" data-listen="h2, .house-lead, .beat-saying, .beat-line"><div class="house-stick">
+      <div class="house-text listen-here">
         <h2>{{Rumah Cina||The Chinese House}}</h2>
         <p class="house-lead">{{Di sini, satu nombor boleh hilang terus daripada lif.||Here, a single number can go missing from the lift.}}</p>
         <div class="beats"></div>
       </div>
     </div></section>
-    <section class="house" id="indian" data-house="2"><div class="house-stick">
-      <div class="house-text">
+    <section class="house" id="indian" data-house="2" data-listen="h2, .house-lead, .beat-saying, .beat-line"><div class="house-stick">
+      <div class="house-text listen-here">
         <h2>{{Rumah India||The Indian House}}</h2>
         <p class="house-lead">{{Langit gelap seketika, dan langsir ditarik rapat.||The sky goes dark for a moment, and the curtains are drawn.}}</p>
         <div class="beats"></div>
@@ -107,7 +129,9 @@
       <button type="button" class="sound" id="sound" aria-pressed="false"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span></span></button>
     </div>
     <div class="lens" id="lens" role="group" tabindex="0" data-ink data-label-ms="Pentas Lensa SIRAT. Guna anak panah kiri dan kanan untuk bertukar klip." data-label-en="SIRAT reels stage. Use the left and right arrow keys to change reels."></div>
+    <div class="strip" id="strip" role="group" data-label-ms="Klip Lensa SIRAT. Guna anak panah kiri dan kanan untuk bertukar klip." data-label-en="SIRAT reels. Use the left and right arrow keys to change reels." hidden></div>
     <div class="lens-plate">
+      <p class="live-cue lens-cue" hidden></p>
       <button type="button" class="round" data-lens="-1" data-label-ms="Klip sebelum" data-label-en="Previous reel"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
       <div class="lens-now" aria-live="polite"><p class="lens-house"></p><h3></h3></div>
       <button type="button" class="round" data-lens="1" data-label-ms="Klip seterusnya" data-label-en="Next reel"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -115,6 +139,7 @@
       <input type="range" id="lens-at" class="track" min="1" max="25" value="1" step="1" data-label-ms="Pilih klip daripada 25" data-label-en="Choose one of 25 reels">
     </div>
   </section>
+  <div class="reel-script" data-tone="dark"><details id="reel-script"></details></div>
 
   <section class="editions" id="collection" data-set="collection" data-tone="dark">
     <header class="tier-head">
@@ -169,7 +194,7 @@
   <section class="shelf" id="merch" data-set="merch" data-tone="light">
     <header class="tier-head">
       <h2>{{Koleksi Pendamping SIRAT||SIRAT Companion Collectibles}}</h2>
-      <p>{{Objek pilihan yang lahir daripada kisah-kisah dalam majalah ini. Seret mana-mana satu untuk memusingkannya.||Objects drawn from the stories in the magazine. Drag any of them to turn it around.}}</p>
+      <p>{{Objek pilihan yang lahir daripada kisah-kisah dalam majalah ini. <span class="only-3d">Seret mana-mana satu untuk memusingkannya.</span>||Objects drawn from the stories in the magazine. <span class="only-3d">Drag any of them to turn it around.</span>}}</p>
     </header>
     <ul class="shelf-row"></ul>
   </section>
@@ -183,10 +208,13 @@
         <input type="range" id="seek" class="track" min="0" max="1000" value="0" step="1" data-label-ms="Kedudukan dalam episod" data-label-en="Position in the episode">
         <output id="clock">0:00</output>
       </div>
+      <p class="live-cue pod-cue" hidden></p>
+      <div id="pod-bim" hidden></div>
       <div class="eps" role="group" data-label-ms="Pilih episod" data-label-en="Choose an episode">
         <button type="button" class="ep" data-ep="1" aria-pressed="true"><span>{{Episod 1||Episode 1}}</span><b>{{Mistik atau logik?||Myth or logic?}}</b><small>29:19</small></button>
         <button type="button" class="ep" data-ep="2" aria-pressed="false"><span>{{Episod 2||Episode 2}}</span><b>{{Takut atau terlindung?||Fear or protection?}}</b><small>10:14</small></button>
       </div>
+      <details id="pod-script"></details>
       <a class="link" href="https://sirat-inkspire-app.netlify.app/podcast" target="_blank" rel="noopener">{{Tonton video penuh dalam aplikasi||Watch the full video in the app}}</a>
       <audio id="pod" preload="none"></audio>
     </div>
@@ -200,9 +228,10 @@
     </div>
   </section>
 
-  <section class="about" id="about" data-set="about">
+  <section class="about" id="about" data-set="about" data-listen="h2, p">
     <div class="about-vision" data-tone="dark">
       <i class="frame" aria-hidden="true"></i>
+      <div class="listen-here"></div>
       <h2>{{Visi||Vision}}</h2>
       <p>{{Menjadi sebuah syarikat penerbitan majalah yang berpengaruh dalam membuka perspektif masyarakat melalui penyampaian kandungan yang berani, kreatif dan bermakna.||To be an influential magazine publisher that opens up society’s perspectives through bold, creative and meaningful content.}}</p>
     </div>
@@ -319,11 +348,12 @@
 </footer>
 
 <dialog class="player" id="player" data-label-ms="Klip" data-label-en="Reel">
-  <video playsinline controls preload="none"></video>
+  <div class="player-film"><video playsinline controls preload="none"></video><div id="player-bim" hidden></div></div>
   <div class="player-side">
     <p class="player-house"></p>
     <h2></h2>
     <p class="player-by"></p>
+    <details id="player-script"></details>
     <div class="player-nav">
       <button type="button" class="round" data-step="-1" data-label-ms="Klip sebelum" data-label-en="Previous reel"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
       <button type="button" class="round" data-step="1" data-label-ms="Klip seterusnya" data-label-en="Next reel"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -350,12 +380,13 @@
     <div class="narrator-play">
       <button type="button" class="round" data-room="prev" data-label-ms="Halaman sebelum" data-label-en="Previous page"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
       <button type="button" class="round narrator-go" data-room="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5l11 7-11 7z"/><path class="i-pause" d="M8 5v14M16 5v14"/></svg></button>
+      <button type="button" class="round" data-room="stop" data-label-ms="Henti" data-label-en="Stop"><svg viewBox="0 0 24 24"><path d="M7 7h10v10H7z"/></svg></button>
       <button type="button" class="round" data-room="next" data-label-ms="Halaman seterusnya" data-label-en="Next page"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
       <p class="narrator-at"></p>
     </div>
     <fieldset class="pick" data-pick="lang"><legend>{{Bahasa||Language}}</legend><label><input type="radio" name="voice-lang" value="ms"><span>BM</span></label><label><input type="radio" name="voice-lang" value="en"><span>EN</span></label></fieldset>
     <fieldset class="pick" data-pick="voice"><legend>{{Suara||Voice}}</legend><label><input type="radio" name="voice-kind" value="female"><span>{{Perempuan||Female}}</span></label><label><input type="radio" name="voice-kind" value="male"><span>{{Lelaki||Male}}</span></label></fieldset>
-    <fieldset class="pick" data-pick="rate"><legend>{{Kelajuan||Speed}}</legend><label><input type="radio" name="voice-rate" value="0.85"><span>0.85x</span></label><label><input type="radio" name="voice-rate" value="1"><span>1.0x</span></label><label><input type="radio" name="voice-rate" value="1.25"><span>1.25x</span></label></fieldset>
+    <fieldset class="pick" data-pick="rate"><legend>{{Kelajuan||Speed}}</legend><label><input type="radio" name="voice-rate" value="0.8"><span>0.8x</span></label><label><input type="radio" name="voice-rate" value="1"><span>1.0x</span></label><label><input type="radio" name="voice-rate" value="1.25"><span>1.25x</span></label></fieldset>
     <p class="narrator-note" role="status"></p>
   </div>
 </dialog>

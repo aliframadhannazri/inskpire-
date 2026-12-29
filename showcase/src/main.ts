@@ -1,3 +1,11 @@
+import { initCues } from './a11y/cues';
+import { initIdioms } from './a11y/idioms';
+import { initLayer } from './a11y/layer';
+import { initListen } from './a11y/listen';
+import { initPages } from './a11y/pages';
+import { initPanel } from './a11y/panel';
+import { isFlat, watchFlat } from './a11y/prefs';
+import { initRuler } from './a11y/ruler';
 import type { Vitrine } from './three/shop/Vitrine';
 import type { Stage } from './three/Stage';
 import { initBar } from './ui/bar';
@@ -17,6 +25,11 @@ import { initReels } from './ui/reels';
 import { initTilt } from './ui/tilt';
 
 initLanguage();
+initLayer();
+initCues();
+initRuler();
+initPanel();
+initPages();
 const scroll = new Scroll();
 const player = new Player();
 const podcast = new Podcast();
@@ -25,12 +38,14 @@ const hero = initHero();
 initMerch(checkout);
 initIssue(checkout);
 const syncHouses = initHouses(scroll);
-const reels = initReels(player, podcast, scroll);
+const reels = initReels(player, scroll);
 initTilt();
 const syncBar = initBar(scroll);
 const cursor = new Cursor();
 magnetise();
+initListen();
 relabel();
+initIdioms();
 
 let stage: Stage | null = null;
 let vitrine: Vitrine | null = null;
@@ -51,9 +66,10 @@ const loop = (now: number): void => {
   hero.frame(y, stage?.openness ?? 0);
   cursor.frame(dt);
   frameMagnets(dt);
-  stage?.frame(now, y);
+  const flat = isFlat();
+  if (!flat) stage?.frame(now, y);
   if (paused) return;
-  vitrine?.frame(dt);
+  if (!flat) vitrine?.frame(dt);
   reels.frame(dt);
 };
 requestAnimationFrame(loop);
@@ -66,9 +82,9 @@ new MutationObserver(() => {
   scroll.lock(open);
   if (stage) stage.paused = open;
   if (open) reels.hush();
-  if ($<HTMLDialogElement>('#player').open) podcast.pause();
 }).observe(document.body, { attributes: true, attributeFilter: ['open'], subtree: true });
 
+let lost = false;
 /** Three.js is most of the weight, so it arrives after the page can be read. */
 const startStage = async (): Promise<void> => {
   const root = document.documentElement;
@@ -84,7 +100,7 @@ const startStage = async (): Promise<void> => {
     await next.load();
     hero.attach(next);
     stage = next;
-    root.classList.add('gl-ready');
+    if (!isFlat()) root.classList.add('gl-ready');
     void document.fonts.ready.then(() => next.measure());
     const idle = window.requestIdleCallback ?? ((fn: () => void) => setTimeout(fn, 600));
     idle(() => next.preload());
@@ -92,10 +108,10 @@ const startStage = async (): Promise<void> => {
   } catch (error) {
     // No WebGL, or a lost download: the page falls back to stills.
     console.warn('3D view is unavailable, showing stills instead.', error);
+    lost = true;
     root.classList.add('no-gl');
   }
 };
-void startStage();
 
 /** The shop's own 3D arrives when the reader is a screen or two away from it. */
 const startVitrine = (): void => {
@@ -115,4 +131,24 @@ const startVitrine = (): void => {
   near.observe($('#podcast'));
   near.observe($('#about'));
 };
-startVitrine();
+
+// "Flat view" uses the same still page as a browser without WebGL, and gives the 3D back when it is switched off.
+let begun = false;
+const figures = $$('.turn[data-label-ms]').map((el) => ({ el, ms: el.dataset.labelMs ?? '', en: el.dataset.labelEn ?? '' }));
+watchFlat((flat) => {
+  const root = document.documentElement;
+  root.classList.toggle('no-gl', flat || lost);
+  root.classList.toggle('gl-ready', !flat && stage !== null);
+  for (const { el, ms, en } of figures) {
+    // A picture that can't be turned isn't a stop for the keyboard, and doesn't claim to turn.
+    el.dataset.labelMs = flat ? ms.replace(', boleh dipusing', '') : ms;
+    el.dataset.labelEn = flat ? en.replace(', can be turned around', '') : en;
+    if (flat) el.removeAttribute('tabindex');
+    else el.tabIndex = 0;
+  }
+  relabel();
+  if (flat || begun) return;
+  begun = true;
+  void startStage();
+  startVitrine();
+});

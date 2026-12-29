@@ -1,10 +1,12 @@
+import { LiveCue, Transcript } from '../a11y/captions';
+import { isFlat, isStill, watchFlat } from '../a11y/prefs';
+import { giveWay, reelSound, sounding } from '../a11y/sound';
 import { HOUSES } from '../data/content';
 import { STORIES } from '../data/stories';
 import { watch } from '../state/store';
-import { $, $$, reducedMotion } from './dom';
+import { $, $$ } from './dom';
 import { bi, t } from './i18n';
 import type { Player } from './player';
-import type { Podcast } from './podcast';
 import type { Scroll } from './scroll';
 
 /** What a stage for the reels tells the page. */
@@ -33,9 +35,10 @@ export interface ReelView {
  * is true of either stage: one film that plays in place, the sound switch, the
  * caption, and the "Watch" buttons elsewhere on the page.
  */
-export const initReels = (player: Player, podcast: Podcast, scroll: Scroll): { hush: () => void; frame: (dt: number) => void } => {
+export const initReels = (player: Player, scroll: Scroll): { hush: () => void; frame: (dt: number) => void } => {
   const section = $('#shorts');
   const host = $('#lens');
+  const flatHost = $('#strip');
   const switcher = $<HTMLButtonElement>('#sound');
   const slider = $<HTMLInputElement>('#lens-at');
   slider.max = String(STORIES.length);
@@ -48,6 +51,8 @@ export const initReels = (player: Player, podcast: Podcast, scroll: Scroll): { h
   const video = document.createElement('video');
   video.playsInline = video.muted = true;
   video.preload = 'none';
+  const cue = new LiveCue($('.lens-cue'), video, false);
+  const transcript = new Transcript($<HTMLDetailsElement>('#reel-script'));
   let view: ReelView | null = null;
   let now = 0;
   let loud = false;
@@ -63,15 +68,20 @@ export const initReels = (player: Player, podcast: Podcast, scroll: Scroll): { h
   };
   const preview = (i: number): void => {
     hush();
-    if (!visible || (reducedMotion && !wanted)) return;
+    if (!visible || (isStill() && !wanted)) return;
     // A short wait, so sweeping past doesn't download every reel.
     waiting = window.setTimeout(() => {
       wanted = false;
       const src = `shorts/${STORIES[i].id}.mp4`;
-      if (video.getAttribute('src') !== src) video.src = src;
+      if (video.getAttribute('src') !== src) {
+        video.src = src;
+        void cue.show(STORIES[i].id);
+      }
       video.muted = !loud;
-      if (loud) podcast.pause();
-      const shown = (): void => view?.play(video, i);
+      const shown = (): void => {
+        view?.play(video, i);
+        if (!video.muted) sounding('reel', reelSound(STORIES[i].id));
+      };
       video.play().then(shown, (error: DOMException) => {
         if (error.name !== 'NotAllowedError') return;
         // Some phones refuse sound here, but never a silent reel.
@@ -80,11 +90,17 @@ export const initReels = (player: Player, podcast: Podcast, scroll: Scroll): { h
       });
     }, 220);
   };
-  video.addEventListener('ended', () => view?.step(1));
+  video.addEventListener('ended', () => {
+    // On the still page nothing starts by itself.
+    if (isStill()) hush();
+    else view?.step(1);
+  });
+  giveWay('reel', hush);
 
   const events: ReelViewEvents = {
     front: (i) => {
       now = i;
+      transcript.show(STORIES[i].id);
       house.innerHTML = bi(HOUSES[STORIES[i].house]);
       titles.forEach((el, k) => el.classList.toggle('is-now', k === i));
       slider.value = String(i + 1);
@@ -98,20 +114,20 @@ export const initReels = (player: Player, podcast: Podcast, scroll: Scroll): { h
 
   const say = (): void => {
     switcher.setAttribute('aria-pressed', String(loud));
-    $('span', switcher).innerHTML = bi(loud ? { ms: 'Bunyi hidup', en: 'Sound is on' } : { ms: 'Bunyi mati', en: 'Sound is off' });
-    switcher.setAttribute('aria-label', t({ ms: 'Bunyi klip', en: 'Reel sound' }));
+    const text = loud ? { ms: 'Bunyi hidup', en: 'Sound is on' } : { ms: 'Bunyi mati', en: 'Sound is off' };
+    $('span', switcher).innerHTML = bi(text);
+    switcher.setAttribute('aria-label', `Lensa: ${t(text)}`);
     slider.setAttribute('aria-valuetext', t(STORIES[now].title));
   };
   watch('lang', say);
   switcher.addEventListener('click', () => {
     loud = !loud;
     video.muted = !loud;
-    if (loud) podcast.pause();
     say();
     if (video.paused) {
       wanted = true;
       preview(now);
-    }
+    } else if (loud) sounding('reel', reelSound(STORIES[now].id));
   });
   slider.addEventListener('input', () => {
     view?.show(Number(slider.value) - 1);
@@ -131,43 +147,71 @@ export const initReels = (player: Player, podcast: Podcast, scroll: Scroll): { h
     hush();
     void ready().then(() => {
       view?.show(i);
-      if (reducedMotion || !view?.frame) preview(i);
+      if (isStill() || !view?.frame) preview(i);
     });
-    host.focus({ preventScroll: true });
+    (flatHost.hidden ? host : flatHost).focus({ preventScroll: true });
     scroll.to(section);
   });
 
-  // ---- the stage
-  let stage: Promise<void> | null = null;
-  const ready = (): Promise<void> =>
-    (stage ??= (async () => {
+  // ---- the stage, and the strip that stands in for it
+  let lens: Promise<ReelView> | null = null;
+  let strip: Promise<ReelView> | null = null;
+  /** WebGL failed here, so the strip is all there is. */
+  let noLens = false;
+  const makeStrip = async (): Promise<ReelView> => {
+    const { Strip } = await import('./strip');
+    return new Strip(flatHost, events);
+  };
+  const makeLens = async (): Promise<ReelView> => {
+    const { Lens } = await import('../three/lens/Lens');
+    const made = new Lens(host, now, events);
+    await made.load();
+    if (import.meta.env.DEV) Object.assign(window, { lens: made });
+    return made;
+  };
+  const ready = async (): Promise<void> => {
+    let next: ReelView | null = null;
+    if (!isFlat() && !noLens) {
       try {
-        const { Lens } = await import('../three/lens/Lens');
-        const lens = new Lens(host, now, events);
-        await lens.load();
-        view = lens;
-        section.classList.add('is-3d');
-        if (import.meta.env.DEV) Object.assign(window, { lens });
+        next = await (lens ??= makeLens());
       } catch (error) {
         console.warn('Lensa is shown as a strip instead.', error);
-        host.replaceChildren();
-        const { Strip } = await import('./strip');
-        section.classList.add('is-flat');
-        view = new Strip(host, events);
+        noLens = true;
       }
-    })());
+    }
+    // The setting may have changed while the stage was loading.
+    const flat = isFlat() || !next;
+    host.hidden = flat;
+    flatHost.hidden = !flat;
+    section.classList.toggle('is-3d', !flat);
+    section.classList.toggle('is-flat', flat);
+    if (flat) next = await (strip ??= makeStrip());
+    if (view === next) return;
+    hush();
+    view = next;
+    view?.show(now);
+  };
+  let begun = false;
+  watchFlat(() => {
+    if (begun) void ready();
+  });
   const near = new IntersectionObserver(([e]) => {
     if (!e.isIntersecting) return;
     near.disconnect();
+    begun = true;
     void ready();
   }, { rootMargin: '150% 0px' });
   near.observe(section);
 
-  new IntersectionObserver(([e]) => {
-    visible = e.isIntersecting;
+  const inView = new IntersectionObserver((entries) => {
+    const shown = entries.find((e) => !(e.target as HTMLElement).hidden);
+    if (!shown || shown.isIntersecting === visible) return;
+    visible = shown.isIntersecting;
     if (visible) preview(now);
     else hush();
-  }, { threshold: 0.55 }).observe(host);
+  }, { threshold: 0.55 });
+  inView.observe(host);
+  inView.observe(flatHost);
 
   return { hush, frame: (dt) => view?.frame?.(dt) };
 };

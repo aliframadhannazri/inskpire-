@@ -1,3 +1,7 @@
+import { markIdioms } from '../a11y/idioms';
+import { pulse } from '../a11y/cues';
+import { isFlat, isStill } from '../a11y/prefs';
+import { giveWay, sounding } from '../a11y/sound';
 import { get, watch } from '../state/store';
 import type { Bilingual, Lang } from '../types';
 import { $, $$, closable } from '../ui/dom';
@@ -34,7 +38,9 @@ export class Room {
   private readonly at = $('.narrator-at', this.dialog);
   private readonly go = $<HTMLButtonElement>('[data-room="play"]', this.dialog);
   private readonly narrator = new Narrator();
-  private book: Book | null = null;
+  private made: Book | null = null;
+  /** WebGL failed here, so there are only flat pages. */
+  private lost = false;
   private words: Promise<Paragraph[][]> | null = null;
   private page = 1;
   private lines: Line[] = [];
@@ -48,18 +54,8 @@ export class Room {
   private quiet = 0;
 
   constructor() {
-    try {
-      this.book = new Book($<HTMLCanvasElement>('#room-book', this.dialog));
-      this.book.onturn = (page) => this.show(page, true);
-      this.book.onzoom = (zoom) => ($<HTMLButtonElement>('[data-room="out"]', this.dialog).disabled = zoom <= 1);
-      this.book.onzoom(1);
-      if (import.meta.env.DEV) Object.assign(window, { book: this.book });
-    } catch (error) {
-      console.warn('The reading room shows flat pages here.', error);
-      $('.room-flat', this.dialog).hidden = false;
-      this.dialog.classList.add('is-flat');
-    }
     this.fillDrawer();
+    giveWay('room', () => this.playing && this.hold());
     this.bind();
     this.narrator.onvoices = () => this.tellVoice();
     watch('lang', () => {
@@ -68,7 +64,39 @@ export class Room {
     });
   }
 
+  /** The 3D book, or null while the page is flat. */
+  private get book(): Book | null {
+    return isFlat() ? null : this.made;
+  }
+
+  /** Bound the first time it is needed, so the flat view never pays for it. */
+  private bindBook(): void {
+    if (!isFlat() && !this.made && !this.lost) {
+      try {
+        const book = new Book($<HTMLCanvasElement>('#room-book', this.dialog));
+        book.onturn = (page) => this.show(page, true);
+        book.onzoom = (zoom) => ($<HTMLButtonElement>('[data-room="out"]', this.dialog).disabled = zoom <= 1);
+        book.onzoom(1);
+        this.made = book;
+        if (import.meta.env.DEV) Object.assign(window, { book });
+      } catch (error) {
+        console.warn('The reading room shows flat pages here.', error);
+        this.lost = true;
+      }
+    }
+    $('.room-flat', this.dialog).hidden = this.book !== null;
+    this.dialog.classList.toggle('is-flat', this.book === null);
+  }
+
+  /** One page as a picture, with its words beside it. */
+  private flat(): void {
+    if (this.book) return;
+    const alt = t({ ms: `Halaman ${this.page} majalah SIRAT Isu 01. Teksnya ada di sebelah.`, en: `Page ${this.page} of SIRAT Issue 01. Its words are in the text beside it.` });
+    $('.room-flat', this.dialog).innerHTML = `<img src="issue/p${this.page}.webp" width="900" height="1273" alt="${alt}">`;
+  }
+
   open(page?: number): void {
+    this.bindBook();
     const saved = Number(localStorage.getItem(PLACE)) || 1;
     if (this.lang !== get('lang')) this.setLang(get('lang'));
     this.pickCurrent();
@@ -102,7 +130,7 @@ export class Room {
     this.hold();
     this.page = Math.max(1, Math.min(PAGES, page));
     this.book?.go(this.page, instant);
-    if (!this.book) $('.room-flat', this.dialog).innerHTML = `<img src="issue/p${this.page}.webp" alt="">`;
+    this.flat();
     try {
       localStorage.setItem(PLACE, String(this.page));
     } catch {
@@ -142,6 +170,8 @@ export class Room {
       page = l.page;
       return `${title}<p lang="${lang}" data-line="${i}">${l[lang]}</p>`;
     }).join('');
+    this.script.scrollTop = 0;
+    markIdioms(this.script);
   }
 
   private label(): void {
@@ -172,6 +202,7 @@ export class Room {
       return this.say({ ms: 'Pelayar ini tidak mempunyai suara. Buka tapak ini dalam Edge, Chrome atau Safari untuk mendengar.', en: 'This browser has no voices. Open the site in Edge, Chrome or Safari to listen.' });
     }
     const mine = ++this.run;
+    if (!this.playing) sounding('room', { ms: 'Suara: Pencerita membacakan halaman ini', en: 'Voice: The narrator is reading these pages' });
     this.playing = true;
     this.label();
     if (after) await wait(after);
@@ -183,6 +214,7 @@ export class Room {
         if (mine !== this.run) return;
         if (!done) {
           this.hold();
+          pulse();
           return this.say({ ms: 'Suara pada peranti ini terhenti. Tekan main untuk cuba semula.', en: 'The voice on this device stopped. Press play to try again.' });
         }
       }
@@ -191,7 +223,7 @@ export class Room {
       // The spread is finished: turn over and carry on.
       this.page = this.step(1);
       this.book?.go(this.page);
-      if (!this.book) $('.room-flat', this.dialog).innerHTML = `<img src="issue/p${this.page}.webp" alt="">`;
+      this.flat();
       this.label();
       await Promise.all([this.load(), wait(TURNING)]);
       if (!this.lines.length) return this.hold();
@@ -224,7 +256,7 @@ export class Room {
     for (const p of $$('[data-line]', this.script)) {
       const on = Number(p.dataset.line) === this.line;
       p.classList.toggle('is-read', on);
-      if (on && this.script.classList.contains('is-open')) p.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      if (on && (this.script.classList.contains('is-open') || !this.book)) p.scrollIntoView({ block: 'center', behavior: isStill() ? 'instant' : 'smooth' });
     }
   }
 
@@ -318,8 +350,14 @@ export class Room {
       const target = e.target as Element;
       const act = target.closest<HTMLElement>('[data-room]')?.dataset.room;
       const page = Number(target.closest<HTMLElement>('[data-page]')?.dataset.page);
-      const line = target.closest<HTMLElement>('[data-line]')?.dataset.line;
+      const line = target.closest('.idiom') ? undefined : target.closest<HTMLElement>('[data-line]')?.dataset.line;
       if (act === 'play') this.toggle();
+      if (act === 'stop') {
+        this.hold();
+        this.line = 0;
+        this.book?.mark([]);
+        $$('.is-read', this.script).forEach((p) => p.classList.remove('is-read'));
+      }
       if (act === 'prev') this.show(this.step(-1), true);
       if (act === 'next') this.show(this.step(1), true);
       if (act === 'in') this.book?.zoomBy(1.45);
@@ -348,7 +386,7 @@ export class Room {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       const target = e.target as Element;
       const field = target.matches('input');
-      if (e.key === ' ' && !field && !target.matches('button')) {
+      if (e.key === ' ' && !field && !target.matches('button, .idiom')) {
         e.preventDefault();
         this.toggle();
       }

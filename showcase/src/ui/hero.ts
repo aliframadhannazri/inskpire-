@@ -1,3 +1,4 @@
+import { isFlat, watchFlat } from '../a11y/prefs';
 import { SPREADS } from '../data/content';
 import { storyById } from '../data/stories';
 import { get, set, watch } from '../state/store';
@@ -15,6 +16,9 @@ export const initHero = (): { attach: (stage: Stage) => void; frame: (y: number,
   const tag = $('.hero-tag');
   const over = $('#over');
 
+  watchFlat((flat) => {
+    if (flat) for (const el of [masthead, tag]) el.removeAttribute('style');
+  });
   watch('leaf', (leaf) => {
     prev.disabled = leaf === 0;
     next.disabled = leaf === LAST;
@@ -39,12 +43,13 @@ export const initHero = (): { attach: (stage: Stage) => void; frame: (y: number,
         stage.faceReader();
       });
       addEventListener('keydown', (e) => {
-        if (scrollY > innerHeight * 0.5 || (e.target as Element).closest('dialog, select, input, .lens, .turn')) return;
+        if (isFlat() || scrollY > innerHeight * 0.5 || (e.target as Element).closest('dialog, select, input, .lens, .turn, .oku, .script, .listenbar')) return;
         if (e.key === 'ArrowRight') step(1);
         if (e.key === 'ArrowLeft') step(-1);
       });
     },
     frame: (y, openness) => {
+      if (isFlat()) return;
       const gone = Math.min(1, y / (innerHeight * 0.7));
       const opacity = (1 - gone) * (1 - openness * 0.9);
       masthead.style.opacity = opacity.toFixed(3);

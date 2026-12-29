@@ -1,3 +1,4 @@
+import { isFlat } from '../a11y/prefs';
 import { CHAMBERS } from '../data/houses';
 import { storyById } from '../data/stories';
 import { $, $$ } from './dom';
@@ -44,6 +45,8 @@ export const initHouses = (scroll: Scroll): (() => void) => {
   });
 
   return () => {
+    // On the flat page all three are on show, one after another.
+    if (isFlat()) return;
     for (const house of houses) {
       const box = house.section.getBoundingClientRect();
       if (box.bottom < 0 || box.top > innerHeight) continue;

@@ -1,5 +1,6 @@
 import { Spring } from '../three/math';
-import { $, finePointer, reducedMotion } from './dom';
+import { isStill, watchFlat } from '../a11y/prefs';
+import { $, finePointer } from './dom';
 
 interface Dot {
   x: number;
@@ -46,7 +47,13 @@ export class Cursor {
   private clean = true;
 
   constructor() {
-    if (!finePointer.matches || reducedMotion) return;
+    if (!finePointer.matches) return;
+    // The still page keeps the system's own pointer.
+    watchFlat((flat) => {
+      if (!flat || !this.active) return;
+      this.active = false;
+      document.documentElement.classList.remove('has-cursor');
+    });
     this.resize();
     addEventListener('resize', () => this.resize());
     addEventListener('pointermove', (e) => this.move(e), { passive: true });
@@ -70,7 +77,7 @@ export class Cursor {
   }
 
   private move(e: PointerEvent): void {
-    if (e.pointerType !== 'mouse') return;
+    if (e.pointerType !== 'mouse' || isStill()) return;
     if (!this.active) {
       this.active = true;
       document.documentElement.classList.add('has-cursor');

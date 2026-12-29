@@ -1,8 +1,9 @@
-import { finePointer, reducedMotion } from './dom';
+import { isStill } from '../a11y/prefs';
+import { finePointer } from './dom';
 
 /** Cards lean towards the pointer and catch its light. Marked with data-tilt. */
 export const initTilt = (): void => {
-  if (!finePointer.matches || reducedMotion) return;
+  if (!finePointer.matches) return;
   let held: HTMLElement | null = null;
   const release = (): void => {
     held?.style.removeProperty('--rx');
@@ -11,7 +12,7 @@ export const initTilt = (): void => {
     held = null;
   };
   addEventListener('pointermove', (e) => {
-    const card = e.target instanceof Element && e.buttons === 0 ? e.target.closest<HTMLElement>('[data-tilt]') : null;
+    const card = e.target instanceof Element && e.buttons === 0 && !isStill() ? e.target.closest<HTMLElement>('[data-tilt]') : null;
     if (card !== held) release();
     if (!card) return;
     held = card;

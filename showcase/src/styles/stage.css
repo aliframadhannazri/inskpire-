@@ -3,7 +3,7 @@
 main { position: relative; z-index: 2; }
 
 /* The headline sits behind the canvas, so the magazine passes in front of it. */
-.masthead { position: fixed; inset: 0; z-index: 0; font-size: clamp(4rem, 8.6vw, 11rem); line-height: 0.92; letter-spacing: -0.03em; pointer-events: none; }
+.masthead { position: fixed; inset: 0; z-index: 0; font-family: var(--serif); font-weight: 500; font-size: clamp(4rem, 8.6vw, 11rem); line-height: 0.92; letter-spacing: -0.03em; pointer-events: none; }
 .masthead > span { position: absolute; }
 .masthead-a { left: calc(var(--gutter) - 0.04em); top: 17%; }
 .masthead-b { left: var(--gutter); top: calc(17% + 2.3em); font-size: 0.46em; color: var(--red); }

@@ -1,5 +1,6 @@
 import { STORIES } from '../data/stories';
-import { $, $$, reducedMotion } from './dom';
+import { isStill } from '../a11y/prefs';
+import { $, $$ } from './dom';
 import { bi } from './i18n';
 import type { ReelView, ReelViewEvents } from './reels';
 
@@ -24,6 +25,15 @@ export class Strip implements ReelView {
       const i = (e.target as Element).closest<HTMLElement>('[data-play]')?.dataset.play;
       if (i) tell.open(Number(i));
     });
+    this.reel.addEventListener('keydown', (e) => {
+      const by = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!by) return;
+      e.preventDefault();
+      const i = this.cards.indexOf(document.activeElement as HTMLElement);
+      const next = this.cards[Math.max(0, Math.min(STORIES.length - 1, (i === -1 ? this.at : i) + by))];
+      next.focus({ preventScroll: true });
+      this.show(this.cards.indexOf(next));
+    });
     let settled = 0;
     this.reel.addEventListener('scroll', () => {
       clearTimeout(settled);
@@ -45,7 +55,7 @@ export class Strip implements ReelView {
 
   show(i: number): void {
     const card = this.cards[i];
-    this.reel.scrollTo({ left: card.offsetLeft + card.offsetWidth / 2 - this.reel.clientWidth / 2, behavior: reducedMotion ? 'instant' : 'smooth' });
+    this.reel.scrollTo({ left: card.offsetLeft + card.offsetWidth / 2 - this.reel.clientWidth / 2, behavior: isStill() ? 'instant' : 'smooth' });
   }
 
   step(by: number): void {

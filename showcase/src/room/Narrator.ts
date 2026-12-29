@@ -43,6 +43,16 @@ export class Narrator {
     return this.synth !== null;
   }
 
+  /** Chrome fills its list of voices a moment after it is first asked. */
+  async ready(): Promise<void> {
+    if (!this.synth || this.voices.length) return;
+    await new Promise<void>((resolve) => {
+      const wait = window.setTimeout(resolve, 600);
+      this.synth?.addEventListener?.('voiceschanged', () => (clearTimeout(wait), resolve()), { once: true });
+    });
+    this.voices = this.synth.getVoices();
+  }
+
   choose(lang: Lang, kind: Kind): Choice {
     const speaks = (code: string) => this.voices.filter((v) => v.lang.toLowerCase().replace('_', '-').startsWith(code));
     let pool = speaks(lang === 'ms' ? 'ms' : 'en');
@@ -94,7 +104,7 @@ export class Narrator {
 }
 
 /** Some browsers cut a voice off after fifteen seconds, so long paragraphs go sentence by sentence. */
-const pieces = (text: string): string[] => {
+export const pieces = (text: string): string[] => {
   const out: string[] = [];
   for (const sentence of text.match(/[^.!?…]+[.!?…]*[”’"')]*\s*/g) ?? [text]) {
     const last = out.length - 1;

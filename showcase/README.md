@@ -38,6 +38,18 @@ npm run build    # writes dist/, which is what Netlify serves
 
 The brand order (INKSPIRE, SIRAT, companion collectibles), the INKSPIRE App section, the FAQ and the footer are plain HTML in `index.html`. The FAQ uses `<details>`, so it works without script. Keep prices there in step with `src/data/content.ts`. `public/img/app-qr.png` is the printed QR code: don't redraw it.
 
+## Accessibility (Mod OKU)
+
+Everything lives in `src/a11y/` and `src/styles/a11y.css`.
+
+- `prefs.ts` keeps the settings in `localStorage` (`inkspire-oku`) and puts them on `<html>` as classes. A small script in `index.html` does the same before first paint.
+- `panel.ts` is the drawer behind the OKU button. `cues.ts` shows the sound badges and the edge pulse, `ruler.ts` the reading ruler, `listen.ts` the Listen bars (any element with `data-listen`).
+- `sound.ts` is how a player says it can be heard. Call `sounding()` when a new one starts, and `giveWay()` so it stops for the others.
+- **Flat view** (also used by high contrast, 150% text and the system's reduced motion) is the `no-gl` page: three.js isn't fetched, the hero becomes cards (`pages.ts`), Lensa a strip, and the reading room a page beside its text.
+- **Captions**: `node tools/captions/make.mjs` writes `public/captions/*.vtt` from the sources beside it. The transcripts on the page are read from the same files. The podcast text is a cleaned-up machine transcript and still needs checking by the speakers.
+- **Sayings** explained in Deaf-Friendly View are in `src/data/idioms.ts`.
+- **BIM interpreter videos**: none yet. Put a file in `public/bim/` and list it in `src/data/bim.ts`.
+
 ## The reading room
 
 - `src/room/` opens after the (demo) checkout: `Book.ts` is the 72-page book, `Narrator.ts` reads aloud with the device's own voices, `Room.ts` ties them to the controls and `chapters.ts` lists the chapter drawer.

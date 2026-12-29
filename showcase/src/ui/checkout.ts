@@ -1,3 +1,4 @@
+import { pulse } from '../a11y/cues';
 import { set } from '../state/store';
 import type { Bilingual } from '../types';
 import { $, $$, closable } from './dom';
@@ -81,6 +82,7 @@ export class Checkout {
       : bi({ ms: 'Tiada caj dikenakan dan tiada barang akan dihantar.', en: 'You were not charged and nothing will be shipped.' });
     $('[data-done] span', done).innerHTML = issue ? bi({ ms: 'Masuk Bilik Baca', en: 'Enter the Reading Room' }) : bi({ ms: 'Selesai', en: 'Done' });
     this.step('done');
+    pulse();
     if (issue) set('unlocked', true);
   }
 }

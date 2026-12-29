@@ -1,3 +1,6 @@
+import { Interpreter, LiveCue, Tracks, Transcript } from '../a11y/captions';
+import { notice } from '../a11y/cues';
+import { giveWay, sounding } from '../a11y/sound';
 import { watch } from '../state/store';
 import { $, $$ } from './dom';
 import { t } from './i18n';
@@ -18,6 +21,13 @@ export class Podcast {
   private raw = new Uint8Array(0);
   private seeking = false;
   private episode = 1;
+  private readonly tracks = new Tracks(this.audio);
+  private readonly cue = new LiveCue($('.pod-cue'), this.audio, true);
+  private readonly bim = new Interpreter($('#pod-bim'), this.audio);
+  private readonly transcript = new Transcript($<HTMLDetailsElement>('#pod-script'), (time) => {
+    this.audio.currentTime = time;
+    this.play();
+  });
 
   constructor() {
     this.button.addEventListener('click', () => (this.audio.paused ? this.play() : this.audio.pause()));
@@ -41,6 +51,8 @@ export class Podcast {
       if (this.audio.duration) this.audio.currentTime = (Number(this.seek.value) / 1000) * this.audio.duration;
     });
     watch('lang', () => this.label());
+    giveWay('podcast', () => this.audio.pause());
+    this.audio.addEventListener('play', () => sounding('podcast', { ms: `Suara: Perbualan siniar, Episod ${this.episode}`, en: `Voices: Podcast conversation, Episode ${this.episode}` }));
     this.choose(1);
   }
 
@@ -56,12 +68,20 @@ export class Podcast {
     this.seek.value = '0';
     this.seek.style.setProperty('--at', '0%');
     this.time.value = '0:00';
+    this.tracks.show(`episode-${n}`);
+    void this.cue.show(`episode-${n}`);
+    this.transcript.show(`episode-${n}`);
+    this.bim.show(`episode-${n}`);
   }
 
   private play(): void {
     this.listen();
     void this.context?.resume();
-    this.audio.play().catch(() => this.label());
+    this.audio.play().catch((error: DOMException) => {
+      this.label();
+      // Choosing another episode interrupts the first, which is not a fault.
+      if (error.name !== 'AbortError') notice({ ms: 'Episod ini tidak dapat dimainkan. Semak sambungan internet anda.', en: 'This episode could not be played. Check your connection.' });
+    });
   }
 
   /** The browser only allows this after a tap, so it is set up on the first play. */
