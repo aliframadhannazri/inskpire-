@@ -84,10 +84,13 @@ export class LiveCue {
   private at: Cue | null = null;
   private readonly always: boolean;
 
+  private readonly media: HTMLMediaElement;
+
   constructor(el: HTMLElement, media: HTMLMediaElement, always: boolean) {
     this.el = el;
+    this.media = media;
     this.always = always;
-    const tick = (): void => this.write(media.paused && !always ? null : this.find(media.currentTime));
+    const tick = (): void => this.write(media.paused && (!always || !media.currentTime) ? null : this.find(media.currentTime));
     for (const e of ['timeupdate', 'seeked', 'pause'] as const) media.addEventListener(e, tick);
     watch('lang', () => void this.show(this.id));
     watchPrefs(() => {
@@ -114,7 +117,8 @@ export class LiveCue {
     const now = cue && (this.always || get('lang') === 'en' || pref('captions') || pref('deaf')) ? cue : null;
     if (now === this.at && now !== null) return;
     this.at = now;
-    this.el.hidden = !now;
+    // Once an episode is going the row keeps its place between lines, so nothing below it jumps.
+    this.el.hidden = !now && !(this.always && this.media.currentTime > 0);
     this.el.lang = get('lang');
     this.el.textContent = now ? (now.who ? `${now.who}: ` : '') + now.text : '';
   }
