@@ -1,5 +1,6 @@
 import { Spring } from '../three/math';
-import { $$, finePointer, reducedMotion } from './dom';
+import { isStill } from '../a11y/prefs';
+import { $$, finePointer } from './dom';
 
 interface Magnet {
   el: HTMLElement;
@@ -15,11 +16,12 @@ const LIMIT = 9;
 const limit = (v: number): number => Math.max(-LIMIT, Math.min(LIMIT, v));
 
 export const magnetise = (root: ParentNode = document): void => {
-  if (!finePointer.matches || reducedMotion) return;
+  if (!finePointer.matches) return;
   for (const el of $$('[data-magnetic]', root)) {
     const magnet: Magnet = { el, x: new Spring(0, 170, 13), y: new Spring(0, 170, 13), live: false };
     magnets.push(magnet);
     el.addEventListener('pointermove', (e) => {
+      if (isStill()) return;
       const box = el.getBoundingClientRect();
       magnet.x.target = limit((e.clientX - box.left - magnet.x.value - box.width / 2) * PULL);
       magnet.y.target = limit((e.clientY - box.top - magnet.y.value - box.height / 2) * PULL);
